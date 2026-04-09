@@ -23,6 +23,7 @@ export type FormQuestionType =
   | 'free_text_long';
 
 export type AnswerSource = 'default' | 'cache' | 'rag_llm' | 'fallback' | 'manual_edit';
+export type FormAnswerAction = 'filled' | 'skipped' | 'needs_review';
 
 export interface LlmRuntimeTarget {
   provider: string;
@@ -52,6 +53,11 @@ export interface AppSettings {
     useSavedWorkdayCredentialsByDefault: boolean;
     allowAutonomousSubmissions: boolean;
   };
+  qa: {
+    confidenceThreshold: number;
+    reviewOnLowConfidence: boolean;
+    cacheSubstringForOptionFields: boolean;
+  };
   analytics: {
     includeLlmUsageSummary: boolean;
   };
@@ -67,6 +73,15 @@ export interface AppSettings {
     firstRunCompleted: boolean;
     acceptedSafetyNotice: boolean;
     lastCompletedAt?: string | null;
+  };
+  automationSession: {
+    autoAttachCdp: boolean;
+    defaultCdpEndpoint?: string;
+    fallbackToEmbeddedForNonLinkedIn: boolean;
+    autoLaunchChromeForCdp: boolean;
+    chromeProfileMode: 'managed' | 'system';
+    chromeProfileDirectory: string;
+    chromeRemoteDebuggingPort: number;
   };
 }
 
@@ -84,17 +99,23 @@ export interface ResumeDocument {
 
 export interface ProfilePersonal {
   fullName: string;
+  preferredName?: string;
+  namePronunciation?: string;
   email: string;
   phone: string;
   location: string;
   linkedinUrl: string;
   githubUrl: string;
+  portfolioUrl?: string;
 }
 
 export interface ProfileProfessional {
   currentTitle: string;
   summary: string;
   skills: string[];
+  currentCompany?: string;
+  languages?: string[];
+  graduationYear?: string;
 }
 
 export interface ProfileEducationEntry {
@@ -103,21 +124,37 @@ export interface ProfileEducationEntry {
   year: string;
 }
 
+export interface ProfileDemographics {
+  gender: string;
+  hispanicLatino: string;
+  veteranStatus: string;
+  disabilityStatus: string;
+}
+
 export interface ProfilePreferences {
   targetRoles: string[];
   preferredLocations: string[];
   remotePreference: 'remote' | 'hybrid' | 'onsite' | 'any';
   workAuthorization: string;
+  workAuthorizationByCountry?: WorkAuthorizationCountryRule[];
+}
+
+export interface WorkAuthorizationCountryRule {
+  country: string;
+  authorized: boolean;
+  requiresSponsorship: boolean;
 }
 
 export interface WorkdayCredentials {
   allowAutoLoginWorkday: boolean;
+  allowAccountCreationWorkday: boolean;
   email: string;
   password: string;
 }
 
 export interface ProfileDocuments {
   baseResumes: ResumeDocument[];
+  transcriptPath?: string;
 }
 
 export interface Profile {
@@ -125,6 +162,7 @@ export interface Profile {
   personal: ProfilePersonal;
   professional: ProfileProfessional;
   education: ProfileEducationEntry[];
+  demographics: ProfileDemographics;
   preferences: ProfilePreferences;
   documents: ProfileDocuments;
   workday: WorkdayCredentials;
@@ -134,13 +172,20 @@ export interface Profile {
 
 export interface CandidateDossier {
   fullName: string;
+  preferredName?: string;
+  namePronunciation?: string;
   currentTitle: string;
+  currentCompany?: string;
   summary: string;
   skills: string[];
+  languages?: string[];
+  demographics?: ProfileDemographics;
   targetRoles: string[];
   preferredLocations: string[];
   remotePreference: ProfilePreferences['remotePreference'];
   workAuthorization: string;
+  workAuthorizationByCountry?: WorkAuthorizationCountryRule[];
+  graduationYear?: string;
   yearsExperienceHint: number;
   contact: {
     email: string;
@@ -148,6 +193,7 @@ export interface CandidateDossier {
     location: string;
     linkedinUrl: string;
     githubUrl: string;
+    portfolioUrl?: string;
   };
 }
 
@@ -276,13 +322,19 @@ export interface AutomationStatus {
   mode: string;
   message: string;
   sessionType: 'embedded' | 'cdp' | 'none';
+  sessionSource?: 'embedded' | 'explicit_cdp' | 'auto_cdp';
   cdpEndpoint?: string;
+  lastSessionAttachError?: string | null;
   concurrencyCaps: Record<string, number>;
 }
 
 export interface InitAutomationSessionInput {
   headless?: boolean;
   cdpEndpoint?: string;
+  autoDetectCdp?: boolean;
+  requireCdp?: boolean;
+  launchBrowserIfMissing?: boolean;
+  launchUrl?: string;
 }
 
 export interface PortalSessionStatus {
@@ -320,6 +372,12 @@ export interface LinkedInSimulationResult {
   pageTitle: string;
   reachedEasyApply: boolean;
   reachedReviewStep: boolean;
+  applyCtaType?: 'easy_apply' | 'onsite_apply' | 'offsite_apply' | 'auth_gated' | 'not_found';
+  externalCaptureMethod?: 'attribute' | 'onclick' | 'window_open' | 'popup_url' | 'navigation' | 'none';
+  portalStepState?: 'pre_form' | 'form' | 'review' | 'submitted_candidate' | 'blocked';
+  externalApplyUrl?: string;
+  handoffPlatform?: AutomationPlatform;
+  authStageTransitions?: string[];
   state: RunApplicationState;
   reasonCode?: string;
   resumeUsed?: {
@@ -334,8 +392,20 @@ export interface LinkedInSimulationResult {
     answer: string;
     type: FormQuestionType;
     source: AnswerSource;
+    fieldClassifier?: string;
+    selectionMethod?: string;
+    matchConfidence?: number;
+    confidence?: number;
+    reason?: string;
+    action?: FormAnswerAction;
   }>;
   detectedButtons: string[];
+  submitAttempts?: Array<{
+    selector: string;
+    label: string;
+    clicked: boolean;
+  }>;
+  consentActions?: string[];
   notes: string[];
 }
 
@@ -428,6 +498,8 @@ export interface FormQuestionInput {
   label: string;
   type: FormQuestionType;
   options?: string[];
+  fieldClassifier?: string;
+  existingLongAnswers?: string[];
 }
 
 export interface FormAnswerResult {
@@ -436,6 +508,13 @@ export interface FormAnswerResult {
   source: AnswerSource;
   type: FormQuestionType;
   rawLlmOutput?: string;
+  fieldClassifier?: string;
+  selectionMethod?: string;
+  matchConfidence?: number;
+  confidence?: number;
+  reason?: string;
+  sourceSpans?: string[];
+  action?: FormAnswerAction;
 }
 
 export interface GeneratedDocument {
@@ -521,6 +600,9 @@ export interface ReviewQuestionAnswer {
   answerType: FormQuestionType;
   answerText: string;
   source: AnswerSource;
+  fieldClassifier?: string;
+  selectionMethod?: string;
+  matchConfidence?: number;
   createdAt: string;
 }
 

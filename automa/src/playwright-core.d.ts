@@ -32,6 +32,15 @@ declare module 'playwright-core' {
     getAttribute(name: string): Promise<string | null>;
     innerText(): Promise<string>;
     textContent(): Promise<string | null>;
+    evaluate<R>(pageFunction: (element: Element) => R | Promise<R>): Promise<R>;
+    evaluate<R, Arg>(
+      pageFunction: (element: Element, arg: Arg) => R | Promise<R>,
+      arg: Arg
+    ): Promise<R>;
+  }
+
+  export interface Frame {
+    locator(selector: string): Locator;
   }
 
   export interface Page {
@@ -39,9 +48,16 @@ declare module 'playwright-core' {
       url: string,
       options?: { waitUntil?: 'domcontentloaded' | 'load' | 'networkidle'; timeout?: number }
     ): Promise<void>;
+    url(): string;
+    frames(): Frame[];
     title(): Promise<string>;
     waitForTimeout(timeoutMs: number): Promise<void>;
+    mouse: {
+      wheel(deltaX: number, deltaY: number): Promise<void>;
+    };
     locator(selector: string): Locator;
+    evaluate<R>(pageFunction: () => R | Promise<R>): Promise<R>;
+    evaluate<R, Arg>(pageFunction: (arg: Arg) => R | Promise<R>, arg: Arg): Promise<R>;
     close(): Promise<void>;
   }
 

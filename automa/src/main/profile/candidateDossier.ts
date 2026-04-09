@@ -17,20 +17,28 @@ function deriveYearsExperienceHint(profile: Profile): number {
 export function buildCandidateDossier(profile: Profile): CandidateDossier {
   return {
     fullName: profile.personal.fullName || 'Candidate',
+    preferredName: profile.personal.preferredName || undefined,
+    namePronunciation: profile.personal.namePronunciation || undefined,
     currentTitle: profile.professional.currentTitle || 'Software Engineer',
+    currentCompany: profile.professional.currentCompany || undefined,
     summary: profile.professional.summary || '',
     skills: profile.professional.skills,
+    languages: profile.professional.languages ?? [],
     targetRoles: profile.preferences.targetRoles,
     preferredLocations: profile.preferences.preferredLocations,
     remotePreference: profile.preferences.remotePreference,
+    demographics: profile.demographics,
     workAuthorization: profile.preferences.workAuthorization,
+    workAuthorizationByCountry: profile.preferences.workAuthorizationByCountry ?? [],
+    graduationYear: profile.professional.graduationYear || undefined,
     yearsExperienceHint: deriveYearsExperienceHint(profile),
     contact: {
       email: profile.personal.email,
       phone: profile.personal.phone,
       location: profile.personal.location,
       linkedinUrl: profile.personal.linkedinUrl,
-      githubUrl: profile.personal.githubUrl
+      githubUrl: profile.personal.githubUrl,
+      portfolioUrl: profile.personal.portfolioUrl || undefined
     }
   };
 }

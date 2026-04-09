@@ -34,6 +34,7 @@ import type {
 } from '../../shared/types';
 import { prisma } from '../db/client';
 import { createDefaultProfile } from './profileService';
+import { cacheApprovedAnswersForApplication } from './answers/answerCacheService';
 
 const DEFAULT_PROFILE_ID = 'default-profile';
 const EXPORTS_DIR = join(process.cwd(), 'exports');
@@ -211,6 +212,41 @@ function mapRunApplication(record: {
     finishedAt: record.finishedAt?.toISOString() ?? null,
     updatedAt: record.updatedAt.toISOString()
   };
+}
+
+function parseAnswerMetadata(raw: string | null): {
+  confidence?: number;
+  action?: 'filled' | 'skipped' | 'needs_review';
+  reason?: string;
+  fieldClassifier?: string;
+  selectionMethod?: string;
+  matchConfidence?: number;
+} {
+  if (!raw) {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    return {
+      confidence:
+        typeof parsed.confidence === 'number' && Number.isFinite(parsed.confidence)
+          ? parsed.confidence
+          : undefined,
+      action:
+        parsed.action === 'filled' || parsed.action === 'skipped' || parsed.action === 'needs_review'
+          ? parsed.action
+          : undefined,
+      reason: typeof parsed.reason === 'string' ? parsed.reason : undefined,
+      fieldClassifier: typeof parsed.fieldClassifier === 'string' ? parsed.fieldClassifier : undefined,
+      selectionMethod: typeof parsed.selectionMethod === 'string' ? parsed.selectionMethod : undefined,
+      matchConfidence:
+        typeof parsed.matchConfidence === 'number' && Number.isFinite(parsed.matchConfidence)
+          ? parsed.matchConfidence
+          : undefined
+    };
+  } catch {
+    return {};
+  }
 }
 
 function mapGeneratedDocument(record: {
@@ -773,6 +809,9 @@ export async function transitionRunApplicationState(input: {
         appliedAt: input.state === 'submitted' ? now : app.appliedAt
       }
     });
+    if (input.state === 'submitted') {
+      await cacheApprovedAnswersForApplication(app.id);
+    }
   }
 
   return mapRunApplication(updated);
@@ -871,13 +910,13 @@ export async function listReviewQueue(limit = 40): Promise<ReviewApplicationReco
       platform: toPlatform(application.job.platform),
       url: application.job.url
     },
-    questionAnswers: application.questions
-      .map((question) => {
+    questionAnswers: application.questions.flatMap((question) => {
         const answer = question.answers[0];
         if (!answer) {
-          return null;
+          return [];
         }
-        return {
+        const metadata = parseAnswerMetadata(answer.rawLlmOutput);
+        return [{
           questionId: question.id,
           answerId: answer.id,
           rawLabel: question.rawLabel,
@@ -886,10 +925,12 @@ export async function listReviewQueue(limit = 40): Promise<ReviewApplicationReco
           answerType: toQuestionType(answer.answerType),
           answerText: answer.answerText,
           source: answer.source as AnswerSource,
+          fieldClassifier: metadata.fieldClassifier,
+          selectionMethod: metadata.selectionMethod,
+          matchConfidence: metadata.matchConfidence,
           createdAt: answer.createdAt.toISOString()
-        };
+        }];
       })
-      .filter((item): item is ReviewApplicationRecord['questionAnswers'][number] => Boolean(item))
   }));
 }
 
@@ -984,6 +1025,10 @@ export async function applyReviewDecision(
       }
     });
   });
+
+  if (newState === 'submitted') {
+    await cacheApprovedAnswersForApplication(application.id);
+  }
 
   return {
     applicationId: application.id,
@@ -1195,6 +1240,12 @@ export async function logQuestionAnswer(input: {
   answerText: string;
   source: AnswerSource;
   rawLlmOutput?: string;
+  confidence?: number;
+  action?: 'filled' | 'skipped' | 'needs_review';
+  reason?: string;
+  fieldClassifier?: string;
+  selectionMethod?: string;
+  matchConfidence?: number;
 }): Promise<void> {
   const question = await prisma.question.create({
     data: {
@@ -1227,7 +1278,24 @@ export async function logQuestionAnswer(input: {
         input.fieldType === 'multi_select'
           ? (JSON.parse(JSON.stringify(input.answerText.split(',').map((item) => item.trim()).filter(Boolean))) as Prisma.InputJsonValue)
           : Prisma.JsonNull,
-      rawLlmOutput: input.rawLlmOutput ?? null
+      rawLlmOutput:
+        input.rawLlmOutput ||
+        input.reason ||
+        typeof input.confidence === 'number' ||
+        input.action ||
+        input.fieldClassifier ||
+        input.selectionMethod ||
+        typeof input.matchConfidence === 'number'
+          ? JSON.stringify({
+              raw: input.rawLlmOutput ?? null,
+              confidence: typeof input.confidence === 'number' ? input.confidence : null,
+              action: input.action ?? null,
+              reason: input.reason ?? null,
+              fieldClassifier: input.fieldClassifier ?? null,
+              selectionMethod: input.selectionMethod ?? null,
+              matchConfidence: typeof input.matchConfidence === 'number' ? input.matchConfidence : null
+            })
+          : null
     }
   });
 }

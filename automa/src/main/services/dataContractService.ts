@@ -90,6 +90,18 @@ export async function validateDataContracts(input?: {
   );
   checks.push(applyDefaultsCheck);
 
+  const automationSessionCheck = buildCheck(
+    'automation_session_shape',
+    typeof settings.automationSession.autoAttachCdp === 'boolean' &&
+      typeof settings.automationSession.fallbackToEmbeddedForNonLinkedIn === 'boolean' &&
+      typeof settings.automationSession.autoLaunchChromeForCdp === 'boolean' &&
+      typeof settings.automationSession.chromeProfileMode === 'string' &&
+      typeof settings.automationSession.chromeProfileDirectory === 'string' &&
+      typeof settings.automationSession.chromeRemoteDebuggingPort === 'number',
+    'automationSession keys are present and typed.'
+  );
+  checks.push(automationSessionCheck);
+
   const ok = checks.every((check) => check.ok);
   const checkedAt = new Date().toISOString();
 

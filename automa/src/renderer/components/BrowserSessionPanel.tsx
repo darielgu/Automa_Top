@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import type { AutomationStatus, PortalSessionStatus } from '../../shared/types';
 
 export function BrowserSessionPanel(): ReactElement {
@@ -8,10 +8,19 @@ export function BrowserSessionPanel(): ReactElement {
   const [status, setStatus] = useState<AutomationStatus | null>(null);
   const [portalSessions, setPortalSessions] = useState<PortalSessionStatus[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const refreshInFlight = useRef(false);
 
-  async function refresh(): Promise<void> {
-    setLoading(true);
-    setError(null);
+  async function refresh(options: { silent?: boolean } = {}): Promise<void> {
+    if (refreshInFlight.current) {
+      return;
+    }
+
+    const silent = options.silent ?? false;
+    refreshInFlight.current = true;
+    if (!silent) {
+      setLoading(true);
+      setError(null);
+    }
     try {
       const [nextStatus, nextSessions] = await Promise.all([
         window.automaApi.automation.status(),
@@ -19,10 +28,18 @@ export function BrowserSessionPanel(): ReactElement {
       ]);
       setStatus(nextStatus);
       setPortalSessions(nextSessions);
+      if (silent) {
+        setError(null);
+      }
     } catch (refreshError) {
-      setError(refreshError instanceof Error ? refreshError.message : 'Failed to refresh browser session.');
+      if (!silent) {
+        setError(refreshError instanceof Error ? refreshError.message : 'Failed to refresh browser session.');
+      }
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
+      refreshInFlight.current = false;
     }
   }
 
@@ -61,8 +78,73 @@ export function BrowserSessionPanel(): ReactElement {
     }
   }
 
+  async function autoAttach(): Promise<void> {
+    setLoading(true);
+    setError(null);
+    try {
+      await window.automaApi.automation.initSession({
+        headless,
+        autoDetectCdp: true
+      });
+      await refresh();
+    } catch (sessionError) {
+      setError(
+        sessionError instanceof Error ? sessionError.message : 'Failed to auto-detect CDP session.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function connectBrowser(): Promise<void> {
+    setLoading(true);
+    setError(null);
+    try {
+      await window.automaApi.automation.initSession({
+        headless: false,
+        autoDetectCdp: true,
+        requireCdp: true,
+        launchBrowserIfMissing: true,
+        launchUrl: 'https://www.linkedin.com/feed/'
+      });
+      await refresh();
+    } catch (sessionError) {
+      setError(
+        sessionError instanceof Error ? sessionError.message : 'Failed to connect reusable browser session.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
     void refresh();
+  }, []);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refresh({ silent: true });
+      }
+    }, 5000);
+
+    const handleFocus = () => {
+      void refresh({ silent: true });
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void refresh({ silent: true });
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
   }, []);
 
   return (
@@ -92,8 +174,14 @@ export function BrowserSessionPanel(): ReactElement {
       </div>
 
       <div className="toolbar">
+        <button type="button" onClick={() => void connectBrowser()} disabled={loading}>
+          Connect Browser (One Click)
+        </button>
         <button type="button" onClick={() => void initEmbedded()} disabled={loading}>
           Start Embedded Session
+        </button>
+        <button type="button" onClick={() => void autoAttach()} disabled={loading}>
+          Auto-Detect CDP
         </button>
         <button type="button" onClick={() => void attachCdp()} disabled={loading || !cdpEndpoint.trim()}>
           Attach CDP Session
@@ -113,8 +201,12 @@ export function BrowserSessionPanel(): ReactElement {
             Mode: {status.mode} | Running: {status.running ? 'yes' : 'no'} | Session Type:{' '}
             {status.sessionType}
           </p>
+          {status.sessionSource ? <p>Session Source: {status.sessionSource}</p> : null}
           <p>{status.message}</p>
           {status.cdpEndpoint ? <p>CDP: {status.cdpEndpoint}</p> : null}
+          {status.lastSessionAttachError ? (
+            <p className="error">Last attach error: {status.lastSessionAttachError}</p>
+          ) : null}
         </article>
       ) : null}
 

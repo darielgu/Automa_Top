@@ -51,6 +51,10 @@ function mergeSettings(base: AppSettings, patch?: Partial<AppSettings>): AppSett
       ...base.applyDefaults,
       ...(patch?.applyDefaults ?? {})
     },
+    qa: {
+      ...base.qa,
+      ...(patch?.qa ?? {})
+    },
     analytics: {
       ...base.analytics,
       ...(patch?.analytics ?? {})
@@ -66,6 +70,10 @@ function mergeSettings(base: AppSettings, patch?: Partial<AppSettings>): AppSett
     onboarding: {
       ...base.onboarding,
       ...(patch?.onboarding ?? {})
+    },
+    automationSession: {
+      ...base.automationSession,
+      ...(patch?.automationSession ?? {})
     }
   };
 }

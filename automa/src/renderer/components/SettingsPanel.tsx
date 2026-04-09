@@ -16,6 +16,7 @@ export function SettingsPanel(): ReactElement {
   const [fallbackChainText, setFallbackChainText] = useState('[]');
   const [workday, setWorkday] = useState<WorkdayCredentials>({
     allowAutoLoginWorkday: false,
+    allowAccountCreationWorkday: false,
     email: '',
     password: ''
   });
@@ -104,6 +105,7 @@ export function SettingsPanel(): ReactElement {
     }
     const reset: WorkdayCredentials = {
       allowAutoLoginWorkday: false,
+      allowAccountCreationWorkday: false,
       email: '',
       password: ''
     };
@@ -599,6 +601,159 @@ export function SettingsPanel(): ReactElement {
             <option value="yes">yes</option>
           </select>
         </label>
+        <label>
+          Auto-Attach CDP Session
+          <select
+            value={settings.automationSession.autoAttachCdp ? 'yes' : 'no'}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        autoAttachCdp: event.target.value === 'yes'
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <option value="yes">yes</option>
+            <option value="no">no</option>
+          </select>
+        </label>
+        <label>
+          Default CDP Endpoint
+          <input
+            value={settings.automationSession.defaultCdpEndpoint ?? ''}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        defaultCdpEndpoint: event.target.value
+                      }
+                    }
+                  : current
+              )
+            }
+            placeholder="http://127.0.0.1:9222"
+          />
+        </label>
+        <label>
+          Embedded Fallback For Non-LinkedIn
+          <select
+            value={settings.automationSession.fallbackToEmbeddedForNonLinkedIn ? 'yes' : 'no'}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        fallbackToEmbeddedForNonLinkedIn: event.target.value === 'yes'
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <option value="yes">yes</option>
+            <option value="no">no</option>
+          </select>
+        </label>
+        <label>
+          Auto-Launch Chrome For CDP
+          <select
+            value={settings.automationSession.autoLaunchChromeForCdp ? 'yes' : 'no'}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        autoLaunchChromeForCdp: event.target.value === 'yes'
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <option value="yes">yes</option>
+            <option value="no">no</option>
+          </select>
+        </label>
+        <label>
+          Chrome Profile Mode
+          <select
+            value={settings.automationSession.chromeProfileMode}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        chromeProfileMode:
+                          event.target.value as AppSettings['automationSession']['chromeProfileMode']
+                      }
+                    }
+                  : current
+              )
+            }
+          >
+            <option value="managed">managed</option>
+            <option value="system">system</option>
+          </select>
+        </label>
+        <label>
+          Chrome Profile Directory
+          <input
+            value={settings.automationSession.chromeProfileDirectory}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        chromeProfileDirectory: event.target.value
+                      }
+                    }
+                  : current
+              )
+            }
+            placeholder="Default / Profile 1"
+          />
+        </label>
+        <label>
+          CDP Debug Port
+          <input
+            type="number"
+            min={1}
+            value={settings.automationSession.chromeRemoteDebuggingPort}
+            onChange={(event) =>
+              setSettings((current) =>
+                current
+                  ? {
+                      ...current,
+                      automationSession: {
+                        ...current.automationSession,
+                        chromeRemoteDebuggingPort: Math.max(
+                          1,
+                          Number.parseInt(event.target.value || '9222', 10)
+                        )
+                      }
+                    }
+                  : current
+              )
+            }
+          />
+        </label>
       </div>
 
       <h3>Reliability Scheduler</h3>
@@ -926,8 +1081,8 @@ export function SettingsPanel(): ReactElement {
 
       <h3>Workday Auto-Login</h3>
       <p>
-        Workday auto-login is optional and only used when run config and policy checks allow it.
-        Keep this disabled if you prefer manual sign-in.
+        Workday credential automation is optional and only used when run config and policy checks
+        allow it. Keep these disabled if you prefer manual sign-in and manual account creation.
       </p>
       <div className="form-grid">
         <label>
@@ -938,6 +1093,21 @@ export function SettingsPanel(): ReactElement {
               setWorkday((current) => ({
                 ...current,
                 allowAutoLoginWorkday: event.target.value === 'yes'
+              }))
+            }
+          >
+            <option value="no">no</option>
+            <option value="yes">yes</option>
+          </select>
+        </label>
+        <label>
+          Allow Workday Account Creation
+          <select
+            value={workday.allowAccountCreationWorkday ? 'yes' : 'no'}
+            onChange={(event) =>
+              setWorkday((current) => ({
+                ...current,
+                allowAccountCreationWorkday: event.target.value === 'yes'
               }))
             }
           >

@@ -1,34 +1,78 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type ReactElement } from 'react';
 import type { Profile } from '../../shared/types';
 
+function serializeWorkAuthRules(profile: Profile): string {
+  const rules = profile.preferences.workAuthorizationByCountry ?? [];
+  return rules
+    .map((rule) => `${rule.country}|${rule.authorized ? 'yes' : 'no'}|${rule.requiresSponsorship ? 'yes' : 'no'}`)
+    .join('\n');
+}
+
+function parseWorkAuthRules(value: string): Profile['preferences']['workAuthorizationByCountry'] {
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [countryRaw, authorizedRaw, sponsorshipRaw] = line.split('|').map((item) => item.trim());
+      return {
+        country: countryRaw || '',
+        authorized: /^(yes|true|1)$/i.test(authorizedRaw || ''),
+        requiresSponsorship: /^(yes|true|1)$/i.test(sponsorshipRaw || '')
+      };
+    })
+    .filter((rule) => rule.country);
+}
+
 function createEmptyProfile(): Profile {
   return {
     id: 'default-profile',
     personal: {
       fullName: '',
+      preferredName: '',
+      namePronunciation: '',
       email: '',
       phone: '',
       location: '',
       linkedinUrl: '',
-      githubUrl: ''
+      githubUrl: '',
+      portfolioUrl: ''
     },
     professional: {
       currentTitle: '',
       summary: '',
-      skills: []
+      skills: [],
+      currentCompany: '',
+      languages: [],
+      graduationYear: '2027'
     },
-    education: [],
+    education: [
+      {
+        institution: 'San Diego State University',
+        degree: "Bachelor's Degree in Computer Science",
+        year: '2027'
+      }
+    ],
+    demographics: {
+      gender: 'Male',
+      hispanicLatino: 'No',
+      veteranStatus: 'I am not a protected veteran',
+      disabilityStatus: 'No, I do not have a disability'
+    },
     preferences: {
       targetRoles: [],
       preferredLocations: [],
       remotePreference: 'any',
-      workAuthorization: ''
+      workAuthorization: '',
+      workAuthorizationByCountry: []
     },
     documents: {
-      baseResumes: []
+      baseResumes: [],
+      transcriptPath: 'examples/fixtures/transcript-placeholder.txt'
     },
     workday: {
       allowAutoLoginWorkday: false,
+      allowAccountCreationWorkday: false,
       email: '',
       password: ''
     }
@@ -74,7 +118,7 @@ export function ProfilePanel(): ReactElement {
   }
 
   function updateProfessionalField(
-    field: keyof Omit<Profile['professional'], 'skills'>,
+    field: keyof Omit<Profile['professional'], 'skills' | 'languages'>,
     value: string
   ): void {
     setProfile((current) => ({
@@ -96,6 +140,80 @@ export function ProfilePanel(): ReactElement {
       professional: {
         ...current.professional,
         skills
+      }
+    }));
+  }
+
+  function updatePreferenceField(
+    field: keyof Omit<Profile['preferences'], 'targetRoles' | 'preferredLocations' | 'workAuthorizationByCountry'>,
+    value: string
+  ): void {
+    setProfile((current) => ({
+      ...current,
+      preferences: {
+        ...current.preferences,
+        [field]: value
+      }
+    }));
+  }
+
+  function updateWorkAuthByCountry(event: ChangeEvent<HTMLTextAreaElement>): void {
+    const parsed = parseWorkAuthRules(event.target.value);
+    setProfile((current) => ({
+      ...current,
+      preferences: {
+        ...current.preferences,
+        workAuthorizationByCountry: parsed
+      }
+    }));
+  }
+
+  function updateLanguages(event: ChangeEvent<HTMLInputElement>): void {
+    const languages = event.target.value
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+    setProfile((current) => ({
+      ...current,
+      professional: {
+        ...current.professional,
+        languages
+      }
+    }));
+  }
+
+  function updateDemographicField(field: keyof Profile['demographics'], value: string): void {
+    setProfile((current) => ({
+      ...current,
+      demographics: {
+        ...current.demographics,
+        [field]: value
+      }
+    }));
+  }
+
+  function updateEducationField(field: keyof Profile['education'][number], value: string): void {
+    setProfile((current) => {
+      const [first = { institution: '', degree: '', year: '' }, ...rest] = current.education;
+      return {
+        ...current,
+        education: [
+          {
+            ...first,
+            [field]: value
+          },
+          ...rest
+        ]
+      };
+    });
+  }
+
+  function updateTranscriptPath(value: string): void {
+    setProfile((current) => ({
+      ...current,
+      documents: {
+        ...current.documents,
+        transcriptPath: value
       }
     }));
   }
@@ -146,6 +264,16 @@ export function ProfilePanel(): ReactElement {
   }
 
   const skillsCsv = useMemo(() => profile.professional.skills.join(', '), [profile.professional.skills]);
+  const languagesCsv = useMemo(
+    () => (profile.professional.languages ?? []).join(', '),
+    [profile.professional.languages]
+  );
+  const workAuthRulesText = useMemo(() => serializeWorkAuthRules(profile), [profile]);
+  const primaryEducation = profile.education[0] ?? {
+    institution: '',
+    degree: '',
+    year: ''
+  };
 
   return (
     <section className="panel">
@@ -170,6 +298,20 @@ export function ProfilePanel(): ReactElement {
           <input
             value={profile.personal.email}
             onChange={(event) => updatePersonalField('email', event.target.value)}
+          />
+        </label>
+        <label>
+          Preferred Name
+          <input
+            value={profile.personal.preferredName ?? ''}
+            onChange={(event) => updatePersonalField('preferredName', event.target.value)}
+          />
+        </label>
+        <label>
+          Name Pronunciation
+          <input
+            value={profile.personal.namePronunciation ?? ''}
+            onChange={(event) => updatePersonalField('namePronunciation', event.target.value)}
           />
         </label>
         <label>
@@ -201,10 +343,84 @@ export function ProfilePanel(): ReactElement {
           />
         </label>
         <label>
+          Portfolio URL
+          <input
+            value={profile.personal.portfolioUrl ?? ''}
+            onChange={(event) => updatePersonalField('portfolioUrl', event.target.value)}
+          />
+        </label>
+        <label>
           Current Title
           <input
             value={profile.professional.currentTitle}
             onChange={(event) => updateProfessionalField('currentTitle', event.target.value)}
+          />
+        </label>
+        <label>
+          Current Company
+          <input
+            value={profile.professional.currentCompany ?? ''}
+            onChange={(event) => updateProfessionalField('currentCompany', event.target.value)}
+          />
+        </label>
+        <label>
+          Graduation Year
+          <input
+            value={profile.professional.graduationYear ?? ''}
+            onChange={(event) => updateProfessionalField('graduationYear', event.target.value)}
+          />
+        </label>
+        <label>
+          School
+          <input
+            value={primaryEducation.institution}
+            onChange={(event) => updateEducationField('institution', event.target.value)}
+          />
+        </label>
+        <label>
+          Degree
+          <input
+            value={primaryEducation.degree}
+            onChange={(event) => updateEducationField('degree', event.target.value)}
+          />
+        </label>
+        <label>
+          Education Year
+          <input value={primaryEducation.year} onChange={(event) => updateEducationField('year', event.target.value)} />
+        </label>
+        <label>
+          Gender
+          <input
+            value={profile.demographics.gender}
+            onChange={(event) => updateDemographicField('gender', event.target.value)}
+          />
+        </label>
+        <label>
+          Hispanic/Latino Status
+          <input
+            value={profile.demographics.hispanicLatino}
+            onChange={(event) => updateDemographicField('hispanicLatino', event.target.value)}
+          />
+        </label>
+        <label>
+          Veteran Status
+          <input
+            value={profile.demographics.veteranStatus}
+            onChange={(event) => updateDemographicField('veteranStatus', event.target.value)}
+          />
+        </label>
+        <label>
+          Disability Status
+          <input
+            value={profile.demographics.disabilityStatus}
+            onChange={(event) => updateDemographicField('disabilityStatus', event.target.value)}
+          />
+        </label>
+        <label className="wide">
+          Transcript Path
+          <input
+            value={profile.documents.transcriptPath ?? ''}
+            onChange={(event) => updateTranscriptPath(event.target.value)}
           />
         </label>
         <label className="wide">
@@ -212,11 +428,31 @@ export function ProfilePanel(): ReactElement {
           <input value={skillsCsv} onChange={updateSkills} />
         </label>
         <label className="wide">
+          Languages (comma separated)
+          <input value={languagesCsv} onChange={updateLanguages} />
+        </label>
+        <label className="wide">
           Summary
           <textarea
             value={profile.professional.summary}
             onChange={(event) => updateProfessionalField('summary', event.target.value)}
             rows={4}
+          />
+        </label>
+        <label className="wide">
+          Work Authorization Notes
+          <input
+            value={profile.preferences.workAuthorization}
+            onChange={(event) => updatePreferenceField('workAuthorization', event.target.value)}
+          />
+        </label>
+        <label className="wide">
+          Work Authorization By Country (`country|authorized|requires_sponsorship`)
+          <textarea
+            value={workAuthRulesText}
+            onChange={updateWorkAuthByCountry}
+            rows={4}
+            placeholder={'United States|yes|no\nFrance|yes|yes'}
           />
         </label>
       </div>

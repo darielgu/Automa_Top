@@ -58,6 +58,9 @@ export function AutoApplyPanel(): ReactElement {
         setUseSavedWorkdayCredentials(settings.applyDefaults.useSavedWorkdayCredentialsByDefault);
         setBatchMaxApplications(settings.applyDefaults.defaultMaxApplicationsPerRun);
         setBatchMinScore(String(settings.applyDefaults.defaultMinScore));
+        if (settings.automationSession.defaultCdpEndpoint?.trim()) {
+          setCdpEndpoint(settings.automationSession.defaultCdpEndpoint.trim());
+        }
       } catch {
         // Keep UI defaults if settings are unavailable.
       }
@@ -131,6 +134,7 @@ export function AutoApplyPanel(): ReactElement {
       <p>
         Review-mode simulation with multi-portal batch support (LinkedIn, Greenhouse, Ashby, Lever,
         Workday). Non-dry-run autonomous submission requires explicit confirmation and policy approval.
+        LinkedIn runs require a reusable CDP session when available.
       </p>
 
       <div className="form-grid">

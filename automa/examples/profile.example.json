@@ -15,11 +15,17 @@
   },
   "education": [
     {
-      "institution": "State University",
+      "institution": "San Diego State University",
       "degree": "B.S. Computer Science",
       "year": "2018"
     }
   ],
+  "demographics": {
+    "gender": "Male",
+    "hispanicLatino": "No",
+    "veteranStatus": "I am not a protected veteran",
+    "disabilityStatus": "No, I do not have a disability"
+  },
   "preferences": {
     "targetRoles": ["Senior Backend Engineer", "Platform Engineer"],
     "preferredLocations": ["San Francisco, CA", "Remote"],
@@ -27,7 +33,8 @@
     "workAuthorization": "US Citizen"
   },
   "documents": {
-    "baseResumes": []
+    "baseResumes": [],
+    "transcriptPath": "examples/fixtures/transcript-placeholder.txt"
   },
   "workday": {
     "allowAutoLoginWorkday": false,

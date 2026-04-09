@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactElement } from 'react';
-import type { AppSettings, DiagnosticsResult } from '../../shared/types';
+import type { AppSettings, DiagnosticsResult, Profile } from '../../shared/types';
 
 export function HomePanel(): ReactElement {
   const [settings, setSettings] = useState<AppSettings | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [diagnostics, setDiagnostics] = useState<DiagnosticsResult | null>(null);
   const [safetyAccepted, setSafetyAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -14,8 +15,12 @@ export function HomePanel(): ReactElement {
     setLoading(true);
     setError(null);
     try {
-      const value = await window.automaApi.settings.get();
+      const [value, loadedProfile] = await Promise.all([
+        window.automaApi.settings.get(),
+        window.automaApi.profile.get()
+      ]);
       setSettings(value);
+      setProfile(loadedProfile);
       setSafetyAccepted(value.onboarding.acceptedSafetyNotice);
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : 'Failed to load settings.');
@@ -23,6 +28,46 @@ export function HomePanel(): ReactElement {
       setLoading(false);
     }
   }
+
+  const onboardingProfileChecks = profile
+    ? [
+        {
+          label: 'Core contact profile',
+          ok: Boolean(profile.personal.fullName && profile.personal.email && profile.personal.phone),
+          detail: 'Required for any portal submit path.'
+        },
+        {
+          label: 'School',
+          ok: Boolean(profile.education[0]?.institution),
+          detail: 'Primary school/institution used for ATS education prompts.'
+        },
+        {
+          label: 'Degree',
+          ok: Boolean(profile.education[0]?.degree),
+          detail: 'Primary degree used for required education questions.'
+        },
+        {
+          label: 'Education year',
+          ok: Boolean(profile.education[0]?.year),
+          detail: 'Graduation year used for date/year education fields.'
+        },
+        {
+          label: 'Demographic defaults',
+          ok: Boolean(
+            profile.demographics.gender &&
+              profile.demographics.hispanicLatino &&
+              profile.demographics.veteranStatus &&
+              profile.demographics.disabilityStatus
+          ),
+          detail: 'Gender/Hispanic/Veteran/Disability answers for required self-ID prompts.'
+        },
+        {
+          label: 'Transcript path',
+          ok: Boolean(profile.documents.transcriptPath && profile.documents.transcriptPath.trim().length > 0),
+          detail: 'Used when internships request transcript upload.'
+        }
+      ]
+    : [];
 
   useEffect(() => {
     void loadSettings();
@@ -129,6 +174,14 @@ export function HomePanel(): ReactElement {
               <strong>LLM API key binding</strong>
               <div className="meta">Configured env var: {settings.llm.apiKeyEnvVar || 'OPENAI_API_KEY'}</div>
             </li>
+            {onboardingProfileChecks.map((check) => (
+              <li key={check.label}>
+                <strong>
+                  {check.label} | {check.ok ? 'ready' : 'missing'}
+                </strong>
+                <div className="meta">{check.detail}</div>
+              </li>
+            ))}
           </ul>
 
           <label>

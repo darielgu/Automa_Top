@@ -51,13 +51,30 @@ async function main() {
           currentTitle: 'Senior Software Engineer',
           summary:
             'Software engineer focused on automation, reliability, and building user-facing workflow tooling.',
-          skills: ['TypeScript', 'Node.js', 'React', 'Prisma', 'Playwright', 'PostgreSQL']
+          skills: ['TypeScript', 'Node.js', 'React', 'Prisma', 'Playwright', 'PostgreSQL'],
+          graduationYear: '2027'
+        },
+        education: [
+          {
+            institution: 'San Diego State University',
+            degree: "Bachelor's Degree in Computer Science",
+            year: '2027'
+          }
+        ],
+        demographics: {
+          gender: 'Male',
+          hispanicLatino: 'No',
+          veteranStatus: 'I am not a protected veteran',
+          disabilityStatus: 'No, I do not have a disability and have not had one in the past'
         },
         preferences: {
           targetRoles: ['Software Engineer', 'Platform Engineer'],
           preferredLocations: ['Remote', 'San Francisco, CA'],
           remotePreference: 'remote',
           workAuthorization: 'Authorized to work in the United States without sponsorship.'
+        },
+        documents: {
+          transcriptPath: 'examples/fixtures/transcript-placeholder.txt'
         }
       });
 

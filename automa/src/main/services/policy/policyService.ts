@@ -16,6 +16,7 @@ export function evaluatePreApplyPolicy(input: {
   submittedInRun: number;
   perDayCap?: number;
   allowAutonomousSubmissions?: boolean;
+  allowAccountCreation?: boolean;
 }): PolicyDecision {
   const { runConfig, job, submittedToday, submittedInRun } = input;
   const perDayCap = Math.max(1, input.perDayCap ?? DEFAULT_PER_DAY_CAP);
@@ -65,7 +66,7 @@ export function evaluatePreApplyPolicy(input: {
     };
   }
 
-  if (/signup|register|create-account/i.test(job.url)) {
+  if (/signup|register|create-account/i.test(job.url) && !input.allowAccountCreation) {
     return {
       allowed: false,
       reasonCode: 'ACCOUNT_CREATION_BLOCKED',

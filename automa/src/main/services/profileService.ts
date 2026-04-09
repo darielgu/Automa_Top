@@ -31,29 +31,50 @@ export function createDefaultProfile(id = DEFAULT_PROFILE_ID): Profile {
     id,
     personal: {
       fullName: '',
+      preferredName: '',
+      namePronunciation: '',
       email: '',
       phone: '',
       location: '',
       linkedinUrl: '',
-      githubUrl: ''
+      githubUrl: '',
+      portfolioUrl: ''
     },
     professional: {
       currentTitle: '',
       summary: '',
-      skills: []
+      skills: [],
+      currentCompany: '',
+      languages: [],
+      graduationYear: '2027'
     },
-    education: [],
+    education: [
+      {
+        institution: 'San Diego State University',
+        degree: "Bachelor's Degree in Computer Science",
+        year: '2027'
+      }
+    ],
+    demographics: {
+      gender: 'Male',
+      hispanicLatino: 'No',
+      veteranStatus: 'I am not a protected veteran',
+      disabilityStatus: 'No, I do not have a disability'
+    },
     preferences: {
       targetRoles: [],
       preferredLocations: [],
       remotePreference: 'any',
-      workAuthorization: ''
+      workAuthorization: '',
+      workAuthorizationByCountry: []
     },
     documents: {
-      baseResumes: []
+      baseResumes: [],
+      transcriptPath: 'examples/fixtures/transcript-placeholder.txt'
     },
     workday: {
       allowAutoLoginWorkday: false,
+      allowAccountCreationWorkday: false,
       email: '',
       password: ''
     }
@@ -134,12 +155,21 @@ function parseProfileJson(value: unknown): Profile {
       ...createDefaultProfile().professional,
       ...(candidate.professional ?? {})
     },
+    demographics: {
+      ...createDefaultProfile().demographics,
+      ...(candidate.demographics ?? {})
+    },
     preferences: {
       ...createDefaultProfile().preferences,
       ...(candidate.preferences ?? {})
     },
     documents: {
-      baseResumes: candidate.documents?.baseResumes ?? []
+      baseResumes: candidate.documents?.baseResumes ?? [],
+      transcriptPath:
+        typeof candidate.documents?.transcriptPath === 'string' &&
+        candidate.documents.transcriptPath.trim().length > 0
+          ? candidate.documents.transcriptPath
+          : createDefaultProfile().documents.transcriptPath
     },
     workday: {
       ...createDefaultProfile().workday,

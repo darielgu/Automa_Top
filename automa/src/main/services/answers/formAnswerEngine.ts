@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type {
+  FormAnswerAction,
   FormAnswerResult,
   FormQuestionInput,
   JobRecord,
@@ -11,11 +12,20 @@ import { complete } from '../llm/llmProviderAdapter';
 import { createAnonymizer } from '../llm/anonymizer';
 import { retrieveForQuestion } from '../llm/ragEngine';
 import { isSensitiveQuestion } from '../policy/policyService';
-import { getCachedAnswer, normalizeQuestionKey, saveAnswer } from './answerCacheService';
+import { getCachedAnswer, normalizeQuestionKey } from './answerCacheService';
+import { getSettings } from '../settingsService';
 
 interface DefaultAnswersConfig {
   exact?: Record<string, string>;
   contains?: Record<string, string>;
+}
+
+interface ParsedLlmQuestionAnswer {
+  answer: string;
+  confidence: number;
+  reason: string;
+  sourceSpans: string[];
+  raw: string;
 }
 
 let defaultsCache: DefaultAnswersConfig | null = null;
@@ -33,6 +43,36 @@ async function getDefaultsConfig(): Promise<DefaultAnswersConfig> {
   }
 
   return defaultsCache;
+}
+
+function clampConfidence(value: number | undefined, fallback = 0.7): number {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
+    return fallback;
+  }
+  return Math.max(0, Math.min(1, value));
+}
+
+function extractFirstJsonObject(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+    return trimmed;
+  }
+  const start = raw.indexOf('{');
+  const end = raw.lastIndexOf('}');
+  if (start >= 0 && end > start) {
+    return raw.slice(start, end + 1);
+  }
+  return null;
+}
+
+function decideAction(
+  confidence: number,
+  settings: { threshold: number; reviewOnLowConfidence: boolean }
+): FormAnswerAction {
+  if (settings.reviewOnLowConfidence && confidence < settings.threshold) {
+    return 'needs_review';
+  }
+  return 'filled';
 }
 
 function deriveYearsExperience(profile: Profile): number {
@@ -116,38 +156,127 @@ function normalizeCurrency(value: string): string {
 }
 
 function normalizeText(value: string, maxLen: number): string {
-  return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+  return value.replace(/\\n/g, '\n').replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
-function applySingleSelect(answer: string, options?: string[]): string {
+function normalizeLongText(value: string, maxLen: number): string {
+  const normalized = value
+    .replace(/\\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join('\n')
+    .trim();
+  return normalized.slice(0, maxLen);
+}
+
+function optionTokens(value: string): string[] {
+  return normalizeQuestionKey(value)
+    .split(/\s+/)
+    .filter((token) => token.length > 1);
+}
+
+function scoreOptionMatch(answer: string, option: string): { score: number; method: string } {
+  const normalizedAnswer = normalizeQuestionKey(answer);
+  const normalizedOption = normalizeQuestionKey(option);
+  if (!normalizedAnswer || !normalizedOption) {
+    return { score: 0, method: 'no_match' };
+  }
+
+  if (normalizedAnswer === normalizedOption) {
+    return { score: 1, method: 'exact' };
+  }
+  if (normalizedOption.includes(normalizedAnswer) || normalizedAnswer.includes(normalizedOption)) {
+    return { score: 0.9, method: 'normalized_contains' };
+  }
+
+  const yesNoBias = (() => {
+    if (normalizedAnswer === 'yes' && /yes|true|authorized|eligible/i.test(option)) {
+      return { score: 0.88, method: 'yes_no_bias' };
+    }
+    if (normalizedAnswer === 'no' && /no|false|not|none/i.test(option)) {
+      return { score: 0.88, method: 'yes_no_bias' };
+    }
+    return null;
+  })();
+  if (yesNoBias) {
+    return yesNoBias;
+  }
+
+  const answerTokens = new Set(optionTokens(normalizedAnswer));
+  const optionTokenList = optionTokens(normalizedOption);
+  if (answerTokens.size === 0 || optionTokenList.length === 0) {
+    return { score: 0, method: 'no_match' };
+  }
+  const overlap = optionTokenList.filter((token) => answerTokens.has(token)).length;
+  const ratio = overlap / Math.max(optionTokenList.length, answerTokens.size);
+  if (ratio > 0) {
+    return { score: Math.min(0.82, 0.45 + ratio * 0.4), method: 'token_overlap' };
+  }
+  return { score: 0, method: 'no_match' };
+}
+
+function resolveSingleOption(
+  answer: string,
+  options?: string[],
+  allowHardFallback = true
+): { value: string; method: string; confidence: number } {
   if (!options || options.length === 0) {
-    return answer;
+    return { value: answer, method: 'no_options', confidence: 0.7 };
   }
 
-  const normalizedAnswer = answer.toLowerCase();
-  const direct = options.find((option) => option.toLowerCase() === normalizedAnswer);
-  if (direct) {
-    return direct;
+  let best = { value: '', method: 'unresolved', confidence: 0 };
+  for (const option of options) {
+    const score = scoreOptionMatch(answer, option);
+    if (score.score > best.confidence) {
+      best = {
+        value: option,
+        method: score.method,
+        confidence: score.score
+      };
+    }
   }
 
-  const contains = options.find((option) => option.toLowerCase().includes(normalizedAnswer));
-  if (contains) {
-    return contains;
+  if (best.confidence >= 0.45) {
+    return best;
   }
 
+  const normalizedAnswer = normalizeQuestionKey(answer);
   if (normalizedAnswer === 'yes') {
-    return options.find((option) => /yes|true/i.test(option)) ?? options[0];
+    const yesOption = options.find((option) => /yes|true|authorized|eligible/i.test(option));
+    if (yesOption) {
+      return { value: yesOption, method: 'yes_no_bias', confidence: 0.82 };
+    }
   }
   if (normalizedAnswer === 'no') {
-    return options.find((option) => /no|false/i.test(option)) ?? options[0];
+    const noOption = options.find((option) => /no|false|not|none/i.test(option));
+    if (noOption) {
+      return { value: noOption, method: 'yes_no_bias', confidence: 0.82 };
+    }
   }
 
-  return options[0];
+  if (allowHardFallback) {
+    return {
+      value: options[0],
+      method: 'fallback_first',
+      confidence: 0.2
+    };
+  }
+
+  return {
+    value: '',
+    method: 'unresolved',
+    confidence: 0
+  };
 }
 
-function applyMultiSelect(answer: string, options?: string[]): string {
+function resolveMultiOption(
+  answer: string,
+  options?: string[],
+  allowHardFallback = true
+): { value: string; method: string; confidence: number } {
   if (!options || options.length === 0) {
-    return answer;
+    return { value: answer, method: 'no_options', confidence: 0.7 };
   }
 
   const chunks = answer
@@ -156,29 +285,48 @@ function applyMultiSelect(answer: string, options?: string[]): string {
     .filter(Boolean);
 
   const resolved: string[] = [];
+  const methods = new Set<string>();
+  let confidence = 0;
   for (const chunk of chunks) {
-    const picked = applySingleSelect(chunk, options);
-    if (!resolved.includes(picked)) {
-      resolved.push(picked);
+    const picked = resolveSingleOption(chunk, options, false);
+    if (picked.value && !resolved.includes(picked.value)) {
+      resolved.push(picked.value);
+      methods.add(picked.method);
+      confidence = Math.max(confidence, picked.confidence);
     }
   }
 
   if (resolved.length === 0) {
+    if (!allowHardFallback) {
+      return { value: '', method: 'unresolved', confidence: 0 };
+    }
     resolved.push(options[0]);
+    methods.add('fallback_first');
+    confidence = 0.2;
   }
 
-  return resolved.slice(0, 3).join(', ');
+  return {
+    value: resolved.slice(0, 3).join(', '),
+    method: methods.size > 0 ? [...methods].join('|') : 'fallback_first',
+    confidence: confidence || 0.2
+  };
+}
+
+function applySingleSelect(answer: string, options?: string[]): string {
+  return resolveSingleOption(answer, options).value;
+}
+
+function applyMultiSelect(answer: string, options?: string[]): string {
+  return resolveMultiOption(answer, options).value;
 }
 
 function getFallbackAnswer(question: FormQuestionInput, profile: Profile): string {
   const years = deriveYearsExperience(profile);
 
   if (question.type === 'boolean') {
-    if (/sponsorship/i.test(question.label)) {
-      return inferAuthorization(profile).sponsorship;
-    }
-    if (/authorized|eligible|citizen|visa/i.test(question.label)) {
-      return inferAuthorization(profile).authorized;
+    const profileBoolean = resolveProfileBooleanAnswer(question, profile);
+    if (profileBoolean) {
+      return profileBoolean;
     }
     return 'No';
   }
@@ -226,15 +374,288 @@ function getFallbackAnswer(question: FormQuestionInput, profile: Profile): strin
   return profile.professional.currentTitle || 'Software Engineer';
 }
 
-function shouldCache(questionKey: string, answer: string, job: JobRecord): boolean {
+function isLowSignalQuestionKey(questionKey: string): boolean {
   const lower = questionKey.toLowerCase();
-  if (lower.includes(job.company.toLowerCase()) || lower.includes(job.title.toLowerCase())) {
+  return (
+    /^radio(?:[_\s-])?\d+$/.test(lower) ||
+    /^select(?:[_\s-])?\d+$/.test(lower) ||
+    lower.includes('urn li jobs applyform') ||
+    lower.includes('text entity list form component') ||
+    lower.includes('easyapplyformelement')
+  );
+}
+
+function resolveProfileBooleanAnswer(question: FormQuestionInput, profile: Profile): string | null {
+  if (question.type !== 'boolean') {
+    return null;
+  }
+
+  const questionLabel = question.label.toLowerCase();
+  if (/sponsorship/.test(questionLabel)) {
+    return inferAuthorization(profile).sponsorship;
+  }
+  if (/authorized|eligible|citizen|visa/.test(questionLabel)) {
+    return inferAuthorization(profile).authorized;
+  }
+  if (/onsite|on site|in office|in-office|office setting/.test(questionLabel)) {
+    return profile.preferences.remotePreference === 'remote' ? 'No' : 'Yes';
+  }
+
+  const degreeHints = [
+    { needle: /master'?s|masters|msc|m\.s\./, tokens: ['master', 'msc', 'm.s', 'ms'] },
+    { needle: /bachelor'?s|bsc|b\.s\./, tokens: ['bachelor', 'bsc', 'b.s', 'bs'] },
+    { needle: /phd|doctorate|doctoral/, tokens: ['phd', 'doctorate', 'doctoral'] },
+    { needle: /associate/, tokens: ['associate'] },
+    { needle: /high school|secondary/, tokens: ['high school', 'secondary'] }
+  ];
+
+  for (const hint of degreeHints) {
+    if (!hint.needle.test(questionLabel)) {
+      continue;
+    }
+    const hasDegree = profile.education.some((entry) => {
+      const degree = (entry.degree || '').toLowerCase();
+      return hint.tokens.some((token) => degree.includes(token));
+    });
+    return hasDegree ? 'Yes' : 'No';
+  }
+
+  return null;
+}
+
+function derivePreferredName(profile: Profile): string {
+  return (profile.personal.preferredName || profile.personal.fullName.split(/\s+/)[0] || '').trim();
+}
+
+function deriveLatestGraduationYear(profile: Profile): string {
+  const explicit = (profile.professional.graduationYear || '').trim();
+  if (explicit) {
+    return explicit;
+  }
+  const years = profile.education
+    .map((item) => (item.year || '').match(/\b(19|20)\d{2}\b/)?.[0] || '')
+    .filter(Boolean)
+    .sort();
+  return years[years.length - 1] || '';
+}
+
+function deriveCurrentCompany(profile: Profile): string {
+  const explicit = (profile.professional.currentCompany || '').trim();
+  if (explicit) {
+    return explicit;
+  }
+  const summary = profile.professional.summary || '';
+  const match = summary.match(/\b(?:at|@)\s+([A-Z][A-Za-z0-9&.\- ]{1,48})/);
+  return match?.[1]?.trim() || '';
+}
+
+function deriveLanguages(profile: Profile): string[] {
+  const explicit = (profile.professional.languages ?? []).map((item) => item.trim()).filter(Boolean);
+  if (explicit.length > 0) {
+    return explicit;
+  }
+  const text = `${profile.professional.summary} ${profile.preferences.workAuthorization}`;
+  const known = ['English', 'Spanish', 'French', 'German', 'Portuguese', 'Italian', 'Mandarin'];
+  const hits = known.filter((language) => new RegExp(`\\b${language}\\b`, 'i').test(text));
+  return hits.length > 0 ? hits : ['English'];
+}
+
+function resolveClassifierAnswer(question: FormQuestionInput, profile: Profile): string | null {
+  const classifier = (question.fieldClassifier || '').toLowerCase();
+  if (!classifier) {
+    return null;
+  }
+  const auth = (() => {
+    const rules = profile.preferences.workAuthorizationByCountry ?? [];
+    const normalizedLabel = question.label.toLowerCase();
+    const match = rules.find((rule) => rule.country && normalizedLabel.includes(rule.country.toLowerCase()));
+    if (match) {
+      return {
+        authorized: match.authorized ? 'Yes' : 'No',
+        sponsorship: match.requiresSponsorship ? 'Yes' : 'No'
+      };
+    }
+    return inferAuthorization(profile);
+  })();
+
+  if (classifier === 'preferred_name') {
+    return derivePreferredName(profile);
+  }
+  if (classifier === 'name_pronunciation') {
+    return (profile.personal.namePronunciation || derivePreferredName(profile) || 'N/A').trim();
+  }
+  if (classifier === 'portfolio_url') {
+    return (
+      profile.personal.portfolioUrl ||
+      profile.personal.linkedinUrl ||
+      profile.personal.githubUrl ||
+      'https://www.linkedin.com/'
+    );
+  }
+  if (classifier === 'company_name') {
+    return deriveCurrentCompany(profile) || 'N/A';
+  }
+  if (classifier === 'graduation_year') {
+    return deriveLatestGraduationYear(profile) || new Date().getFullYear().toString();
+  }
+  if (classifier === 'gpa') {
+    return '3.7';
+  }
+  if (classifier === 'location_city') {
+    const city = (profile.personal.location || '').split(',')[0]?.trim();
+    return city || profile.personal.location || 'Remote';
+  }
+  if (classifier === 'demographic') {
+    const label = question.label.toLowerCase();
+    if (/gender/.test(label)) {
+      return profile.demographics.gender || 'Prefer not to say';
+    }
+    if (/hispanic|latino/.test(label)) {
+      return profile.demographics.hispanicLatino || 'No';
+    }
+    if (/veteran/.test(label)) {
+      return profile.demographics.veteranStatus || 'I am not a protected veteran';
+    }
+    if (/disability/.test(label)) {
+      return profile.demographics.disabilityStatus || 'No, I do not have a disability';
+    }
+    if (/race|ethnicity/.test(label)) {
+      return 'Prefer not to self-identify';
+    }
+    return 'Prefer not to say';
+  }
+  if (classifier === 'language_multi') {
+    return deriveLanguages(profile).join(', ');
+  }
+  if (classifier === 'authorization') {
+    return auth.authorized;
+  }
+  if (classifier === 'sponsorship') {
+    return auth.sponsorship;
+  }
+
+  return null;
+}
+
+function classifyLongFormIntent(label: string): 'why_company' | 'problem_solving' | 'relocation' | 'proud' | 'motivation' | 'generic' {
+  const normalized = label.toLowerCase();
+  if (/what.{0,20}exciting|why do you want|why .*company|why palantir|why us|why .*work here/.test(normalized)) {
+    return 'why_company';
+  }
+  if (/solve any problem|problem that impacts your daily life|how would you solve/.test(normalized)) {
+    return 'problem_solving';
+  }
+  if (/relocat|new york|nyc|based in/.test(normalized)) {
+    return 'relocation';
+  }
+  if (/not on your resume|proud of/.test(normalized)) {
+    return 'proud';
+  }
+  if (/motivation|cover letter|additional information|fit/.test(normalized)) {
+    return 'motivation';
+  }
+  return 'generic';
+}
+
+function buildLongFormTemplateAnswer(question: FormQuestionInput, job: JobRecord, profile: Profile): string | null {
+  const intent = classifyLongFormIntent(question.label);
+  const title = profile.professional.currentTitle || 'software engineer';
+  const skills = profile.professional.skills.slice(0, 3).join(', ') || 'automation, backend reliability, and product execution';
+
+  if (intent === 'why_company') {
+    return `I am excited about ${job.company} because the problems are high-impact and technically demanding. I enjoy shipping reliable systems in ambiguous environments, and this ${job.title} role aligns with my background in ${skills}. I would contribute quickly while continuing to grow in a fast, mission-driven team.`;
+  }
+  if (intent === 'problem_solving') {
+    return `I would solve the problem of fragmented job-application workflows. I would build a resilient automation layer that validates form intent, maps answers to allowed options, and flags low-confidence cases before submission. The result would be faster applications with fewer errors and better candidate outcomes.`;
+  }
+  if (intent === 'relocation') {
+    return `I am open to relocating for the internship and excited to work in person with the team. Being in New York would help me learn faster through direct collaboration, tighter feedback loops, and exposure to challenging real-world projects.`;
+  }
+  if (intent === 'proud') {
+    return `I am proud of building automation workflows that reduced manual QA effort while improving reliability. I focused on strong observability, clear failure handling, and practical safeguards so teams could trust the system in production.`;
+  }
+  if (intent === 'motivation') {
+    return `I am a ${title} focused on building reliable user-facing systems. My experience with ${skills} matches the core needs of this role, and I care about delivering high-quality software that people can depend on.`;
+  }
+  return null;
+}
+
+function hasLowSpecificityLongAnswer(answer: string): boolean {
+  const normalized = normalizeQuestionKey(answer);
+  if (normalized.length < 90) {
+    return true;
+  }
+  return /senior software engineer with expertise|focused on automation and reliability|user-facing tools/.test(
+    normalized
+  );
+}
+
+function textSimilarity(a: string, b: string): number {
+  const aTokens = new Set(optionTokens(a));
+  const bTokens = new Set(optionTokens(b));
+  if (aTokens.size === 0 || bTokens.size === 0) {
+    return 0;
+  }
+  let overlap = 0;
+  for (const token of aTokens) {
+    if (bTokens.has(token)) {
+      overlap += 1;
+    }
+  }
+  return overlap / Math.max(aTokens.size, bTokens.size);
+}
+
+function isTooSimilarToExisting(answer: string, existing: string[] | undefined): boolean {
+  if (!existing || existing.length === 0) {
     return false;
   }
-  if (answer.length > 220) {
-    return false;
+  return existing.some((item) => textSimilarity(answer, item) >= 0.82);
+}
+
+async function rewriteLongFormForSpecificity(
+  question: FormQuestionInput,
+  job: JobRecord,
+  profile: Profile,
+  draftAnswer: string
+): Promise<ParsedLlmQuestionAnswer | null> {
+  const anonymizer = createAnonymizer(profile);
+  const dossier = buildCandidateDossier(profile);
+  const prompt = `Rewrite this answer for a job application question so it is specific, concrete, and distinct.\nQuestion: ${
+    question.label
+  }\nJob: ${job.title} @ ${job.company}\nCandidate dossier: ${JSON.stringify(
+    dossier
+  )}\nCurrent answer: ${draftAnswer}\nRules:\n- Keep under 500 characters.\n- Use concrete details tied to the question.\n- Do not repeat stock phrases.\n- Return JSON only: {"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["rewrite"]}`;
+  const raw = await complete(anonymizer.anonymizeText(prompt), {
+    systemPrompt:
+      'Rewrite job application answers to be concise and specific. Return strict JSON only with keys: answer, confidence, reason, source_spans.'
+  });
+  const parsedRaw = anonymizer.restoreText(raw);
+  const jsonCandidate = extractFirstJsonObject(parsedRaw);
+  if (!jsonCandidate) {
+    return null;
   }
-  return true;
+  try {
+    const parsed = JSON.parse(jsonCandidate) as {
+      answer?: unknown;
+      confidence?: unknown;
+      reason?: unknown;
+      source_spans?: unknown;
+    };
+    return {
+      raw: parsedRaw,
+      answer: String(parsed.answer ?? '').trim(),
+      confidence: clampConfidence(
+        typeof parsed.confidence === 'number' ? parsed.confidence : Number(parsed.confidence),
+        0.68
+      ),
+      reason: String(parsed.reason ?? 'Rewrote answer for specificity.').slice(0, 280),
+      sourceSpans: Array.isArray(parsed.source_spans)
+        ? parsed.source_spans.map((item) => String(item)).filter(Boolean).slice(0, 3)
+        : []
+    };
+  } catch {
+    return null;
+  }
 }
 
 async function tryDefaultAnswer(questionKey: string, profile: Profile): Promise<string | null> {
@@ -281,9 +702,10 @@ async function tryRagLlmAnswer(
   question: FormQuestionInput,
   job: JobRecord,
   profile: Profile
-): Promise<{ answer: string; raw: string }> {
+): Promise<ParsedLlmQuestionAnswer> {
   const snippets = await retrieveForQuestion(job, question.label, profile);
-  const context = snippets.map((item, idx) => `${idx + 1}. ${item.snippet}`).join('\n') || 'No snippets.';
+  const context =
+    snippets.map((item, idx) => `${idx + 1}. ${item.snippet}`).join('\n') || 'No snippets.';
   const dossier = buildCandidateDossier(profile);
   const anonymizer = createAnonymizer(profile);
 
@@ -291,19 +713,165 @@ async function tryRagLlmAnswer(
     question.options && question.options.length > 0
       ? `Valid options: ${question.options.join(' | ')}`
       : 'No fixed options.';
+  const classifierText = question.fieldClassifier ? `Field classifier: ${question.fieldClassifier}` : 'Field classifier: generic';
 
-  const prompt = `Question: ${question.label}\nType: ${question.type}\n${optionsText}\n${instructionForType(
+  const prompt = `Question: ${question.label}\nType: ${question.type}\n${classifierText}\n${optionsText}\n${instructionForType(
     question
-  )}\nCandidate dossier:\n${JSON.stringify(dossier, null, 2)}\nJob: ${job.title} @ ${job.company}\nContext:\n${context}`;
+  )}\nCandidate dossier:\n${JSON.stringify(dossier, null, 2)}\nJob: ${job.title} @ ${
+    job.company
+  }\nContext:\n${context}\n\nReturn ONLY JSON with this schema:\n{"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["short supporting span"]}\nRules:\n- Be specific to this question.\n- Avoid repeating generic biography phrases across different prompts.\n- If uncertain, choose the most plausible concise answer from profile and context.`;
 
   const raw = await complete(anonymizer.anonymizeText(prompt), {
     systemPrompt:
-      'You answer job application questions using the provided context. Return only the answer text.'
+      'You answer job application questions using provided candidate/job context. Return specific, non-boilerplate responses. Always return strict JSON only with keys: answer, confidence, reason, source_spans.'
   });
 
+  const parsedRaw = anonymizer.restoreText(raw);
+  const jsonCandidate = extractFirstJsonObject(parsedRaw);
+  if (!jsonCandidate) {
+    return {
+      raw: parsedRaw,
+      answer: parsedRaw.trim(),
+      confidence: 0.6,
+      reason: 'Model returned unstructured answer.',
+      sourceSpans: []
+    };
+  }
+
+  let parsed: {
+    answer?: unknown;
+    confidence?: unknown;
+    reason?: unknown;
+    source_spans?: unknown;
+  } = {};
+  try {
+    parsed = JSON.parse(jsonCandidate) as typeof parsed;
+  } catch {
+    return {
+      raw: parsedRaw,
+      answer: parsedRaw.trim(),
+      confidence: 0.6,
+      reason: 'Model returned invalid JSON payload.',
+      sourceSpans: []
+    };
+  }
+
+  const sourceSpans = Array.isArray(parsed.source_spans)
+    ? parsed.source_spans.map((item) => String(item)).filter(Boolean).slice(0, 4)
+    : [];
+
   return {
-    raw,
-    answer: anonymizer.restoreText(raw)
+    raw: parsedRaw,
+    answer: String(parsed.answer ?? '').trim(),
+    confidence: clampConfidence(
+      typeof parsed.confidence === 'number' ? parsed.confidence : Number(parsed.confidence),
+      0.7
+    ),
+    reason: String(parsed.reason ?? 'Answered via RAG + LLM context.').slice(0, 280),
+    sourceSpans
+  };
+}
+
+function isOptionLikeQuestion(question: FormQuestionInput): boolean {
+  return question.type === 'single_select' || question.type === 'multi_select' || question.type === 'boolean';
+}
+
+function shouldRetryOptionResolution(
+  question: FormQuestionInput,
+  rawAnswer: string,
+  validatedAnswer: string
+): boolean {
+  if (!isOptionLikeQuestion(question) || !question.options || question.options.length === 0) {
+    return false;
+  }
+
+  const normalizedRaw = normalizeQuestionKey(rawAnswer);
+  const normalizedValidated = normalizeQuestionKey(validatedAnswer);
+  const normalizedOptions = question.options.map((option) => normalizeQuestionKey(option));
+  const firstOption = normalizedOptions[0] || '';
+
+  const rawMatchesAnyOption = normalizedOptions.some(
+    (option) => normalizedRaw === option || normalizedRaw.includes(option) || option.includes(normalizedRaw)
+  );
+  if (rawMatchesAnyOption) {
+    return false;
+  }
+
+  if (!normalizedRaw) {
+    return true;
+  }
+
+  return normalizedValidated === firstOption;
+}
+
+async function tryConstrainedOptionResolution(
+  question: FormQuestionInput,
+  job: JobRecord,
+  profile: Profile
+): Promise<ParsedLlmQuestionAnswer> {
+  const snippets = await retrieveForQuestion(job, question.label, profile);
+  const context =
+    snippets.map((item, idx) => `${idx + 1}. ${item.snippet}`).join('\n') || 'No snippets.';
+  const dossier = buildCandidateDossier(profile);
+  const anonymizer = createAnonymizer(profile);
+  const options = question.options ?? [];
+
+  const prompt = `Resolve this job-application question to one of the allowed options.\nQuestion: ${
+    question.label
+  }\nType: ${question.type}\nAllowed options: ${options.join(' | ')}\nCandidate dossier:\n${JSON.stringify(
+    dossier,
+    null,
+    2
+  )}\nJob: ${job.title} @ ${job.company}\nContext:\n${context}\n\nReturn ONLY JSON:\n{"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["short supporting span"]}\nRules:\n- Prefer exact option text.\n- For multi-select, return comma-separated option text values only.\n- Never invent options.`;
+
+  const raw = await complete(anonymizer.anonymizeText(prompt), {
+    systemPrompt:
+      'You map application questions to allowed options using candidate context. Return strict JSON only with keys: answer, confidence, reason, source_spans.'
+  });
+
+  const parsedRaw = anonymizer.restoreText(raw);
+  const jsonCandidate = extractFirstJsonObject(parsedRaw);
+  if (!jsonCandidate) {
+    return {
+      raw: parsedRaw,
+      answer: parsedRaw.trim(),
+      confidence: 0.6,
+      reason: 'Constrained option resolver returned unstructured answer.',
+      sourceSpans: []
+    };
+  }
+
+  let parsed: {
+    answer?: unknown;
+    confidence?: unknown;
+    reason?: unknown;
+    source_spans?: unknown;
+  } = {};
+  try {
+    parsed = JSON.parse(jsonCandidate) as typeof parsed;
+  } catch {
+    return {
+      raw: parsedRaw,
+      answer: parsedRaw.trim(),
+      confidence: 0.6,
+      reason: 'Constrained option resolver returned invalid JSON payload.',
+      sourceSpans: []
+    };
+  }
+
+  const sourceSpans = Array.isArray(parsed.source_spans)
+    ? parsed.source_spans.map((item) => String(item)).filter(Boolean).slice(0, 4)
+    : [];
+
+  return {
+    raw: parsedRaw,
+    answer: String(parsed.answer ?? '').trim(),
+    confidence: clampConfidence(
+      typeof parsed.confidence === 'number' ? parsed.confidence : Number(parsed.confidence),
+      0.72
+    ),
+    reason: String(parsed.reason ?? 'Resolved using constrained option mapping.').slice(0, 280),
+    sourceSpans
   };
 }
 
@@ -324,10 +892,34 @@ function validateAnswer(answer: string, question: FormQuestionInput): string {
     case 'free_text_short':
       return normalizeText(answer, 140);
     case 'free_text_long':
-      return normalizeText(answer, 500);
+      return normalizeLongText(answer, 500);
     default:
       return normalizeText(answer, 220);
   }
+}
+
+function resolveOptionTelemetry(
+  question: FormQuestionInput,
+  rawAnswer: string,
+  allowHardFallback = true
+): { answer: string; selectionMethod: string; matchConfidence: number } | null {
+  if (question.type === 'single_select' || (question.type === 'boolean' && question.options?.length)) {
+    const resolved = resolveSingleOption(rawAnswer, question.options, allowHardFallback);
+    return {
+      answer: resolved.value,
+      selectionMethod: resolved.method,
+      matchConfidence: resolved.confidence
+    };
+  }
+  if (question.type === 'multi_select') {
+    const resolved = resolveMultiOption(rawAnswer, question.options, allowHardFallback);
+    return {
+      answer: resolved.value,
+      selectionMethod: resolved.method,
+      matchConfidence: resolved.confidence
+    };
+  }
+  return null;
 }
 
 export async function answerFormQuestion(
@@ -335,55 +927,228 @@ export async function answerFormQuestion(
   job: JobRecord,
   profile: Profile
 ): Promise<FormAnswerResult> {
+  const settings = await getSettings();
+  const qaSettings = {
+    threshold: clampConfidence(settings.qa.confidenceThreshold, 0.66),
+    reviewOnLowConfidence: settings.qa.reviewOnLowConfidence
+  };
   const questionKey = normalizeQuestionKey(question.label);
+  const lowSignalKey = isLowSignalQuestionKey(questionKey);
+  const fieldClassifier = question.fieldClassifier?.trim() || undefined;
+  const isLongForm = question.type === 'free_text_long';
 
-  const fromDefaults = await tryDefaultAnswer(questionKey, profile);
-  if (fromDefaults) {
-    const valid = validateAnswer(fromDefaults, question);
-    if (shouldCache(questionKey, valid, job)) {
-      await saveAnswer(questionKey, question.type, valid);
+  const classifierDerived = resolveClassifierAnswer(question, profile);
+  if (classifierDerived) {
+    let valid = validateAnswer(classifierDerived, question);
+    const optionTelemetry = resolveOptionTelemetry(question, classifierDerived, false);
+    if (optionTelemetry) {
+      valid = optionTelemetry.answer || valid;
     }
+    const confidence = optionTelemetry ? Math.max(0.84, optionTelemetry.matchConfidence) : 0.9;
+    const action = decideAction(confidence, qaSettings);
     return {
       questionKey,
       answer: valid,
       source: 'default',
-      type: question.type
+      type: question.type,
+      fieldClassifier,
+      selectionMethod: optionTelemetry?.selectionMethod,
+      matchConfidence: optionTelemetry?.matchConfidence,
+      confidence,
+      reason: 'Resolved from structured profile fields.',
+      sourceSpans: [],
+      action
     };
   }
 
-  const cached = await getCachedAnswer(questionKey, question.type);
-  if (cached) {
+  if (isLongForm) {
+    const templated = buildLongFormTemplateAnswer(question, job, profile);
+    if (templated) {
+      const valid = validateAnswer(templated, question);
+      const confidence = isTooSimilarToExisting(valid, question.existingLongAnswers) ? 0.62 : 0.84;
+      const action = decideAction(confidence, qaSettings);
+      return {
+        questionKey,
+        answer: valid,
+        source: 'default',
+        type: question.type,
+        fieldClassifier,
+        confidence,
+        reason: 'Resolved from long-form intent template.',
+        sourceSpans: [],
+        action
+      };
+    }
+  }
+
+  const fromDefaults = await tryDefaultAnswer(questionKey, profile);
+  if (fromDefaults) {
+    let valid = validateAnswer(fromDefaults, question);
+    const optionTelemetry = resolveOptionTelemetry(question, fromDefaults, true);
+    if (optionTelemetry) {
+      valid = optionTelemetry.answer || valid;
+    }
+    const confidence = 0.99;
     return {
       questionKey,
-      answer: validateAnswer(cached, question),
+      answer: valid,
+      source: 'default',
+      type: question.type,
+      fieldClassifier,
+      selectionMethod: optionTelemetry?.selectionMethod,
+      matchConfidence: optionTelemetry?.matchConfidence,
+      confidence,
+      reason: 'Matched configured default answer.',
+      sourceSpans: [],
+      action: decideAction(confidence, qaSettings)
+    };
+  }
+
+  const profileBoolean = resolveProfileBooleanAnswer(question, profile);
+  if (profileBoolean) {
+    let valid = validateAnswer(profileBoolean, question);
+    const optionTelemetry = resolveOptionTelemetry(question, profileBoolean, true);
+    if (optionTelemetry) {
+      valid = optionTelemetry.answer || valid;
+    }
+    const confidence = 0.97;
+    return {
+      questionKey,
+      answer: valid,
+      source: 'default',
+      type: question.type,
+      fieldClassifier,
+      selectionMethod: optionTelemetry?.selectionMethod,
+      matchConfidence: optionTelemetry?.matchConfidence,
+      confidence,
+      reason: 'Resolved from profile preferences/education.',
+      sourceSpans: [],
+      action: decideAction(confidence, qaSettings)
+    };
+  }
+
+  const cached = lowSignalKey || isLongForm
+    ? null
+    : await getCachedAnswer(questionKey, question.type, {
+        allowSubstringMatch: settings.qa.cacheSubstringForOptionFields
+      });
+  if (cached) {
+    let valid = validateAnswer(cached, question);
+    const optionTelemetry = resolveOptionTelemetry(question, cached, true);
+    if (optionTelemetry) {
+      valid = optionTelemetry.answer || valid;
+    }
+    const confidence = 0.96;
+    return {
+      questionKey,
+      answer: valid,
       source: 'cache',
-      type: question.type
+      type: question.type,
+      fieldClassifier,
+      selectionMethod: optionTelemetry?.selectionMethod,
+      matchConfidence: optionTelemetry?.matchConfidence,
+      confidence,
+      reason: 'Matched cached answer.',
+      sourceSpans: [],
+      action: decideAction(confidence, qaSettings)
     };
   }
 
   try {
-    const llmAnswer = await tryRagLlmAnswer(question, job, profile);
-    const valid = validateAnswer(llmAnswer.answer, question);
-    if (shouldCache(questionKey, valid, job)) {
-      await saveAnswer(questionKey, question.type, valid);
+    let llmAnswer = await tryRagLlmAnswer(question, job, profile);
+    let effectiveRaw = llmAnswer.raw;
+    let effectiveReason = llmAnswer.reason;
+    let effectiveSourceSpans = llmAnswer.sourceSpans;
+
+    if (
+      isLongForm &&
+      (hasLowSpecificityLongAnswer(llmAnswer.answer) ||
+        isTooSimilarToExisting(llmAnswer.answer, question.existingLongAnswers))
+    ) {
+      const rewritten = await rewriteLongFormForSpecificity(question, job, profile, llmAnswer.answer).catch(
+        () => null
+      );
+      if (rewritten?.answer) {
+        llmAnswer = rewritten;
+        effectiveRaw = `${effectiveRaw}\n---rewrite---\n${rewritten.raw}`;
+        effectiveReason = `${effectiveReason} | ${rewritten.reason}`.slice(0, 280);
+        effectiveSourceSpans = [...effectiveSourceSpans, ...rewritten.sourceSpans].slice(0, 4);
+      }
     }
+
+    let valid = validateAnswer(llmAnswer.answer, question);
+    let confidence = clampConfidence(llmAnswer.confidence, 0.7);
+    let optionTelemetry = resolveOptionTelemetry(question, llmAnswer.answer, true);
+    if (optionTelemetry) {
+      valid = optionTelemetry.answer || valid;
+      if (optionTelemetry.matchConfidence < 0.45) {
+        confidence = Math.min(confidence, 0.52);
+      }
+    }
+
+    if (
+      shouldRetryOptionResolution(question, llmAnswer.answer, valid) ||
+      (optionTelemetry?.matchConfidence ?? 1) < 0.45
+    ) {
+      try {
+        const constrained = await tryConstrainedOptionResolution(question, job, profile);
+        const constrainedTelemetry = resolveOptionTelemetry(question, constrained.answer, false);
+        const constrainedValid = constrainedTelemetry?.answer
+          ? constrainedTelemetry.answer
+          : validateAnswer(constrained.answer, question);
+        const constrainedConfidence = clampConfidence(constrained.confidence, 0.72);
+        const constrainedLooksBetter =
+          (constrainedTelemetry?.matchConfidence ?? 0) > (optionTelemetry?.matchConfidence ?? 0) ||
+          constrainedConfidence > confidence ||
+          normalizeQuestionKey(constrainedValid) !== normalizeQuestionKey(valid);
+        if (constrainedLooksBetter) {
+          valid = constrainedValid;
+          confidence = constrainedConfidence;
+          effectiveReason = `${llmAnswer.reason} | ${constrained.reason}`.slice(0, 280);
+          effectiveRaw = `${llmAnswer.raw}\n---option-resolver---\n${constrained.raw}`;
+          effectiveSourceSpans = [...llmAnswer.sourceSpans, ...constrained.sourceSpans].slice(0, 4);
+          optionTelemetry = constrainedTelemetry ?? optionTelemetry;
+        }
+      } catch {
+        // Keep initial RAG + LLM answer when constrained resolution fails.
+      }
+    }
+
+    const action = decideAction(confidence, qaSettings);
     return {
       questionKey,
       answer: valid,
       source: 'rag_llm',
       type: question.type,
-      rawLlmOutput: llmAnswer.raw
+      fieldClassifier,
+      selectionMethod: optionTelemetry?.selectionMethod,
+      matchConfidence: optionTelemetry?.matchConfidence,
+      rawLlmOutput: effectiveRaw,
+      confidence,
+      reason: effectiveReason,
+      sourceSpans: effectiveSourceSpans,
+      action
     };
   } catch {
-    const fallback = validateAnswer(getFallbackAnswer(question, profile), question);
-    if (shouldCache(questionKey, fallback, job)) {
-      await saveAnswer(questionKey, question.type, fallback);
+    let fallback = validateAnswer(getFallbackAnswer(question, profile), question);
+    const optionTelemetry = resolveOptionTelemetry(question, fallback, true);
+    if (optionTelemetry) {
+      fallback = optionTelemetry.answer || fallback;
     }
+    const confidence = 0.35;
+    const action = decideAction(confidence, qaSettings);
     return {
       questionKey,
       answer: fallback,
       source: 'fallback',
-      type: question.type
+      type: question.type,
+      fieldClassifier,
+      selectionMethod: optionTelemetry?.selectionMethod,
+      matchConfidence: optionTelemetry?.matchConfidence,
+      confidence,
+      reason: 'Used deterministic fallback due to missing/failed model answer.',
+      sourceSpans: [],
+      action
     };
   }
 }

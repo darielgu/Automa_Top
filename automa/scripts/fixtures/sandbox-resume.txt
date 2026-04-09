@@ -20,7 +20,7 @@ Software Engineer, Sample Labs (2018-2021)
 - Implemented integrations with third-party APIs and improved reliability through retries and alerts.
 
 EDUCATION
-B.S. Computer Science, State University
+B.S. Computer Science, San Diego State University
 
 SKILLS
 TypeScript, JavaScript, Node.js, React, PostgreSQL, Prisma, Playwright, Python, AWS, Docker, CI/CD

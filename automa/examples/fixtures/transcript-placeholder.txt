@@ -1,0 +1,9 @@
+UNOFFICIAL TRANSCRIPT PLACEHOLDER
+
+Student: Test Candidate
+Institution: San Diego State University
+Program: Bachelor's Degree in Computer Science
+Expected Graduation: 2027
+GPA: 3.7
+
+Replace this file path in Profile -> Transcript Path with your real transcript file.

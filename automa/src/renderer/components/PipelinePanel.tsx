@@ -721,6 +721,10 @@ export function PipelinePanel(): ReactElement {
                         />
                         <div className="meta">
                           type: {answer.fieldType} | source: {answer.source}
+                          {answer.fieldClassifier ? ` | classifier: ${answer.fieldClassifier}` : ''}
+                          {typeof answer.matchConfidence === 'number'
+                            ? ` | match: ${answer.matchConfidence.toFixed(2)}`
+                            : ''}
                         </div>
                       </label>
                     ))}

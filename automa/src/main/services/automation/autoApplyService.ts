@@ -25,6 +25,7 @@ import { canUseWorkdayAutoLogin, evaluatePreApplyPolicy } from '../policy/policy
 import { logAutomationEvent, logPipelineEvent } from '../observability/observabilityService';
 import { applyToPortalJob } from './portalAutomation';
 import { getSettings } from '../settingsService';
+import { initAutomationSession } from './automationService';
 
 interface SelectedResume {
   id: string;
@@ -225,7 +226,9 @@ async function logPortalAutomationResult(input: {
   const telemetryAnswers = input.result.questionAnswers.map((entry) => ({
     question: entry.question,
     type: entry.type,
-    source: entry.source
+    source: entry.source,
+    confidence: entry.confidence ?? null,
+    action: entry.action ?? null
   }));
   const filledFieldSet = {
     firstName: input.result.filledFields.includes('firstName'),
@@ -247,13 +250,21 @@ async function logPortalAutomationResult(input: {
       jobUrl: input.job.url,
       state: input.result.state,
       reasonCode: input.result.reasonCode ?? null,
+      applyCtaType: input.result.applyCtaType ?? null,
+      externalCaptureMethod: input.result.externalCaptureMethod ?? null,
+      externalApplyUrl: input.result.externalApplyUrl ?? null,
+      handoffPlatform: input.result.handoffPlatform ?? null,
       reachedEasyApply: input.result.reachedEasyApply,
       reachedReviewStep: input.result.reachedReviewStep,
+      portalStepState: input.result.portalStepState ?? null,
+      authStageTransitions: input.result.authStageTransitions ?? [],
       filledFields: input.result.filledFields,
       filledFieldSet,
       questionAnswerCount: input.result.questionAnswers.length,
       questionAnswers: telemetryAnswers,
       detectedButtons: input.result.detectedButtons,
+      submitAttempts: input.result.submitAttempts ?? [],
+      consentActions: input.result.consentActions ?? [],
       resumeUsed: input.result.resumeUsed
         ? {
             id: input.result.resumeUsed.id,
@@ -328,6 +339,71 @@ async function runPortalJobInRun(input: {
   });
 
   const settings = await getSettings();
+
+  if (input.job.platform === 'linkedin') {
+    try {
+      const sessionStatus = await initAutomationSession({
+        headless: input.headless ?? false,
+        cdpEndpoint: input.cdpEndpoint,
+        autoDetectCdp: true,
+        requireCdp: true,
+        launchBrowserIfMissing: true,
+        launchUrl: 'https://www.linkedin.com/feed/'
+      });
+      if (sessionStatus.sessionType !== 'cdp') {
+        await transitionRunApplicationState({
+          runId: input.runId,
+          jobId: input.job.id,
+          state: 'failed',
+          reasonCode: 'LINKEDIN_SESSION_UNAVAILABLE'
+        });
+        const failed = buildFailedResult({
+          job: input.job,
+          runId: input.runId,
+          applicationId: application.id,
+          selectedResume,
+          reasonCode: 'LINKEDIN_SESSION_UNAVAILABLE',
+          notes: [
+            'LinkedIn automation requires a reusable browser session from the user profile, but CDP attach is unavailable.',
+            ...preflightNotes
+          ]
+        });
+        await logPortalAutomationResult({
+          runId: input.runId,
+          applicationId: application.id,
+          job: input.job,
+          result: failed
+        });
+        return failed;
+      }
+    } catch (error) {
+      await transitionRunApplicationState({
+        runId: input.runId,
+        jobId: input.job.id,
+        state: 'failed',
+        reasonCode: 'LINKEDIN_SESSION_UNAVAILABLE'
+      });
+      const failed = buildFailedResult({
+        job: input.job,
+        runId: input.runId,
+        applicationId: application.id,
+        selectedResume,
+        reasonCode: 'LINKEDIN_SESSION_UNAVAILABLE',
+        notes: [
+          error instanceof Error ? error.message : 'Unable to attach to reusable LinkedIn browser session.',
+          ...preflightNotes
+        ]
+      });
+      await logPortalAutomationResult({
+        runId: input.runId,
+        applicationId: application.id,
+        job: input.job,
+        result: failed
+      });
+      return failed;
+    }
+  }
+
   const policyDecision = evaluatePreApplyPolicy({
     runConfig: input.runConfig,
     job: toJobContext(input.job),
@@ -335,7 +411,12 @@ async function runPortalJobInRun(input: {
     submittedToday: input.submittedToday,
     submittedInRun: input.processedInRun,
     perDayCap: settings.applyDefaults.maxApplicationsPerDay,
-    allowAutonomousSubmissions: settings.applyDefaults.allowAutonomousSubmissions
+    allowAutonomousSubmissions: settings.applyDefaults.allowAutonomousSubmissions,
+    allowAccountCreation:
+      input.job.platform === 'workday' &&
+      input.profile.workday.allowAccountCreationWorkday &&
+      input.runConfig.useSavedWorkdayCredentials &&
+      input.runConfig.confirmNonDryRunSubmission
   });
 
   await logPipelineEvent({
@@ -378,40 +459,28 @@ async function runPortalJobInRun(input: {
     runConfig: input.runConfig,
     profile: input.profile
   });
-
-  if (input.job.platform === 'workday' && !workdayAutoLoginAllowed) {
-    await transitionRunApplicationState({
-      runId: input.runId,
-      jobId: input.job.id,
-      state: 'skipped',
-      reasonCode: 'WORKDAY_MANUAL_LOGIN_REQUIRED'
-    });
-    const skipped = buildSkippedResult({
-      job: input.job,
-      runId: input.runId,
-      applicationId: application.id,
-      selectedResume,
-      reasonCode: 'WORKDAY_MANUAL_LOGIN_REQUIRED',
-      notes: [
-        'Workday auto-login is disabled by policy contract; manual login required.',
-        ...preflightNotes,
-        policyDecision.message
-      ]
-    });
-    await logPortalAutomationResult({
-      runId: input.runId,
-      applicationId: application.id,
-      job: input.job,
-      result: skipped
-    });
-    return skipped;
+  const workdayCredentialEntryAllowed =
+    input.job.platform === 'workday' &&
+    input.runConfig.useSavedWorkdayCredentials &&
+    input.profile.workday.allowAutoLoginWorkday;
+  const workdayAccountCreationAllowed =
+    input.job.platform === 'workday' &&
+    input.runConfig.useSavedWorkdayCredentials &&
+    input.profile.workday.allowAccountCreationWorkday;
+  const portalRunNotes = [...preflightNotes];
+  if (input.job.platform === 'workday' && !workdayCredentialEntryAllowed) {
+    portalRunNotes.push('Workday credential entry disabled; waiting for existing/manual session authentication.');
+  } else if (input.job.platform === 'workday' && !workdayAutoLoginAllowed) {
+    portalRunNotes.push(
+      'Workday credential entry enabled, but saved credentials are incomplete; continuing with existing/manual login session context.'
+    );
   }
 
   const maxAttempts = Math.max(1, input.retryLimit);
   let lastError: ClassifiedError | null = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
-      const simulation = await applyToPortalJob({
+      let simulation = await applyToPortalJob({
         job: toJobContext(input.job),
         profile: input.profile,
         runConfig: input.runConfig,
@@ -425,10 +494,70 @@ async function runPortalJobInRun(input: {
         resumeDescriptor: selectedResume,
         workdayLogin: {
           allowed: workdayAutoLoginAllowed,
+          allowCredentialEntry: workdayCredentialEntryAllowed,
+          allowAccountCreation: workdayAccountCreationAllowed,
           email: input.profile.workday.email,
           password: input.profile.workday.password
         }
       });
+
+      if (
+        input.job.platform === 'linkedin' &&
+        simulation.reasonCode === 'LINKEDIN_EXTERNAL_APPLY_CAPTURED' &&
+        simulation.externalApplyUrl
+      ) {
+        const handoffPlatform = inferPlatformFromUrl(simulation.externalApplyUrl);
+        if (handoffPlatform !== 'linkedin' && handoffPlatform !== 'other') {
+          const handedOff = await applyToPortalJob({
+            job: {
+              ...toJobContext(input.job),
+              url: simulation.externalApplyUrl,
+              platform: handoffPlatform,
+              title: input.job.title,
+              company: input.job.company
+            },
+            profile: input.profile,
+            runConfig: input.runConfig,
+            resumePath: selectedResume?.storedPath,
+            headless: input.headless ?? false,
+            cdpEndpoint: input.cdpEndpoint,
+            persistence: {
+              runId: input.runId,
+              applicationId: application.id
+            },
+            resumeDescriptor: selectedResume,
+            workdayLogin: {
+              allowed: workdayAutoLoginAllowed,
+              allowCredentialEntry: workdayCredentialEntryAllowed,
+              allowAccountCreation: workdayAccountCreationAllowed,
+              email: input.profile.workday.email,
+              password: input.profile.workday.password
+            }
+          });
+          simulation = {
+            ...handedOff,
+            jobId: input.job.id,
+            jobUrl: input.job.url,
+            externalApplyUrl: simulation.externalApplyUrl,
+            handoffPlatform,
+            notes: [
+              ...simulation.notes,
+              `LinkedIn external apply handoff routed to ${handoffPlatform}.`,
+              ...handedOff.notes
+            ]
+          };
+        } else {
+          simulation = {
+            ...simulation,
+            state: 'skipped',
+            reasonCode: 'LINKEDIN_EXTERNAL_APPLY_NOT_CAPTURED',
+            notes: [
+              ...simulation.notes,
+              'LinkedIn external apply URL was captured, but the destination platform is unsupported.'
+            ]
+          };
+        }
+      }
 
       await transitionRunApplicationState({
         runId: input.runId,
@@ -443,7 +572,7 @@ async function runPortalJobInRun(input: {
         applicationId: application.id,
         notes: [
           ...simulation.notes,
-          ...preflightNotes,
+          ...portalRunNotes,
           policyDecision.message,
           `Run ${input.runId} state persisted as ${simulation.state}.`
         ]

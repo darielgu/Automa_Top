@@ -18,6 +18,11 @@
     "useSavedWorkdayCredentialsByDefault": false,
     "allowAutonomousSubmissions": false
   },
+  "qa": {
+    "confidenceThreshold": 0.66,
+    "reviewOnLowConfidence": true,
+    "cacheSubstringForOptionFields": true
+  },
   "analytics": {
     "includeLlmUsageSummary": false
   },
@@ -40,5 +45,14 @@
     "firstRunCompleted": false,
     "acceptedSafetyNotice": false,
     "lastCompletedAt": null
+  },
+  "automationSession": {
+    "autoAttachCdp": true,
+    "defaultCdpEndpoint": "http://127.0.0.1:9222",
+    "fallbackToEmbeddedForNonLinkedIn": true,
+    "autoLaunchChromeForCdp": true,
+    "chromeProfileMode": "managed",
+    "chromeProfileDirectory": "Default",
+    "chromeRemoteDebuggingPort": 9222
   }
 }

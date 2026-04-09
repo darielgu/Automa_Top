@@ -49,7 +49,13 @@ async function checkSettingsContract(): Promise<DiagnosticCheck> {
       Array.isArray(settings.llm.fallbackChain) &&
       typeof settings.applyDefaults.maxApplicationsPerDay === 'number' &&
       typeof settings.analytics.includeLlmUsageSummary === 'boolean' &&
-      typeof settings.onboarding.firstRunCompleted === 'boolean';
+      typeof settings.onboarding.firstRunCompleted === 'boolean' &&
+      typeof settings.automationSession.autoAttachCdp === 'boolean' &&
+      typeof settings.automationSession.fallbackToEmbeddedForNonLinkedIn === 'boolean' &&
+      typeof settings.automationSession.autoLaunchChromeForCdp === 'boolean' &&
+      typeof settings.automationSession.chromeProfileMode === 'string' &&
+      typeof settings.automationSession.chromeProfileDirectory === 'string' &&
+      typeof settings.automationSession.chromeRemoteDebuggingPort === 'number';
 
     if (!valid) {
       return fail('settings_contract', 'Settings are missing one or more required fields.');

@@ -1,0 +1,358 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - link "Verkada Logo" [ref=e5] [cursor=pointer]:
+        - /url: https://www.verkada.com/careers/
+        - img "Verkada Logo" [ref=e6]
+      - generic [ref=e7]:
+        - generic [ref=e10]: New
+        - generic [ref=e11]:
+          - generic [ref=e12]:
+            - heading "Frontend Software Engineering Intern - Fall 2026" [level=1] [ref=e13]
+            - generic [ref=e14]:
+              - img [ref=e15]
+              - generic [ref=e17]: San Mateo, CA United States
+          - button "Apply" [ref=e18] [cursor=pointer]
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - heading "Who We Are" [level=3] [ref=e21]:
+              - strong [ref=e22]: Who We Are
+            - paragraph [ref=e23]:
+              - text: Verkada is transforming how organizations protect their people and places with an integrated, AI-powered platform. A leader in cloud physical security, Verkada helps organizations strengthen safety and efficiency through one connected software platform that includes solutions for video security, access control, air quality sensors, alarms, intercoms, and visitor management.
+              - text: Over 30,000 organizations worldwide, including more than 100+ companies in the Fortune 500, trust Verkada as their physical security layer for easier management, intelligent control, and scalable deployments. Founded in 2016, Verkada has expanded rapidly with 15 offices and 2,200+ full-time employees.
+          - generic [ref=e24]:
+            - heading "About the Role" [level=3] [ref=e25]:
+              - strong [ref=e26]: About the Role
+            - generic [ref=e27]: Verkada is looking for software engineering interns to join our team for an exciting and challenging internship. We are seeking interns who will thrive in a startup culture working alongside teammates to launch products that will be utilized by customers across the globe. As an intern working with the Frontend Engineering team, you will have opportunities to work across the full software stack and collaborate cross-functionally to build the latest iterations of Verkada’s flagship software enabling our best-in-class security systems.
+            - generic [ref=e29]: We are committed to a thriving in-office culture. This role requires that you be on-site at our HQ in San Mateo, CA.
+            - heading "What You'll Do" [level=3] [ref=e30]:
+              - strong [ref=e31]: What You'll Do
+            - generic [ref=e32]:
+              - list [ref=e33]:
+                - listitem [ref=e34]: Build best in class product experiences across our Command web platform (React) and mobile applications (React Native)
+                - listitem [ref=e35]: Comfortable leading whole projects from design to implementation
+                - listitem [ref=e36]: Work cross-functionally with product, design, and the engineering team to create features which delight users and customers
+              - heading "What You Bring" [level=3] [ref=e37]:
+                - strong [ref=e38]: What You Bring
+              - list [ref=e39]:
+                - listitem [ref=e40]:
+                  - strong [ref=e41]: "Ability to work at Verkada HQ during Fall 2026 (proposed internship dates: August 31 to December 18)"
+                - listitem [ref=e42]: Actively pursuing a Bachelor's or Master's degree in Computer Science or similar technical field of study and graduating by June 2027
+                - listitem [ref=e43]: Internship experience developing and launching products
+                - listitem [ref=e44]: Experience building reusable components, utilizing CSS pre-processors and building pixel perfect user interfaces
+                - listitem [ref=e45]: Proficient understanding of JavaScript or TypeScript, including contexts, prototypes/classes and closures
+                - listitem [ref=e46]: Experience working with a modern web framework such as Angular.js, React or Vue
+                - listitem [ref=e47]: Eye for design, product details, and polish
+              - generic [ref=e49]:
+                - heading "US Intern Benefits" [level=3] [ref=e50]:
+                  - strong [ref=e51]: US Intern Benefits
+                - generic [ref=e52]: "At Verkada, we believe that internships should be as rewarding, supportive, and fun as they are impactful! That’s why we’re committed to providing a world-class experience that supports both your personal well-being and professional growth. Here are just a few of the perks and benefits you can expect as a Verkada Software Engineering intern:"
+                - list [ref=e53]:
+                  - listitem [ref=e54]: Monthly housing stipend in addition to a competitive hourly wage
+                  - listitem [ref=e55]: Daily lunch catered onsite, complimentary barista-made drinks, and fully stocked snacks to keep you fueled
+                  - listitem [ref=e56]: Intern-exclusive events and mixers, including opportunities to connect with other interns across different teams
+                  - listitem [ref=e57]: Cross-functional collaboration opportunities, giving you real exposure to how teams work together at Verkada
+                  - listitem [ref=e58]: Lunch & Learns with company executives — hear directly from leaders and gain insight into building a successful career
+                  - listitem [ref=e59]: And more! From team-building activities to mentorship opportunities, we’re here to support your growth every step of the way
+                - generic [ref=e61]:
+                  - heading "Additional Information" [level=3] [ref=e62]:
+                    - strong [ref=e63]: Additional Information
+                  - list [ref=e64]:
+                    - listitem [ref=e65]: We do sponsor and take over sponsorship of employment visas for this role. If we make you an offer, we will make every reasonable effort to get you a visa.
+          - generic [ref=e67]:
+            - generic [ref=e70]:
+              - paragraph [ref=e71]:
+                - strong [ref=e73]: Pay Disclosure
+              - paragraph [ref=e74]: At Verkada, we want to attract and retain the best employees, and compensate them in a way that appropriately and fairly values their individual contribution to the company. With that in mind, we carefully consider a number of factors to determine the appropriate starting pay for an employee, including their primary work location and an assessment of a candidate’s skills and experience, as well as market demands and internal parity. This estimate can vary based on the factors described above, so the actual starting base pay may be above or below this range. Base pay is also just one component of Verkada’s total rewards package. A Verkada employee may be eligible for additional forms of compensation, depending on their role, including sales incentives, discretionary bonuses, and/or equity in the company in the form of Restricted Stock Units (RSUs).
+            - paragraph [ref=e75]: Estimated Hourly Pay Range
+            - paragraph [ref=e76]: $55 - $65 USD
+          - generic [ref=e77]:
+            - heading "Verkada Is An Equal Opportunity Employer" [level=3] [ref=e78]:
+              - strong [ref=e79]: Verkada Is An Equal Opportunity Employer
+            - paragraph [ref=e80]: As an equal opportunity employer, Verkada is committed to providing employment opportunities to all individuals. All applicants for positions at Verkada will be treated without regard to race, color, ethnicity, religion, sex, gender, gender identity and expression, sexual orientation, national origin, disability, age, marital status, veteran status, pregnancy, or any other basis prohibited by applicable law.
+            - paragraph [ref=e81]:
+              - emphasis [ref=e82]:
+                - text: Your application will be handled in accordance with our
+                - link "Candidate Privacy Policy" [ref=e83] [cursor=pointer]:
+                  - /url: https://www.verkada.com/privacy/candidate-privacy-policy
+                - text: .
+        - generic [ref=e84]:
+          - img [ref=e85]
+          - generic [ref=e87]:
+            - paragraph [ref=e88]: Create a Job Alert
+            - paragraph [ref=e89]: Interested in building your career at Verkada? Get future opportunities sent straight to your email.
+            - link "Create alert" [ref=e90] [cursor=pointer]:
+              - /url: https://my.greenhouse.io/users/sign_in?job_board=verkada&source=job_alert_post
+      - separator [ref=e91]
+      - generic [ref=e92]:
+        - generic [ref=e94]:
+          - heading "Apply for this job" [level=2] [ref=e96]
+          - generic [ref=e97]:
+            - paragraph [ref=e99]: "*"
+            - paragraph [ref=e100]: indicates a required field
+        - generic [ref=e101]:
+          - generic [ref=e102]:
+            - generic [ref=e105]:
+              - generic [ref=e106]: First Name*
+              - textbox "First Name" [ref=e107]
+            - generic [ref=e110]:
+              - generic [ref=e111]: Last Name*
+              - textbox "Last Name" [ref=e112]
+            - generic [ref=e115]:
+              - generic [ref=e116]: Preferred First Name
+              - textbox "Preferred First Name" [ref=e117]
+            - generic [ref=e120]:
+              - generic [ref=e121]: Email*
+              - textbox "Email" [ref=e122]
+            - group "Phone" [ref=e124]:
+              - generic [ref=e125]: Phone
+              - generic [ref=e128]:
+                - generic [ref=e129]: Country*
+                - generic [ref=e130]:
+                  - log [ref=e132]
+                  - generic [ref=e134]:
+                    - combobox "Country" [ref=e137]
+                    - button "Toggle flyout" [ref=e139] [cursor=pointer]:
+                      - img [ref=e140]
+                  - textbox
+              - generic [ref=e144]:
+                - generic [ref=e145]: Phone*
+                - textbox "Phone" [ref=e147]
+            - generic [ref=e148]:
+              - generic [ref=e150]:
+                - generic [ref=e151]: Location (City)*
+                - generic [ref=e152]:
+                  - log [ref=e154]
+                  - combobox "Location (City)" [ref=e159]
+                  - textbox
+              - button "Locate me" [ref=e160] [cursor=pointer]
+            - group "Resume/CV*" [ref=e162]:
+              - generic [ref=e163]: Resume/CV*
+              - generic [ref=e165]:
+                - generic [ref=e167]:
+                  - button "Attach" [ref=e168] [cursor=pointer]
+                  - generic [ref=e169]: Attach
+                  - button "Attach" [ref=e170]
+                - button "Dropbox" [ref=e172] [cursor=pointer]
+                - button "Google Drive" [ref=e174] [cursor=pointer]
+                - generic [ref=e176]:
+                  - button "Enter manually" [ref=e177] [cursor=pointer]
+                  - generic [ref=e178]: Enter manually
+                - paragraph [ref=e179]: "Accepted file types: pdf, doc, docx, txt, rtf"
+          - generic [ref=e180]:
+            - generic [ref=e181]:
+              - separator [ref=e182]
+              - paragraph [ref=e184]: Education
+              - generic [ref=e186]:
+                - generic [ref=e187]: School*
+                - generic [ref=e188]:
+                  - log [ref=e190]
+                  - generic [ref=e192]:
+                    - generic [ref=e193]:
+                      - generic [ref=e194]: Select...
+                      - combobox "School" [ref=e196]
+                    - button "Toggle flyout" [ref=e198] [cursor=pointer]:
+                      - img [ref=e199]
+                  - textbox
+              - generic [ref=e202]:
+                - generic [ref=e203]: Degree*
+                - generic [ref=e204]:
+                  - log [ref=e206]
+                  - generic [ref=e208]:
+                    - generic [ref=e209]:
+                      - generic [ref=e210]: Select...
+                      - combobox "Degree" [ref=e212]
+                    - button "Toggle flyout" [ref=e214] [cursor=pointer]:
+                      - img [ref=e215]
+                  - textbox
+              - generic [ref=e218]:
+                - generic [ref=e219]: Discipline*
+                - generic [ref=e220]:
+                  - log [ref=e222]
+                  - generic [ref=e224]:
+                    - generic [ref=e225]:
+                      - generic [ref=e226]: Select...
+                      - combobox "Discipline" [ref=e228]
+                    - button "Toggle flyout" [ref=e230] [cursor=pointer]:
+                      - img [ref=e231]
+                  - textbox
+              - generic [ref=e234]:
+                - generic [ref=e236]:
+                  - generic [ref=e237]: End date month*
+                  - generic [ref=e238]:
+                    - log [ref=e240]
+                    - generic [ref=e242]:
+                      - generic [ref=e243]:
+                        - generic [ref=e244]: Select...
+                        - combobox "End date month" [ref=e246]
+                      - button "Toggle flyout" [ref=e248] [cursor=pointer]:
+                        - img [ref=e249]
+                    - textbox
+                - generic [ref=e252]:
+                  - generic [ref=e253]: End date year*
+                  - spinbutton "End date year" [ref=e254]
+            - button "Add another" [ref=e255] [cursor=pointer]
+          - generic [ref=e256]:
+            - separator [ref=e257]
+            - generic [ref=e260]:
+              - generic [ref=e261]: LinkedIn Profile*
+              - textbox "LinkedIn Profile" [ref=e262]
+            - generic [ref=e263]:
+              - group "Undergraduate Transcript*" [ref=e264]:
+                - generic [ref=e265]: Undergraduate Transcript*
+                - generic [ref=e267]:
+                  - generic [ref=e269]:
+                    - button "Attach" [ref=e270] [cursor=pointer]
+                    - generic [ref=e271]: Attach
+                    - button "Attach" [ref=e272]
+                  - button "Dropbox" [ref=e274] [cursor=pointer]
+                  - button "Google Drive" [ref=e276] [cursor=pointer]
+                  - paragraph [ref=e277]: "Accepted file types: pdf, doc, docx, txt, rtf"
+              - paragraph [ref=e280]: Please upload any unofficial undergraduate transcripts (BS)
+            - generic [ref=e281]:
+              - group "Graduate Transcript" [ref=e282]:
+                - generic [ref=e283]: Graduate Transcript
+                - generic [ref=e285]:
+                  - generic [ref=e287]:
+                    - button "Attach" [ref=e288] [cursor=pointer]
+                    - generic [ref=e289]: Attach
+                    - button "Attach" [ref=e290]
+                  - button "Dropbox" [ref=e292] [cursor=pointer]
+                  - button "Google Drive" [ref=e294] [cursor=pointer]
+                  - paragraph [ref=e295]: "Accepted file types: pdf, doc, docx, txt, rtf"
+              - paragraph [ref=e298]: Please upload any graduate transcript (MS, PhD)
+            - generic [ref=e301]:
+              - generic [ref=e302]: When do you graduate?*
+              - generic [ref=e303]:
+                - log [ref=e305]
+                - generic [ref=e307]:
+                  - generic [ref=e308]:
+                    - generic [ref=e309]: Select...
+                    - combobox "When do you graduate?" [ref=e311]
+                  - button "Toggle flyout" [ref=e313] [cursor=pointer]:
+                    - img [ref=e314]
+                - textbox
+            - generic [ref=e316]:
+              - generic [ref=e318]:
+                - generic [ref=e319]: What is your GPA?*
+                - generic [ref=e320]:
+                  - log [ref=e322]
+                  - generic [ref=e324]:
+                    - generic [ref=e325]:
+                      - generic [ref=e326]: Select...
+                      - combobox "What is your GPA?" [ref=e328]
+                    - button "Toggle flyout" [ref=e330] [cursor=pointer]:
+                      - img [ref=e331]
+                  - textbox
+              - paragraph [ref=e335]: Please choose the closest conversion
+          - generic [ref=e336]:
+            - separator [ref=e337]
+            - generic [ref=e338]:
+              - heading "Voluntary Self-Identification" [level=2] [ref=e339]
+              - paragraph [ref=e340]: For government reporting purposes, we ask candidates to respond to the below self-identification survey. Completion of the form is entirely voluntary. Whatever your decision, it will not be considered in the hiring process or thereafter. Any information that you do provide will be recorded and maintained in a confidential file.
+              - paragraph [ref=e341]: As set forth in Verkada’s Equal Employment Opportunity policy, we do not discriminate on the basis of any protected group status under any applicable law.
+            - generic [ref=e344]:
+              - generic [ref=e345]: Gender*
+              - generic [ref=e346]:
+                - log [ref=e348]
+                - generic [ref=e350]:
+                  - generic [ref=e351]:
+                    - generic [ref=e352]: Select...
+                    - combobox "Gender" [ref=e354]
+                  - button "Toggle flyout" [ref=e356] [cursor=pointer]:
+                    - img [ref=e357]
+                - textbox
+            - generic [ref=e359]:
+              - generic [ref=e361]:
+                - generic [ref=e362]: Are you Hispanic/Latino?*
+                - generic [ref=e363]:
+                  - log [ref=e365]
+                  - generic [ref=e367]:
+                    - generic [ref=e368]:
+                      - generic [ref=e369]: Select...
+                      - combobox "Are you Hispanic/Latino?" [ref=e371]
+                    - button "Toggle flyout" [ref=e373] [cursor=pointer]:
+                      - img [ref=e374]
+                  - textbox
+              - link "Race & Ethnicity Definitions" [ref=e376] [cursor=pointer]:
+                - /url: https://job-boards.cdn.greenhouse.io/docs/2023/RaceEthnicityDefinitions.pdf
+            - generic [ref=e377]:
+              - paragraph [ref=e378]: "If you believe you belong to any of the categories of protected veterans listed below, please indicate by making the appropriate selection. As a government contractor subject to the Vietnam Era Veterans Readjustment Assistance Act (VEVRAA), we request this information in order to measure the effectiveness of the outreach and positive recruitment efforts we undertake pursuant to VEVRAA. Classification of protected categories is as follows:"
+              - paragraph [ref=e379]: "A \"disabled veteran\" is one of the following: a veteran of the U.S. military, ground, naval or air service who is entitled to compensation (or who but for the receipt of military retired pay would be entitled to compensation) under laws administered by the Secretary of Veterans Affairs; or a person who was discharged or released from active duty because of a service-connected disability."
+              - paragraph [ref=e380]: A "recently separated veteran" means any veteran during the three-year period beginning on the date of such veteran's discharge or release from active duty in the U.S. military, ground, naval, or air service.
+              - paragraph [ref=e381]: An "active duty wartime or campaign badge veteran" means a veteran who served on active duty in the U.S. military, ground, naval or air service during a war, or in a campaign or expedition for which a campaign badge has been authorized under the laws administered by the Department of Defense.
+              - paragraph [ref=e382]: An "Armed forces service medal veteran" means a veteran who, while serving on active duty in the U.S. military, ground, naval or air service, participated in a United States military operation for which an Armed Forces service medal was awarded pursuant to Executive Order 12985.
+            - generic [ref=e385]:
+              - generic [ref=e386]: Veteran Status*
+              - generic [ref=e387]:
+                - log [ref=e389]
+                - generic [ref=e391]:
+                  - generic [ref=e392]:
+                    - generic [ref=e393]: Select...
+                    - combobox "Veteran Status" [ref=e395]
+                  - button "Toggle flyout" [ref=e397] [cursor=pointer]:
+                    - img [ref=e398]
+                - textbox
+            - separator [ref=e400]
+            - generic [ref=e401]:
+              - heading "Voluntary Self-Identification of Disability" [level=2] [ref=e402]
+              - generic [ref=e403]:
+                - generic [ref=e404]:
+                  - generic [ref=e405]: Form CC-305
+                  - generic [ref=e406]: Page 1 of 1
+                - generic [ref=e407]:
+                  - generic [ref=e408]: OMB Control Number 1250-0005
+                  - generic [ref=e409]: Expires 04/30/2026
+              - strong [ref=e410]: Why are you being asked to complete this form?
+              - paragraph [ref=e411]: We are a federal contractor or subcontractor. The law requires us to provide equal employment opportunity to qualified people with disabilities. We have a goal of having at least 7% of our workers as people with disabilities. The law says we must measure our progress towards this goal. To do this, we must ask applicants and employees if they have a disability or have ever had one. People can become disabled, so we need to ask this question at least every five years.
+              - paragraph [ref=e412]:
+                - text: Completing this form is voluntary, and we hope that you will choose to do so. Your answer is confidential. No one who makes hiring decisions will see it. Your decision to complete the form and your answer will not harm you in any way. If you want to learn more about the law or this form, visit the U.S. Department of Labor’s Office of Federal Contract Compliance Programs (OFCCP) website at
+                - link "www.dol.gov/ofccp" [ref=e413] [cursor=pointer]:
+                  - /url: https://www.dol.gov/ofccp
+                - text: .
+              - strong [ref=e414]: How do you know if you have a disability?
+              - paragraph [ref=e415]:
+                - text: A disability is a condition that substantially limits one or more of your “major life activities.” If you have or have ever had such a condition, you are a person with a disability.
+                - strong [ref=e416]: "Disabilities include, but are not limited to:"
+              - list [ref=e417]:
+                - listitem [ref=e418]: Alcohol or other substance use disorder (not currently using drugs illegally)
+                - listitem [ref=e419]: Autoimmune disorder, for example, lupus, fibromyalgia, rheumatoid arthritis, HIV/AIDS
+                - listitem [ref=e420]: Blind or low vision
+                - listitem [ref=e421]: Cancer (past or present)
+                - listitem [ref=e422]: Cardiovascular or heart disease
+                - listitem [ref=e423]: Celiac disease
+                - listitem [ref=e424]: Cerebral palsy
+                - listitem [ref=e425]: Deaf or serious difficulty hearing
+                - listitem [ref=e426]: Diabetes
+                - listitem [ref=e427]: Disfigurement, for example, disfigurement caused by burns, wounds, accidents, or congenital disorders
+                - listitem [ref=e428]: Epilepsy or other seizure disorder
+                - listitem [ref=e429]: Gastrointestinal disorders, for example, Crohn's Disease, irritable bowel syndrome
+                - listitem [ref=e430]: Intellectual or developmental disability
+                - listitem [ref=e431]: Mental health conditions, for example, depression, bipolar disorder, anxiety disorder, schizophrenia, PTSD
+                - listitem [ref=e432]: Missing limbs or partially missing limbs
+                - listitem [ref=e433]: Mobility impairment, benefiting from the use of a wheelchair, scooter, walker, leg brace(s) and/or other supports
+                - listitem [ref=e434]: Nervous system condition, for example, migraine headaches, Parkinson’s disease, multiple sclerosis (MS)
+                - listitem [ref=e435]: Neurodivergence, for example, attention-deficit/hyperactivity disorder (ADHD), autism spectrum disorder, dyslexia, dyspraxia, other learning disabilities
+                - listitem [ref=e436]: Partial or complete paralysis (any cause)
+                - listitem [ref=e437]: Pulmonary or respiratory conditions, for example, tuberculosis, asthma, emphysema
+                - listitem [ref=e438]: Short stature (dwarfism)
+                - listitem [ref=e439]: Traumatic brain injury
+            - generic [ref=e442]:
+              - generic [ref=e443]: Disability Status*
+              - generic [ref=e444]:
+                - log [ref=e446]
+                - generic [ref=e448]:
+                  - generic [ref=e449]:
+                    - generic [ref=e450]: Select...
+                    - combobox "Disability Status" [ref=e452]
+                  - button "Toggle flyout" [ref=e454] [cursor=pointer]:
+                    - img [ref=e455]
+                - textbox
+            - paragraph [ref=e458]: "PUBLIC BURDEN STATEMENT: According to the Paperwork Reduction Act of 1995 no persons are required to respond to a collection of information unless such collection displays a valid OMB control number. This survey should take about 5 minutes to complete."
+          - button "Submit application" [ref=e460] [cursor=pointer]
+  - contentinfo [ref=e461]:
+    - generic [ref=e462]:
+      - paragraph [ref=e463]: Powered by
+      - link "Greenhouse logo" [ref=e464] [cursor=pointer]:
+        - /url: https://www.greenhouse.com
+        - img "Greenhouse logo" [ref=e465]
