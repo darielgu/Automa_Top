@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{FULL_NAME}} - Cover Letter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 36px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      color: #222;
+      line-height: 1.55;
+      background: #fff;
+    }
+    .doc { max-width: 760px; margin: 0 auto; }
+    .meta { margin-bottom: 16px; color: #4c4c4c; }
+    .salutation { margin-top: 18px; }
+    .paragraph { margin-top: 12px; }
+    .signature { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <div class="meta">
+      <div>{{FULL_NAME}}</div>
+      <div>{{EMAIL}} | {{PHONE}} | {{LOCATION}}</div>
+      <div>{{TODAY_DATE}}</div>
+    </div>
+
+    <div>{{JOB_COMPANY}} Hiring Team</div>
+    <div class="salutation">Dear Hiring Team,</div>
+
+    <p class="paragraph">{{PARAGRAPH_1}}</p>
+    <p class="paragraph">{{PARAGRAPH_2}}</p>
+    <p class="paragraph">{{PARAGRAPH_3}}</p>
+
+    <div class="signature">
+      <div>Sincerely,</div>
+      <div>{{FULL_NAME}}</div>
+    </div>
+  </main>
+</body>
+</html>

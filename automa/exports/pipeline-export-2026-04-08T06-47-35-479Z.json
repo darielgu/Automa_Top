@@ -1,0 +1,2318 @@
+{
+  "exportedAt": "2026-04-08T06:47:35.479Z",
+  "jobs": [
+    {
+      "id": "cmnpkrv2e00008c15932prl2l",
+      "url": "https://boards.greenhouse.io/openai?q=software%20engineer&loc=Remote",
+      "title": "Software Engineer Engineer",
+      "company": "OpenAI",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 5.5,
+      "scoreReasons": [
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "discovery": {
+          "source": "portal_scanner",
+          "company": "OpenAI",
+          "platform": "greenhouse",
+          "query": "software engineer",
+          "configVersion": 1
+        },
+        "description": "Auto-discovered from OpenAI greenhouse portal for query \"software engineer\".",
+        "fitScore": {
+          "score": 5.5,
+          "reasons": [
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "factors": [
+            {
+              "name": "skills",
+              "score": 2,
+              "reason": "No explicit skill overlap found in title/description metadata."
+            },
+            {
+              "name": "experience",
+              "score": 7,
+              "reason": "Estimated experience 3y vs inferred requirement 3y."
+            },
+            {
+              "name": "location",
+              "score": 9,
+              "reason": "Remote job aligns with candidate remote preference."
+            },
+            {
+              "name": "seniority",
+              "score": 7.5,
+              "reason": "Job level 3 vs profile level 4."
+            }
+          ]
+        },
+        "sourceKey": "openai:software-engineer:remote",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:35.470Z",
+            "state": "unreachable",
+            "httpStatus": 404,
+            "finalUrl": "https://job-boards.greenhouse.io/openai?q=software%20engineer&loc=Remote"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T04:55:50.534Z"
+    },
+    {
+      "id": "cmnpkrv2g00018c153ewdqa4n",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=software%20engineer&location=Remote",
+      "title": "Software Engineer Engineer",
+      "company": "Microsoft",
+      "platform": "linkedin",
+      "location": "Remote",
+      "score": 5.5,
+      "scoreReasons": [
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "discovery": {
+          "source": "portal_scanner",
+          "company": "Microsoft",
+          "platform": "linkedin",
+          "query": "software engineer",
+          "configVersion": 1
+        },
+        "description": "Auto-discovered from Microsoft linkedin portal for query \"software engineer\".",
+        "fitScore": {
+          "score": 5.5,
+          "reasons": [
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "factors": [
+            {
+              "name": "skills",
+              "score": 2,
+              "reason": "No explicit skill overlap found in title/description metadata."
+            },
+            {
+              "name": "experience",
+              "score": 7,
+              "reason": "Estimated experience 3y vs inferred requirement 3y."
+            },
+            {
+              "name": "location",
+              "score": 9,
+              "reason": "Remote job aligns with candidate remote preference."
+            },
+            {
+              "name": "seniority",
+              "score": 7.5,
+              "reason": "Job level 3 vs profile level 4."
+            }
+          ]
+        },
+        "sourceKey": "microsoft:software-engineer:remote",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:35.232Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://www.linkedin.com/jobs/search/?keywords=software%20engineer&location=Remote"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T04:55:50.536Z"
+    },
+    {
+      "id": "cmnpkrv2o00028c153f07azb5",
+      "url": "https://www.linkedin.com/jobs/view/1234567890",
+      "title": "LinkedIn",
+      "company": "Linkedin",
+      "platform": "linkedin",
+      "location": "Unknown",
+      "score": null,
+      "scoreReasons": [
+        "Matched skills: typescript.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 5 vs profile level 4.",
+        "Used deterministic heuristic because LLM response was unavailable."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnpkrv2o00028c153f07azb5",
+        "score": 6.1,
+        "summary": "Fallback estimate: fit score 6.1/10 from heuristic scoring across skills, experience, location, and seniority.",
+        "rationale": [
+          "Matched skills: typescript.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 5 vs profile level 4.",
+          "Used deterministic heuristic because LLM response was unavailable."
+        ],
+        "blocks": {
+          "roleSummary": "Fallback estimate: fit score 6.1/10 from heuristic scoring across skills, experience, location, and seniority.",
+          "cvMatchAndGaps": [
+            "Matched skills: typescript.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 5 vs profile level 4."
+          ],
+          "levelStrategy": "Apply with tailoring if role aligns with current title trajectory.",
+          "compensationGeography": "Validate compensation and location constraints manually.",
+          "personalizationHooks": [
+            "Reference core strength: Senior Software Engineer.",
+            "Highlight measurable outcomes that match role emphasis."
+          ],
+          "interviewPrep": [
+            "Prepare one STAR story on impact and ownership.",
+            "Prepare one STAR story on technical depth and trade-offs."
+          ],
+          "recommendedAction": "stretch_apply"
+        },
+        "provider": "fallback",
+        "model": "heuristic-v1",
+        "usedFallback": true,
+        "fallbackReason": "Missing API key in env var \"OPENAI_API_KEY\".",
+        "sources": [],
+        "evaluatedAt": "2026-04-08T04:55:50.548Z"
+      },
+      "evaluationAt": "2026-04-08T04:55:50.548Z",
+      "evaluationModel": "heuristic-v1",
+      "evaluationProv": "fallback",
+      "rawJson": {
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:34.127Z",
+            "state": "unreachable",
+            "httpStatus": 404,
+            "finalUrl": "https://www.linkedin.com/jobs/view/1234567890"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T04:55:50.544Z"
+    },
+    {
+      "id": "cmnplf01s00008c1nk1sx23uc",
+      "url": "https://www.linkedin.com/jobs/view/live-1775625230079",
+      "title": "Senior Backend Engineer",
+      "company": "Live Test Co",
+      "platform": "linkedin",
+      "location": "Remote",
+      "score": 7.6,
+      "scoreReasons": [
+        "The candidate has a current title that matches the seniority level required for the role.",
+        "They possess strong skills in TypeScript, which is likely a key technology for the position.",
+        "The candidate's remote work preference aligns with the job's remote nature.",
+        "Matched skills: typescript.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 4 vs profile level 4."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnplf01s00008c1nk1sx23uc",
+        "score": 7.6,
+        "summary": "The candidate is a strong fit for the Senior Backend Engineer position at Live Test Co, with relevant experience in backend development and a focus on TypeScript. Their remote work preference aligns perfectly with the job's location requirements.",
+        "rationale": [
+          "The candidate has a current title that matches the seniority level required for the role.",
+          "They possess strong skills in TypeScript, which is likely a key technology for the position.",
+          "The candidate's remote work preference aligns with the job's remote nature.",
+          "Matched skills: typescript.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 4 vs profile level 4."
+        ],
+        "blocks": {
+          "roleSummary": "The candidate is a backend-focused engineer with experience in TypeScript and automation, making them suitable for a Senior Backend Engineer role.",
+          "cvMatchAndGaps": [
+            "No direct experience with Node.js mentioned, but it is likely given the TypeScript focus.",
+            "Experience with React may not be directly relevant to backend engineering."
+          ],
+          "levelStrategy": "The candidate is currently at a senior level, which matches the job requirements.",
+          "compensationGeography": "The candidate is a US citizen, which aligns with the company's location and work authorization needs.",
+          "personalizationHooks": [
+            "Highlight specific projects or achievements related to backend development.",
+            "Emphasize automation experience that could benefit the company's processes."
+          ],
+          "interviewPrep": [
+            "Prepare to discuss specific backend projects and challenges faced.",
+            "Be ready to demonstrate TypeScript proficiency through coding challenges."
+          ],
+          "recommendedAction": "apply_now"
+        },
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "usedFallback": false,
+        "sources": [
+          {
+            "resumeId": "resume-1775624150526-itr7rr",
+            "label": "Mock Base Resume",
+            "score": 0.4242424242424243,
+            "snippet": "Skills"
+          }
+        ],
+        "evaluatedAt": "2026-04-08T05:13:58.425Z"
+      },
+      "evaluationAt": "2026-04-08T05:13:58.425Z",
+      "evaluationModel": "gpt-4o-mini",
+      "evaluationProv": "openai",
+      "rawJson": {
+        "description": "Need TypeScript, APIs, distributed systems, automation, and collaboration skills.",
+        "evaluation": {
+          "jobId": "cmnplf01s00008c1nk1sx23uc",
+          "score": 7.6,
+          "summary": "The candidate is a strong fit for the Senior Backend Engineer position at Live Test Co, with relevant experience in backend development and a focus on TypeScript. Their remote work preference aligns perfectly with the job's location requirements.",
+          "rationale": [
+            "The candidate has a current title that matches the seniority level required for the role.",
+            "They possess strong skills in TypeScript, which is likely a key technology for the position.",
+            "The candidate's remote work preference aligns with the job's remote nature.",
+            "Matched skills: typescript.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 4 vs profile level 4."
+          ],
+          "blocks": {
+            "roleSummary": "The candidate is a backend-focused engineer with experience in TypeScript and automation, making them suitable for a Senior Backend Engineer role.",
+            "cvMatchAndGaps": [
+              "No direct experience with Node.js mentioned, but it is likely given the TypeScript focus.",
+              "Experience with React may not be directly relevant to backend engineering."
+            ],
+            "levelStrategy": "The candidate is currently at a senior level, which matches the job requirements.",
+            "compensationGeography": "The candidate is a US citizen, which aligns with the company's location and work authorization needs.",
+            "personalizationHooks": [
+              "Highlight specific projects or achievements related to backend development.",
+              "Emphasize automation experience that could benefit the company's processes."
+            ],
+            "interviewPrep": [
+              "Prepare to discuss specific backend projects and challenges faced.",
+              "Be ready to demonstrate TypeScript proficiency through coding challenges."
+            ],
+            "recommendedAction": "apply_now"
+          },
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "usedFallback": false,
+          "sources": [
+            {
+              "resumeId": "resume-1775624150526-itr7rr",
+              "label": "Mock Base Resume",
+              "score": 0.4242424242424243,
+              "snippet": "Skills"
+            }
+          ],
+          "evaluatedAt": "2026-04-08T05:13:58.425Z"
+        },
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:33.938Z",
+            "state": "unreachable",
+            "httpStatus": 404,
+            "finalUrl": "https://www.linkedin.com/jobs/view/live-1775625230079"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:13:50.080Z"
+    },
+    {
+      "id": "cmnplk7xb00008cep7hxfpi1i",
+      "url": "https://www.linkedin.com/jobs/view/batch-1775625473553-1",
+      "title": "Batch Role 1",
+      "company": "Batch Test Co",
+      "platform": "linkedin",
+      "location": "Remote",
+      "score": 8,
+      "scoreReasons": null,
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "description": "Batch orchestration test role.",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:33.759Z",
+            "state": "unreachable",
+            "httpStatus": 404,
+            "finalUrl": "https://www.linkedin.com/jobs/view/batch-1775625473553-1"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:17:53.562Z"
+    },
+    {
+      "id": "cmnplk7xz00018cepjozlawvf",
+      "url": "https://www.linkedin.com/jobs/view/batch-1775625473553-2",
+      "title": "Batch Role 2",
+      "company": "Batch Test Co",
+      "platform": "linkedin",
+      "location": "Remote",
+      "score": 7,
+      "scoreReasons": null,
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "description": "Batch orchestration test role.",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:33.581Z",
+            "state": "unreachable",
+            "httpStatus": 404,
+            "finalUrl": "https://www.linkedin.com/jobs/view/batch-1775625473553-2"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:17:53.592Z"
+    },
+    {
+      "id": "cmnplk7y100028cepvgcu5uc9",
+      "url": "https://www.linkedin.com/jobs/view/batch-1775625473553-3",
+      "title": "Batch Role 3",
+      "company": "Batch Test Co",
+      "platform": "linkedin",
+      "location": "Remote",
+      "score": 6,
+      "scoreReasons": null,
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "description": "Batch orchestration test role.",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:33.380Z",
+            "state": "unreachable",
+            "httpStatus": 404,
+            "finalUrl": "https://www.linkedin.com/jobs/view/batch-1775625473553-3"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:17:53.593Z"
+    },
+    {
+      "id": "cmnpltdj200008czuxfxsjj71",
+      "url": "https://boards.greenhouse.io/test/jobs/1775625900715",
+      "title": "Greenhouse Test Role",
+      "company": "Test Greenhouse Co",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 7.5,
+      "scoreReasons": null,
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "description": "Greenhouse adapter test.",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:33.163Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://job-boards.greenhouse.io/test?error=true"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:25:00.729Z"
+    },
+    {
+      "id": "cmnpltdjr00018czup6bgnxh2",
+      "url": "https://example.myworkdayjobs.com/en-US/test/job/1775625900759",
+      "title": "Workday Test Role",
+      "company": "Test Workday Co",
+      "platform": "workday",
+      "location": "Remote",
+      "score": 8.1,
+      "scoreReasons": null,
+      "evaluationJson": null,
+      "evaluationAt": null,
+      "evaluationModel": null,
+      "evaluationProv": null,
+      "rawJson": {
+        "description": "Workday policy contract test.",
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:32.767Z",
+            "state": "unknown",
+            "httpStatus": null,
+            "finalUrl": null
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:25:00.760Z"
+    },
+    {
+      "id": "cmnpmaa7e00008cw9wj260trl",
+      "url": "https://boards.greenhouse.io/example/jobs/1775626689553",
+      "title": "Mock Greenhouse Role",
+      "company": "Example",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 7.4,
+      "scoreReasons": [
+        "Candidate has relevant experience in TypeScript and Node.js, which are key technologies for the role.",
+        "The candidate's current title as a Senior Software Engineer matches the target role.",
+        "Remote work preference aligns with the job's remote location.",
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnpmaa7e00008cw9wj260trl",
+        "score": 7.4,
+        "summary": "The candidate is a strong fit for the Mock Greenhouse Role due to their extensive experience in TypeScript and backend development. Their remote work preference aligns perfectly with the job's location requirements.",
+        "rationale": [
+          "Candidate has relevant experience in TypeScript and Node.js, which are key technologies for the role.",
+          "The candidate's current title as a Senior Software Engineer matches the target role.",
+          "Remote work preference aligns with the job's remote location.",
+          "No explicit skill overlap found in title/description metadata.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 3 vs profile level 4."
+        ],
+        "blocks": {
+          "roleSummary": "The candidate is a backend-focused engineer with a strong emphasis on TypeScript and automation, making them well-suited for the Mock Greenhouse Role.",
+          "cvMatchAndGaps": [
+            "No significant gaps in required skills; however, experience with PostgreSQL could enhance their fit."
+          ],
+          "levelStrategy": "The candidate is currently at the senior level, which matches the expectations for this role.",
+          "compensationGeography": "Candidate is a US Citizen, which aligns with the company's location requirements.",
+          "personalizationHooks": [
+            "Highlight experience with automation and CI/CD processes in the application."
+          ],
+          "interviewPrep": [
+            "Prepare to discuss specific projects involving TypeScript and Node.js.",
+            "Be ready to explain automation strategies used in previous roles."
+          ],
+          "recommendedAction": "apply_now"
+        },
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "usedFallback": false,
+        "sources": [
+          {
+            "resumeId": "resume-1775624150526-itr7rr",
+            "label": "Mock Base Resume",
+            "score": 0.1818181818181818,
+            "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+          }
+        ],
+        "evaluatedAt": "2026-04-08T05:38:17.642Z"
+      },
+      "evaluationAt": "2026-04-08T05:38:17.642Z",
+      "evaluationModel": "gpt-4o-mini",
+      "evaluationProv": "openai",
+      "rawJson": {
+        "evaluation": {
+          "jobId": "cmnpmaa7e00008cw9wj260trl",
+          "score": 7.4,
+          "summary": "The candidate is a strong fit for the Mock Greenhouse Role due to their extensive experience in TypeScript and backend development. Their remote work preference aligns perfectly with the job's location requirements.",
+          "rationale": [
+            "Candidate has relevant experience in TypeScript and Node.js, which are key technologies for the role.",
+            "The candidate's current title as a Senior Software Engineer matches the target role.",
+            "Remote work preference aligns with the job's remote location.",
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "blocks": {
+            "roleSummary": "The candidate is a backend-focused engineer with a strong emphasis on TypeScript and automation, making them well-suited for the Mock Greenhouse Role.",
+            "cvMatchAndGaps": [
+              "No significant gaps in required skills; however, experience with PostgreSQL could enhance their fit."
+            ],
+            "levelStrategy": "The candidate is currently at the senior level, which matches the expectations for this role.",
+            "compensationGeography": "Candidate is a US Citizen, which aligns with the company's location requirements.",
+            "personalizationHooks": [
+              "Highlight experience with automation and CI/CD processes in the application."
+            ],
+            "interviewPrep": [
+              "Prepare to discuss specific projects involving TypeScript and Node.js.",
+              "Be ready to explain automation strategies used in previous roles."
+            ],
+            "recommendedAction": "apply_now"
+          },
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "usedFallback": false,
+          "sources": [
+            {
+              "resumeId": "resume-1775624150526-itr7rr",
+              "label": "Mock Base Resume",
+              "score": 0.1818181818181818,
+              "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+            }
+          ],
+          "evaluatedAt": "2026-04-08T05:38:17.642Z"
+        },
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:32.737Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://job-boards.greenhouse.io/example?error=true"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:38:09.574Z"
+    },
+    {
+      "id": "cmnpmp1on00008ce315t3nc5i",
+      "url": "https://boards.greenhouse.io/example/jobs/1775627378360",
+      "title": "Smoke Test Role",
+      "company": "Automa Smoke",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 7.4,
+      "scoreReasons": [
+        "Strong alignment of skills with job requirements, particularly in TypeScript and automation.",
+        "Remote work preference matches the job's remote location.",
+        "Experience as a Senior Software Engineer indicates a suitable level of expertise.",
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnpmp1on00008ce315t3nc5i",
+        "score": 7.4,
+        "summary": "The candidate has relevant experience in backend development and possesses strong skills in TypeScript and automation, which align well with the Smoke Test Role at Automa Smoke. Their remote work preference and experience make them a suitable fit for this position.",
+        "rationale": [
+          "Strong alignment of skills with job requirements, particularly in TypeScript and automation.",
+          "Remote work preference matches the job's remote location.",
+          "Experience as a Senior Software Engineer indicates a suitable level of expertise.",
+          "No explicit skill overlap found in title/description metadata.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 3 vs profile level 4."
+        ],
+        "blocks": {
+          "roleSummary": "The candidate is a backend-focused engineer with a solid foundation in TypeScript and automation, making them well-suited for a smoke testing role.",
+          "cvMatchAndGaps": [
+            "No direct experience in smoke testing mentioned.",
+            "Candidate's experience primarily in backend development may not cover all aspects of the role."
+          ],
+          "levelStrategy": "Candidate is at a senior level, which is appropriate for the role but may need to adapt to specific testing methodologies.",
+          "compensationGeography": "Candidate is a US Citizen, which aligns with typical compensation expectations for remote roles in the US.",
+          "personalizationHooks": [
+            "Highlight experience with automation tools like Playwright that may relate to testing.",
+            "Emphasize adaptability to testing environments and methodologies."
+          ],
+          "interviewPrep": [
+            "Prepare to discuss experience with automation and how it can apply to smoke testing.",
+            "Review common smoke testing practices and tools."
+          ],
+          "recommendedAction": "apply_now"
+        },
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "usedFallback": false,
+        "sources": [
+          {
+            "resumeId": "resume-1775624150526-itr7rr",
+            "label": "Mock Base Resume",
+            "score": 0.1818181818181818,
+            "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+          }
+        ],
+        "evaluatedAt": "2026-04-08T05:49:45.498Z"
+      },
+      "evaluationAt": "2026-04-08T05:49:45.498Z",
+      "evaluationModel": "gpt-4o-mini",
+      "evaluationProv": "openai",
+      "rawJson": {
+        "evaluation": {
+          "jobId": "cmnpmp1on00008ce315t3nc5i",
+          "score": 7.4,
+          "summary": "The candidate has relevant experience in backend development and possesses strong skills in TypeScript and automation, which align well with the Smoke Test Role at Automa Smoke. Their remote work preference and experience make them a suitable fit for this position.",
+          "rationale": [
+            "Strong alignment of skills with job requirements, particularly in TypeScript and automation.",
+            "Remote work preference matches the job's remote location.",
+            "Experience as a Senior Software Engineer indicates a suitable level of expertise.",
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "blocks": {
+            "roleSummary": "The candidate is a backend-focused engineer with a solid foundation in TypeScript and automation, making them well-suited for a smoke testing role.",
+            "cvMatchAndGaps": [
+              "No direct experience in smoke testing mentioned.",
+              "Candidate's experience primarily in backend development may not cover all aspects of the role."
+            ],
+            "levelStrategy": "Candidate is at a senior level, which is appropriate for the role but may need to adapt to specific testing methodologies.",
+            "compensationGeography": "Candidate is a US Citizen, which aligns with typical compensation expectations for remote roles in the US.",
+            "personalizationHooks": [
+              "Highlight experience with automation tools like Playwright that may relate to testing.",
+              "Emphasize adaptability to testing environments and methodologies."
+            ],
+            "interviewPrep": [
+              "Prepare to discuss experience with automation and how it can apply to smoke testing.",
+              "Review common smoke testing practices and tools."
+            ],
+            "recommendedAction": "apply_now"
+          },
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "usedFallback": false,
+          "sources": [
+            {
+              "resumeId": "resume-1775624150526-itr7rr",
+              "label": "Mock Base Resume",
+              "score": 0.1818181818181818,
+              "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+            }
+          ],
+          "evaluatedAt": "2026-04-08T05:49:45.498Z"
+        },
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:32.272Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://job-boards.greenhouse.io/example?error=true"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T05:49:38.373Z"
+    },
+    {
+      "id": "cmnpn53hi00008c97030iaba6",
+      "url": "https://boards.greenhouse.io/example/jobs/1775628127189",
+      "title": "Smoke Test Role",
+      "company": "Automa Smoke",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 7.4,
+      "scoreReasons": [
+        "Strong skills in TypeScript and automation, which are likely relevant for smoke testing.",
+        "Current role as a Senior Software Engineer indicates a high level of expertise.",
+        "Remote work preference matches the job's location requirement.",
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnpn53hi00008c97030iaba6",
+        "score": 7.4,
+        "summary": "The candidate has a strong background in backend development with relevant skills in TypeScript and automation, which aligns well with the Smoke Test Role at Automa Smoke. Their experience and remote work preference make them a suitable fit for the position.",
+        "rationale": [
+          "Strong skills in TypeScript and automation, which are likely relevant for smoke testing.",
+          "Current role as a Senior Software Engineer indicates a high level of expertise.",
+          "Remote work preference matches the job's location requirement.",
+          "No explicit skill overlap found in title/description metadata.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 3 vs profile level 4."
+        ],
+        "blocks": {
+          "roleSummary": "The candidate is a backend-focused engineer with significant experience in TypeScript and automation tools, making them well-suited for a smoke testing role.",
+          "cvMatchAndGaps": [
+            "No direct experience in smoke testing mentioned.",
+            "Experience with Playwright suggests familiarity with testing frameworks."
+          ],
+          "levelStrategy": "Candidate is at a senior level, which aligns with the expectations for the role.",
+          "compensationGeography": "Candidate is a US Citizen, which is favorable for remote roles in the US.",
+          "personalizationHooks": [
+            "Highlight experience with automation and testing frameworks in application materials.",
+            "Emphasize remote work experience and adaptability."
+          ],
+          "interviewPrep": [
+            "Prepare to discuss specific automation projects and their impact.",
+            "Be ready to explain how TypeScript skills can be applied to smoke testing."
+          ],
+          "recommendedAction": "apply_now"
+        },
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "usedFallback": false,
+        "sources": [
+          {
+            "resumeId": "resume-1775624150526-itr7rr",
+            "label": "Mock Base Resume",
+            "score": 0.1818181818181818,
+            "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+          }
+        ],
+        "evaluatedAt": "2026-04-08T06:02:16.043Z"
+      },
+      "evaluationAt": "2026-04-08T06:02:16.043Z",
+      "evaluationModel": "gpt-4o-mini",
+      "evaluationProv": "openai",
+      "rawJson": {
+        "evaluation": {
+          "jobId": "cmnpn53hi00008c97030iaba6",
+          "score": 7.4,
+          "summary": "The candidate has a strong background in backend development with relevant skills in TypeScript and automation, which aligns well with the Smoke Test Role at Automa Smoke. Their experience and remote work preference make them a suitable fit for the position.",
+          "rationale": [
+            "Strong skills in TypeScript and automation, which are likely relevant for smoke testing.",
+            "Current role as a Senior Software Engineer indicates a high level of expertise.",
+            "Remote work preference matches the job's location requirement.",
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "blocks": {
+            "roleSummary": "The candidate is a backend-focused engineer with significant experience in TypeScript and automation tools, making them well-suited for a smoke testing role.",
+            "cvMatchAndGaps": [
+              "No direct experience in smoke testing mentioned.",
+              "Experience with Playwright suggests familiarity with testing frameworks."
+            ],
+            "levelStrategy": "Candidate is at a senior level, which aligns with the expectations for the role.",
+            "compensationGeography": "Candidate is a US Citizen, which is favorable for remote roles in the US.",
+            "personalizationHooks": [
+              "Highlight experience with automation and testing frameworks in application materials.",
+              "Emphasize remote work experience and adaptability."
+            ],
+            "interviewPrep": [
+              "Prepare to discuss specific automation projects and their impact.",
+              "Be ready to explain how TypeScript skills can be applied to smoke testing."
+            ],
+            "recommendedAction": "apply_now"
+          },
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "usedFallback": false,
+          "sources": [
+            {
+              "resumeId": "resume-1775624150526-itr7rr",
+              "label": "Mock Base Resume",
+              "score": 0.1818181818181818,
+              "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+            }
+          ],
+          "evaluatedAt": "2026-04-08T06:02:16.043Z"
+        },
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:31.804Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://job-boards.greenhouse.io/example?error=true"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T06:02:07.201Z"
+    },
+    {
+      "id": "cmnpnc8cr00008cgffprq8bfj",
+      "url": "https://boards.greenhouse.io/example/jobs/1775628460081",
+      "title": "Smoke Test Role",
+      "company": "Automa Smoke",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 7.4,
+      "scoreReasons": [
+        "Strong alignment with required skills, particularly TypeScript and automation experience.",
+        "Experience in backend development is relevant for smoke testing applications.",
+        "Remote work preference matches the job's remote location.",
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnpnc8cr00008cgffprq8bfj",
+        "score": 7.4,
+        "summary": "The candidate has relevant experience as a Senior Software Engineer with a strong focus on TypeScript and automation, which aligns well with the Smoke Test Role. Their skills in backend development and automation tools are particularly valuable for this position.",
+        "rationale": [
+          "Strong alignment with required skills, particularly TypeScript and automation experience.",
+          "Experience in backend development is relevant for smoke testing applications.",
+          "Remote work preference matches the job's remote location.",
+          "No explicit skill overlap found in title/description metadata.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 3 vs profile level 4."
+        ],
+        "blocks": {
+          "roleSummary": "The Smoke Test Role at Automa Smoke requires a backend-focused engineer with automation skills, which aligns with the candidate's expertise.",
+          "cvMatchAndGaps": [
+            "Candidate has strong TypeScript and automation experience, which are essential for the role.",
+            "No specific gaps identified in relation to the job requirements."
+          ],
+          "levelStrategy": "Candidate is currently at a senior level, which is appropriate for the role.",
+          "compensationGeography": "Candidate is a US Citizen, which aligns with the company's location requirements.",
+          "personalizationHooks": [
+            "Highlight experience with automation tools like Playwright in application.",
+            "Emphasize remote work experience and adaptability."
+          ],
+          "interviewPrep": [
+            "Prepare to discuss specific automation projects and outcomes.",
+            "Be ready to explain how backend development skills contribute to smoke testing."
+          ],
+          "recommendedAction": "apply_now"
+        },
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "usedFallback": false,
+        "sources": [
+          {
+            "resumeId": "resume-1775624150526-itr7rr",
+            "label": "Mock Base Resume",
+            "score": 0.1818181818181818,
+            "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+          }
+        ],
+        "evaluatedAt": "2026-04-08T06:07:47.445Z"
+      },
+      "evaluationAt": "2026-04-08T06:07:47.445Z",
+      "evaluationModel": "gpt-4o-mini",
+      "evaluationProv": "openai",
+      "rawJson": {
+        "evaluation": {
+          "jobId": "cmnpnc8cr00008cgffprq8bfj",
+          "score": 7.4,
+          "summary": "The candidate has relevant experience as a Senior Software Engineer with a strong focus on TypeScript and automation, which aligns well with the Smoke Test Role. Their skills in backend development and automation tools are particularly valuable for this position.",
+          "rationale": [
+            "Strong alignment with required skills, particularly TypeScript and automation experience.",
+            "Experience in backend development is relevant for smoke testing applications.",
+            "Remote work preference matches the job's remote location.",
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "blocks": {
+            "roleSummary": "The Smoke Test Role at Automa Smoke requires a backend-focused engineer with automation skills, which aligns with the candidate's expertise.",
+            "cvMatchAndGaps": [
+              "Candidate has strong TypeScript and automation experience, which are essential for the role.",
+              "No specific gaps identified in relation to the job requirements."
+            ],
+            "levelStrategy": "Candidate is currently at a senior level, which is appropriate for the role.",
+            "compensationGeography": "Candidate is a US Citizen, which aligns with the company's location requirements.",
+            "personalizationHooks": [
+              "Highlight experience with automation tools like Playwright in application.",
+              "Emphasize remote work experience and adaptability."
+            ],
+            "interviewPrep": [
+              "Prepare to discuss specific automation projects and outcomes.",
+              "Be ready to explain how backend development skills contribute to smoke testing."
+            ],
+            "recommendedAction": "apply_now"
+          },
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "usedFallback": false,
+          "sources": [
+            {
+              "resumeId": "resume-1775624150526-itr7rr",
+              "label": "Mock Base Resume",
+              "score": 0.1818181818181818,
+              "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+            }
+          ],
+          "evaluatedAt": "2026-04-08T06:07:47.445Z"
+        },
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:31.376Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://job-boards.greenhouse.io/example?error=true"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T06:07:40.107Z"
+    },
+    {
+      "id": "cmnpor1y100008cf2e2xn1jqg",
+      "url": "https://boards.greenhouse.io/example/jobs/1775630831222",
+      "title": "Smoke Test Role",
+      "company": "Automa Smoke",
+      "platform": "greenhouse",
+      "location": "Remote",
+      "score": 7.4,
+      "scoreReasons": [
+        "Strong alignment with required skills, particularly in TypeScript and automation.",
+        "Experience as a Senior Software Engineer suggests capability for the role.",
+        "Remote work preference matches the job's location flexibility.",
+        "No explicit skill overlap found in title/description metadata.",
+        "Estimated experience 3y vs inferred requirement 3y.",
+        "Remote job aligns with candidate remote preference.",
+        "Job level 3 vs profile level 4."
+      ],
+      "evaluationJson": {
+        "jobId": "cmnpor1y100008cf2e2xn1jqg",
+        "score": 7.4,
+        "summary": "The candidate has relevant backend experience and strong skills in TypeScript, which aligns well with the requirements of the Smoke Test Role. Their experience with automation tools like Playwright is also a plus for this position.",
+        "rationale": [
+          "Strong alignment with required skills, particularly in TypeScript and automation.",
+          "Experience as a Senior Software Engineer suggests capability for the role.",
+          "Remote work preference matches the job's location flexibility.",
+          "No explicit skill overlap found in title/description metadata.",
+          "Estimated experience 3y vs inferred requirement 3y.",
+          "Remote job aligns with candidate remote preference.",
+          "Job level 3 vs profile level 4."
+        ],
+        "blocks": {
+          "roleSummary": "The candidate is a backend-focused engineer with expertise in TypeScript and automation, making them a strong fit for the Smoke Test Role.",
+          "cvMatchAndGaps": [
+            "No explicit experience mentioned in smoke testing or related methodologies.",
+            "Lacks specific experience in CI/CD which may be relevant for the role."
+          ],
+          "levelStrategy": "Candidate is currently at a senior level, which is appropriate for the role.",
+          "compensationGeography": "Candidate is a US Citizen, aligning with potential compensation expectations for remote roles in the US.",
+          "personalizationHooks": [
+            "Highlight automation experience and how it relates to smoke testing.",
+            "Emphasize remote work experience and adaptability."
+          ],
+          "interviewPrep": [
+            "Prepare to discuss specific automation projects and their impact.",
+            "Review smoke testing methodologies and best practices."
+          ],
+          "recommendedAction": "apply_now"
+        },
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "usedFallback": false,
+        "sources": [
+          {
+            "resumeId": "resume-1775624150526-itr7rr",
+            "label": "Mock Base Resume",
+            "score": 0.1818181818181818,
+            "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+          }
+        ],
+        "evaluatedAt": "2026-04-08T06:47:21.920Z"
+      },
+      "evaluationAt": "2026-04-08T06:47:21.920Z",
+      "evaluationModel": "gpt-4o-mini",
+      "evaluationProv": "openai",
+      "rawJson": {
+        "evaluation": {
+          "jobId": "cmnpor1y100008cf2e2xn1jqg",
+          "score": 7.4,
+          "summary": "The candidate has relevant backend experience and strong skills in TypeScript, which aligns well with the requirements of the Smoke Test Role. Their experience with automation tools like Playwright is also a plus for this position.",
+          "rationale": [
+            "Strong alignment with required skills, particularly in TypeScript and automation.",
+            "Experience as a Senior Software Engineer suggests capability for the role.",
+            "Remote work preference matches the job's location flexibility.",
+            "No explicit skill overlap found in title/description metadata.",
+            "Estimated experience 3y vs inferred requirement 3y.",
+            "Remote job aligns with candidate remote preference.",
+            "Job level 3 vs profile level 4."
+          ],
+          "blocks": {
+            "roleSummary": "The candidate is a backend-focused engineer with expertise in TypeScript and automation, making them a strong fit for the Smoke Test Role.",
+            "cvMatchAndGaps": [
+              "No explicit experience mentioned in smoke testing or related methodologies.",
+              "Lacks specific experience in CI/CD which may be relevant for the role."
+            ],
+            "levelStrategy": "Candidate is currently at a senior level, which is appropriate for the role.",
+            "compensationGeography": "Candidate is a US Citizen, aligning with potential compensation expectations for remote roles in the US.",
+            "personalizationHooks": [
+              "Highlight automation experience and how it relates to smoke testing.",
+              "Emphasize remote work experience and adaptability."
+            ],
+            "interviewPrep": [
+              "Prepare to discuss specific automation projects and their impact.",
+              "Review smoke testing methodologies and best practices."
+            ],
+            "recommendedAction": "apply_now"
+          },
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "usedFallback": false,
+          "sources": [
+            {
+              "resumeId": "resume-1775624150526-itr7rr",
+              "label": "Mock Base Resume",
+              "score": 0.1818181818181818,
+              "snippet": "TypeScript, Node.js, React, PostgreSQL, Prisma, Playwright, CI/CD, System Design"
+            }
+          ],
+          "evaluatedAt": "2026-04-08T06:47:21.920Z"
+        },
+        "integrity": {
+          "linkLiveness": {
+            "checkedAt": "2026-04-08T06:47:31.031Z",
+            "state": "reachable",
+            "httpStatus": 200,
+            "finalUrl": "https://job-boards.greenhouse.io/example?error=true"
+          }
+        }
+      },
+      "createdAt": "2026-04-08T06:47:11.257Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "cmnpkry0300098c15h6cc7f3g",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "profileId": "default-profile",
+      "runId": "cmnpkry0000078c15iu24s6fi",
+      "status": "pending",
+      "mode": "review",
+      "reasonCode": null,
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T04:55:54.339Z",
+      "updatedAt": "2026-04-08T04:55:54.339Z"
+    },
+    {
+      "id": "cmnpkry0b000f8c150bm5aaj1",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "profileId": "default-profile",
+      "runId": "cmnpkry0b000d8c151xe1rz9u",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T04:55:54.348Z",
+      "updatedAt": "2026-04-08T04:55:55.500Z"
+    },
+    {
+      "id": "cmnpkrywi000s8c150fz6rq08",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "profileId": "default-profile",
+      "runId": "cmnpkrywi000q8c156tu8kyy2",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T04:55:55.507Z",
+      "updatedAt": "2026-04-08T04:55:56.330Z"
+    },
+    {
+      "id": "cmnplk7yd00058cepju8f9fo2",
+      "jobId": "cmnplk7xb00008cep7hxfpi1i",
+      "profileId": "default-profile",
+      "runId": "cmnplk7y800038cep4lecuwsy",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:17:53.604Z",
+      "updatedAt": "2026-04-08T05:17:55.663Z"
+    },
+    {
+      "id": "cmnplk9jk000f8cepkytp9kti",
+      "jobId": "cmnplf01s00008c1nk1sx23uc",
+      "profileId": "default-profile",
+      "runId": "cmnplk7y800038cep4lecuwsy",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:17:55.664Z",
+      "updatedAt": "2026-04-08T05:17:56.085Z"
+    },
+    {
+      "id": "cmnpltdjz00048czu4azl2o06",
+      "jobId": "cmnpltdj200008czuxfxsjj71",
+      "profileId": "default-profile",
+      "runId": "cmnpltdjw00028czuds9e3k6z",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:25:00.767Z",
+      "updatedAt": "2026-04-08T05:25:02.312Z"
+    },
+    {
+      "id": "cmnplter0000f8czuuvg8cqw0",
+      "jobId": "cmnpltdjr00018czup6bgnxh2",
+      "profileId": "default-profile",
+      "runId": "cmnplteqz000d8czuagfir3g1",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "WORKDAY_MANUAL_LOGIN_REQUIRED",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:25:02.317Z",
+      "updatedAt": "2026-04-08T05:25:02.323Z"
+    },
+    {
+      "id": "cmnpmaa8800038cw9fk2d9r8l",
+      "jobId": "cmnpmaa7e00008cw9wj260trl",
+      "profileId": "default-profile",
+      "runId": "cmnpmaa8300018cw9btbzdd3p",
+      "status": "pending",
+      "mode": "review",
+      "reasonCode": null,
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:38:09.608Z",
+      "updatedAt": "2026-04-08T05:38:09.608Z"
+    },
+    {
+      "id": "cmnpmanya000m8cw956gnlevu",
+      "jobId": "cmnpmaa7e00008cw9wj260trl",
+      "profileId": "default-profile",
+      "runId": "cmnpmany9000k8cw9ervc4207",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:38:27.395Z",
+      "updatedAt": "2026-04-08T05:38:28.232Z"
+    },
+    {
+      "id": "cmnpmp1ph00038ce38yin4x3q",
+      "jobId": "cmnpmp1on00008ce315t3nc5i",
+      "profileId": "default-profile",
+      "runId": "cmnpmp1pb00018ce3qsg7zo45",
+      "status": "pending",
+      "mode": "review",
+      "reasonCode": null,
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:49:38.405Z",
+      "updatedAt": "2026-04-08T05:49:38.405Z"
+    },
+    {
+      "id": "cmnpmpfwe000m8ce32d800233",
+      "jobId": "cmnpmp1on00008ce315t3nc5i",
+      "profileId": "default-profile",
+      "runId": "cmnpmpfw4000k8ce3msnltkbt",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T05:49:56.799Z",
+      "updatedAt": "2026-04-08T05:49:57.861Z"
+    },
+    {
+      "id": "cmnpn53ia00038c971msa4x30",
+      "jobId": "cmnpn53hi00008c97030iaba6",
+      "profileId": "default-profile",
+      "runId": "cmnpn53i700018c978kknn24x",
+      "status": "pending",
+      "mode": "review",
+      "reasonCode": null,
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T06:02:07.235Z",
+      "updatedAt": "2026-04-08T06:02:07.235Z"
+    },
+    {
+      "id": "cmnpn5hjc000m8c97ohvzti98",
+      "jobId": "cmnpn53hi00008c97030iaba6",
+      "profileId": "default-profile",
+      "runId": "cmnpn5hj9000k8c970a95r9vo",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T06:02:25.417Z",
+      "updatedAt": "2026-04-08T06:02:26.450Z"
+    },
+    {
+      "id": "cmnpnc8d500038cgfgm0y4rh7",
+      "jobId": "cmnpnc8cr00008cgffprq8bfj",
+      "profileId": "default-profile",
+      "runId": "cmnpnc8d200018cgfoauicnmn",
+      "status": "pending",
+      "mode": "review",
+      "reasonCode": null,
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T06:07:40.122Z",
+      "updatedAt": "2026-04-08T06:07:40.122Z"
+    },
+    {
+      "id": "cmnpncj8w000m8cgf45c64i64",
+      "jobId": "cmnpnc8cr00008cgffprq8bfj",
+      "profileId": "default-profile",
+      "runId": "cmnpncj8t000k8cgfzc2pmhct",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T06:07:54.225Z",
+      "updatedAt": "2026-04-08T06:07:55.232Z"
+    },
+    {
+      "id": "cmnpor1y500038cf2kcaoh6y8",
+      "jobId": "cmnpor1y100008cf2e2xn1jqg",
+      "profileId": "default-profile",
+      "runId": "cmnpor1y300018cf28r0bh3t8",
+      "status": "pending",
+      "mode": "review",
+      "reasonCode": null,
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T06:47:11.262Z",
+      "updatedAt": "2026-04-08T06:47:11.262Z"
+    },
+    {
+      "id": "cmnporg1x000m8cf2gc90139h",
+      "jobId": "cmnpor1y100008cf2e2xn1jqg",
+      "profileId": "default-profile",
+      "runId": "cmnporg1u000k8cf2lqqx5tml",
+      "status": "skipped",
+      "mode": "review",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "notes": null,
+      "appliedAt": null,
+      "createdAt": "2026-04-08T06:47:29.542Z",
+      "updatedAt": "2026-04-08T06:47:30.571Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "cmnpkry0000078c15iu24s6fi",
+      "startedAt": "2026-04-08T04:55:54.336Z",
+      "finishedAt": null,
+      "status": "pending",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "minScore": 0,
+        "useSavedWorkdayCredentials": false
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpkry0b000d8c151xe1rz9u",
+      "startedAt": "2026-04-08T04:55:54.347Z",
+      "finishedAt": "2026-04-08T04:55:55.501Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpkrywi000q8c156tu8kyy2",
+      "startedAt": "2026-04-08T04:55:55.506Z",
+      "finishedAt": "2026-04-08T04:55:56.331Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnplk7y800038cep4lecuwsy",
+      "startedAt": "2026-04-08T05:17:53.600Z",
+      "finishedAt": "2026-04-08T05:17:56.086Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 2,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpltdjw00028czuds9e3k6z",
+      "startedAt": "2026-04-08T05:25:00.765Z",
+      "finishedAt": "2026-04-08T05:25:02.312Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnplteqz000d8czuagfir3g1",
+      "startedAt": "2026-04-08T05:25:02.315Z",
+      "finishedAt": "2026-04-08T05:25:02.323Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpmaa8300018cw9btbzdd3p",
+      "startedAt": "2026-04-08T05:38:09.604Z",
+      "finishedAt": null,
+      "status": "pending",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "minScore": 0,
+        "useSavedWorkdayCredentials": false
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpmany9000k8cw9ervc4207",
+      "startedAt": "2026-04-08T05:38:27.393Z",
+      "finishedAt": "2026-04-08T05:38:28.233Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpmp1pb00018ce3qsg7zo45",
+      "startedAt": "2026-04-08T05:49:38.400Z",
+      "finishedAt": null,
+      "status": "pending",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "minScore": 0,
+        "useSavedWorkdayCredentials": false
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpmpfw4000k8ce3msnltkbt",
+      "startedAt": "2026-04-08T05:49:56.789Z",
+      "finishedAt": "2026-04-08T05:49:57.861Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpn53i700018c978kknn24x",
+      "startedAt": "2026-04-08T06:02:07.232Z",
+      "finishedAt": null,
+      "status": "pending",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "minScore": 0,
+        "useSavedWorkdayCredentials": false
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpn5hj9000k8c970a95r9vo",
+      "startedAt": "2026-04-08T06:02:25.414Z",
+      "finishedAt": "2026-04-08T06:02:26.450Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpnc8d200018cgfoauicnmn",
+      "startedAt": "2026-04-08T06:07:40.118Z",
+      "finishedAt": null,
+      "status": "pending",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "minScore": 0,
+        "useSavedWorkdayCredentials": false
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpncj8t000k8cgfzc2pmhct",
+      "startedAt": "2026-04-08T06:07:54.221Z",
+      "finishedAt": "2026-04-08T06:07:55.232Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnpor1y300018cf28r0bh3t8",
+      "startedAt": "2026-04-08T06:47:11.260Z",
+      "finishedAt": null,
+      "status": "pending",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "minScore": 0,
+        "useSavedWorkdayCredentials": false
+      },
+      "statsJson": null
+    },
+    {
+      "id": "cmnporg1u000k8cf2lqqx5tml",
+      "startedAt": "2026-04-08T06:47:29.538Z",
+      "finishedAt": "2026-04-08T06:47:30.571Z",
+      "status": "finished",
+      "mode": "review",
+      "configJson": {
+        "mode": "review",
+        "dryRun": true,
+        "maxApplications": 1,
+        "useSavedWorkdayCredentials": false,
+        "minScore": 0,
+        "confirmNonDryRunSubmission": false
+      },
+      "statsJson": null
+    }
+  ],
+  "runApplications": [
+    {
+      "id": "cmnpkry06000b8c154ute33jh",
+      "runId": "cmnpkry0000078c15iu24s6fi",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "applicationId": "cmnpkry0300098c15h6cc7f3g",
+      "state": "pending",
+      "reasonCode": null,
+      "createdAt": "2026-04-08T04:55:54.342Z",
+      "updatedAt": "2026-04-08T04:55:54.342Z",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "id": "cmnpkry0c000h8c15ea69icqy",
+      "runId": "cmnpkry0b000d8c151xe1rz9u",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "applicationId": "cmnpkry0b000f8c150bm5aaj1",
+      "state": "skipped",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "createdAt": "2026-04-08T04:55:54.349Z",
+      "updatedAt": "2026-04-08T04:55:55.498Z",
+      "startedAt": "2026-04-08T04:55:54.349Z",
+      "finishedAt": "2026-04-08T04:55:55.497Z"
+    },
+    {
+      "id": "cmnpkrywj000u8c15h3j56l4n",
+      "runId": "cmnpkrywi000q8c156tu8kyy2",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "applicationId": "cmnpkrywi000s8c150fz6rq08",
+      "state": "skipped",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "createdAt": "2026-04-08T04:55:55.508Z",
+      "updatedAt": "2026-04-08T04:55:56.302Z",
+      "startedAt": "2026-04-08T04:55:55.508Z",
+      "finishedAt": "2026-04-08T04:55:56.302Z"
+    },
+    {
+      "id": "cmnplk7yf00078cepx4t641us",
+      "runId": "cmnplk7y800038cep4lecuwsy",
+      "jobId": "cmnplk7xb00008cep7hxfpi1i",
+      "applicationId": "cmnplk7yd00058cepju8f9fo2",
+      "state": "skipped",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "createdAt": "2026-04-08T05:17:53.608Z",
+      "updatedAt": "2026-04-08T05:17:55.662Z",
+      "startedAt": "2026-04-08T05:17:53.609Z",
+      "finishedAt": "2026-04-08T05:17:55.661Z"
+    },
+    {
+      "id": "cmnplk9jl000h8cepp7f70x76",
+      "runId": "cmnplk7y800038cep4lecuwsy",
+      "jobId": "cmnplf01s00008c1nk1sx23uc",
+      "applicationId": "cmnplk9jk000f8cepkytp9kti",
+      "state": "skipped",
+      "reasonCode": "EASY_APPLY_NOT_FOUND",
+      "createdAt": "2026-04-08T05:17:55.665Z",
+      "updatedAt": "2026-04-08T05:17:56.084Z",
+      "startedAt": "2026-04-08T05:17:55.666Z",
+      "finishedAt": "2026-04-08T05:17:56.083Z"
+    },
+    {
+      "id": "cmnpltdk200068czuxhvurfba",
+      "runId": "cmnpltdjw00028czuds9e3k6z",
+      "jobId": "cmnpltdj200008czuxfxsjj71",
+      "applicationId": "cmnpltdjz00048czu4azl2o06",
+      "state": "skipped",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "createdAt": "2026-04-08T05:25:00.771Z",
+      "updatedAt": "2026-04-08T05:25:02.309Z",
+      "startedAt": "2026-04-08T05:25:00.771Z",
+      "finishedAt": "2026-04-08T05:25:02.308Z"
+    },
+    {
+      "id": "cmnplter2000h8czu5j5j8bmz",
+      "runId": "cmnplteqz000d8czuagfir3g1",
+      "jobId": "cmnpltdjr00018czup6bgnxh2",
+      "applicationId": "cmnplter0000f8czuuvg8cqw0",
+      "state": "skipped",
+      "reasonCode": "WORKDAY_MANUAL_LOGIN_REQUIRED",
+      "createdAt": "2026-04-08T05:25:02.318Z",
+      "updatedAt": "2026-04-08T05:25:02.321Z",
+      "startedAt": "2026-04-08T05:25:02.318Z",
+      "finishedAt": "2026-04-08T05:25:02.321Z"
+    },
+    {
+      "id": "cmnpmaa8c00058cw9trdp2iix",
+      "runId": "cmnpmaa8300018cw9btbzdd3p",
+      "jobId": "cmnpmaa7e00008cw9wj260trl",
+      "applicationId": "cmnpmaa8800038cw9fk2d9r8l",
+      "state": "pending",
+      "reasonCode": null,
+      "createdAt": "2026-04-08T05:38:09.612Z",
+      "updatedAt": "2026-04-08T05:38:09.612Z",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "id": "cmnpmanyc000o8cw97eym8szt",
+      "runId": "cmnpmany9000k8cw9ervc4207",
+      "jobId": "cmnpmaa7e00008cw9wj260trl",
+      "applicationId": "cmnpmanya000m8cw956gnlevu",
+      "state": "skipped",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "createdAt": "2026-04-08T05:38:27.396Z",
+      "updatedAt": "2026-04-08T05:38:28.231Z",
+      "startedAt": "2026-04-08T05:38:27.397Z",
+      "finishedAt": "2026-04-08T05:38:28.230Z"
+    },
+    {
+      "id": "cmnpmp1pm00058ce3g60fyi6g",
+      "runId": "cmnpmp1pb00018ce3qsg7zo45",
+      "jobId": "cmnpmp1on00008ce315t3nc5i",
+      "applicationId": "cmnpmp1ph00038ce38yin4x3q",
+      "state": "pending",
+      "reasonCode": null,
+      "createdAt": "2026-04-08T05:49:38.410Z",
+      "updatedAt": "2026-04-08T05:49:38.410Z",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "id": "cmnpmpfwk000o8ce3lf9ekbq3",
+      "runId": "cmnpmpfw4000k8ce3msnltkbt",
+      "jobId": "cmnpmp1on00008ce315t3nc5i",
+      "applicationId": "cmnpmpfwe000m8ce32d800233",
+      "state": "skipped",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "createdAt": "2026-04-08T05:49:56.804Z",
+      "updatedAt": "2026-04-08T05:49:57.859Z",
+      "startedAt": "2026-04-08T05:49:56.806Z",
+      "finishedAt": "2026-04-08T05:49:57.858Z"
+    },
+    {
+      "id": "cmnpn53ie00058c971shetjww",
+      "runId": "cmnpn53i700018c978kknn24x",
+      "jobId": "cmnpn53hi00008c97030iaba6",
+      "applicationId": "cmnpn53ia00038c971msa4x30",
+      "state": "pending",
+      "reasonCode": null,
+      "createdAt": "2026-04-08T06:02:07.238Z",
+      "updatedAt": "2026-04-08T06:02:07.238Z",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "id": "cmnpn5hje000o8c97whtt2qez",
+      "runId": "cmnpn5hj9000k8c970a95r9vo",
+      "jobId": "cmnpn53hi00008c97030iaba6",
+      "applicationId": "cmnpn5hjc000m8c97ohvzti98",
+      "state": "skipped",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "createdAt": "2026-04-08T06:02:25.418Z",
+      "updatedAt": "2026-04-08T06:02:26.447Z",
+      "startedAt": "2026-04-08T06:02:25.419Z",
+      "finishedAt": "2026-04-08T06:02:26.446Z"
+    },
+    {
+      "id": "cmnpnc8db00058cgfe64q5oh2",
+      "runId": "cmnpnc8d200018cgfoauicnmn",
+      "jobId": "cmnpnc8cr00008cgffprq8bfj",
+      "applicationId": "cmnpnc8d500038cgfgm0y4rh7",
+      "state": "pending",
+      "reasonCode": null,
+      "createdAt": "2026-04-08T06:07:40.128Z",
+      "updatedAt": "2026-04-08T06:07:40.128Z",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "id": "cmnpncj8y000o8cgf1j3nd0ev",
+      "runId": "cmnpncj8t000k8cgfzc2pmhct",
+      "jobId": "cmnpnc8cr00008cgffprq8bfj",
+      "applicationId": "cmnpncj8w000m8cgf45c64i64",
+      "state": "skipped",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "createdAt": "2026-04-08T06:07:54.226Z",
+      "updatedAt": "2026-04-08T06:07:55.231Z",
+      "startedAt": "2026-04-08T06:07:54.227Z",
+      "finishedAt": "2026-04-08T06:07:55.230Z"
+    },
+    {
+      "id": "cmnpor1y900058cf2e0kwnktb",
+      "runId": "cmnpor1y300018cf28r0bh3t8",
+      "jobId": "cmnpor1y100008cf2e2xn1jqg",
+      "applicationId": "cmnpor1y500038cf2kcaoh6y8",
+      "state": "pending",
+      "reasonCode": null,
+      "createdAt": "2026-04-08T06:47:11.265Z",
+      "updatedAt": "2026-04-08T06:47:11.265Z",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "id": "cmnporg1z000o8cf2bajwm5m2",
+      "runId": "cmnporg1u000k8cf2lqqx5tml",
+      "jobId": "cmnpor1y100008cf2e2xn1jqg",
+      "applicationId": "cmnporg1x000m8cf2gc90139h",
+      "state": "skipped",
+      "reasonCode": "APPLY_ENTRY_NOT_FOUND",
+      "createdAt": "2026-04-08T06:47:29.544Z",
+      "updatedAt": "2026-04-08T06:47:30.568Z",
+      "startedAt": "2026-04-08T06:47:29.544Z",
+      "finishedAt": "2026-04-08T06:47:30.567Z"
+    }
+  ],
+  "runEvents": [
+    {
+      "id": "cmnpmp76f00098ce3y8vf4ael",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "job_evaluation",
+      "message": "LLM request complete (job_evaluation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 430,
+        "completionTokens": 330,
+        "totalTokens": 760
+      },
+      "createdAt": "2026-04-08T05:49:45.495Z"
+    },
+    {
+      "id": "cmnpmpb21000d8ce3wjnr79ug",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_generation",
+      "message": "LLM request complete (document_tailor_generation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 872,
+        "completionTokens": 158,
+        "totalTokens": 1030
+      },
+      "createdAt": "2026-04-08T05:49:50.522Z"
+    },
+    {
+      "id": "cmnpmpdhg000h8ce3d57fo902",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_selfcheck",
+      "message": "LLM request complete (document_tailor_selfcheck).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 408,
+        "completionTokens": 80,
+        "totalTokens": 488
+      },
+      "createdAt": "2026-04-08T05:49:53.669Z"
+    },
+    {
+      "id": "cmnpmpfwo000s8ce33tz5a64t",
+      "runId": "cmnpmpfw4000k8ce3msnltkbt",
+      "applicationId": "cmnpmpfwe000m8ce32d800233",
+      "stage": "pipeline",
+      "eventType": "policy_check",
+      "message": "Policy checks passed.",
+      "detailsJson": {
+        "allowed": true,
+        "reasonCode": null
+      },
+      "createdAt": "2026-04-08T05:49:56.809Z"
+    },
+    {
+      "id": "cmnpn5aay00098c97mvdx4myz",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "job_evaluation",
+      "message": "LLM request complete (job_evaluation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 430,
+        "completionTokens": 314,
+        "totalTokens": 744
+      },
+      "createdAt": "2026-04-08T06:02:16.042Z"
+    },
+    {
+      "id": "cmnpn5ef1000d8c9776y7lf5y",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_generation",
+      "message": "LLM request complete (document_tailor_generation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 855,
+        "completionTokens": 150,
+        "totalTokens": 1005
+      },
+      "createdAt": "2026-04-08T06:02:21.373Z"
+    },
+    {
+      "id": "cmnpn5flt000h8c97xdgxxt94",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_selfcheck",
+      "message": "LLM request complete (document_tailor_selfcheck).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 400,
+        "completionTokens": 48,
+        "totalTokens": 448
+      },
+      "createdAt": "2026-04-08T06:02:22.913Z"
+    },
+    {
+      "id": "cmnpn5hjk000s8c9772093mql",
+      "runId": "cmnpn5hj9000k8c970a95r9vo",
+      "applicationId": "cmnpn5hjc000m8c97ohvzti98",
+      "stage": "pipeline",
+      "eventType": "policy_check",
+      "message": "Policy checks passed.",
+      "detailsJson": {
+        "allowed": true,
+        "reasonCode": null
+      },
+      "createdAt": "2026-04-08T06:02:25.425Z"
+    },
+    {
+      "id": "cmnpnce0k00098cgffjw847jv",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "job_evaluation",
+      "message": "LLM request complete (job_evaluation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 430,
+        "completionTokens": 306,
+        "totalTokens": 736
+      },
+      "createdAt": "2026-04-08T06:07:47.444Z"
+    },
+    {
+      "id": "cmnpncgon000d8cgfpx9yg2xv",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_generation",
+      "message": "LLM request complete (document_tailor_generation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 848,
+        "completionTokens": 169,
+        "totalTokens": 1017
+      },
+      "createdAt": "2026-04-08T06:07:50.903Z"
+    },
+    {
+      "id": "cmnpnchcy000h8cgf3aovrtp2",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_selfcheck",
+      "message": "LLM request complete (document_tailor_selfcheck).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 419,
+        "completionTokens": 13,
+        "totalTokens": 432
+      },
+      "createdAt": "2026-04-08T06:07:51.778Z"
+    },
+    {
+      "id": "cmnpncj92000s8cgf4by8le9z",
+      "runId": "cmnpncj8t000k8cgfzc2pmhct",
+      "applicationId": "cmnpncj8w000m8cgf45c64i64",
+      "stage": "pipeline",
+      "eventType": "policy_check",
+      "message": "Policy checks passed.",
+      "detailsJson": {
+        "allowed": true,
+        "reasonCode": null
+      },
+      "createdAt": "2026-04-08T06:07:54.230Z"
+    },
+    {
+      "id": "cmnpora6600098cf2nyj8ecfg",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "job_evaluation",
+      "message": "LLM request complete (job_evaluation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 430,
+        "completionTokens": 304,
+        "totalTokens": 734
+      },
+      "createdAt": "2026-04-08T06:47:21.919Z"
+    },
+    {
+      "id": "cmnporcux000d8cf2m0zea4c1",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_generation",
+      "message": "LLM request complete (document_tailor_generation).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 847,
+        "completionTokens": 148,
+        "totalTokens": 995
+      },
+      "createdAt": "2026-04-08T06:47:25.401Z"
+    },
+    {
+      "id": "cmnpordjo000h8cf2w8r20zo7",
+      "runId": null,
+      "applicationId": null,
+      "stage": "llm",
+      "eventType": "document_tailor_selfcheck",
+      "message": "LLM request complete (document_tailor_selfcheck).",
+      "detailsJson": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "promptTokens": 398,
+        "completionTokens": 13,
+        "totalTokens": 411
+      },
+      "createdAt": "2026-04-08T06:47:26.293Z"
+    },
+    {
+      "id": "cmnporg23000s8cf2nwq0dl0i",
+      "runId": "cmnporg1u000k8cf2lqqx5tml",
+      "applicationId": "cmnporg1x000m8cf2gc90139h",
+      "stage": "pipeline",
+      "eventType": "policy_check",
+      "message": "Policy checks passed.",
+      "detailsJson": {
+        "allowed": true,
+        "reasonCode": null
+      },
+      "createdAt": "2026-04-08T06:47:29.547Z"
+    }
+  ],
+  "llmUsage": [
+    {
+      "id": "cmnpmp76800078ce3kypw9f0p",
+      "runId": null,
+      "applicationId": null,
+      "operation": "job_evaluation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 430,
+      "completionTokens": 330,
+      "totalTokens": 760,
+      "createdAt": "2026-04-08T05:49:45.489Z"
+    },
+    {
+      "id": "cmnpmpb1z000b8ce35pquuo4t",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_generation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 872,
+      "completionTokens": 158,
+      "totalTokens": 1030,
+      "createdAt": "2026-04-08T05:49:50.520Z"
+    },
+    {
+      "id": "cmnpmpdhd000f8ce3ebejxxyr",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_selfcheck",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 408,
+      "completionTokens": 80,
+      "totalTokens": 488,
+      "createdAt": "2026-04-08T05:49:53.666Z"
+    },
+    {
+      "id": "cmnpn5aat00078c97urort43e",
+      "runId": null,
+      "applicationId": null,
+      "operation": "job_evaluation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 430,
+      "completionTokens": 314,
+      "totalTokens": 744,
+      "createdAt": "2026-04-08T06:02:16.037Z"
+    },
+    {
+      "id": "cmnpn5eey000b8c97c7u10gom",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_generation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 855,
+      "completionTokens": 150,
+      "totalTokens": 1005,
+      "createdAt": "2026-04-08T06:02:21.371Z"
+    },
+    {
+      "id": "cmnpn5flp000f8c97i3z1p89n",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_selfcheck",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 400,
+      "completionTokens": 48,
+      "totalTokens": 448,
+      "createdAt": "2026-04-08T06:02:22.909Z"
+    },
+    {
+      "id": "cmnpnce0h00078cgfqf6jelo5",
+      "runId": null,
+      "applicationId": null,
+      "operation": "job_evaluation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 430,
+      "completionTokens": 306,
+      "totalTokens": 736,
+      "createdAt": "2026-04-08T06:07:47.442Z"
+    },
+    {
+      "id": "cmnpncgoj000b8cgf3bzgh4nn",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_generation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 848,
+      "completionTokens": 169,
+      "totalTokens": 1017,
+      "createdAt": "2026-04-08T06:07:50.900Z"
+    },
+    {
+      "id": "cmnpnchcv000f8cgf5na3hj10",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_selfcheck",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 419,
+      "completionTokens": 13,
+      "totalTokens": 432,
+      "createdAt": "2026-04-08T06:07:51.775Z"
+    },
+    {
+      "id": "cmnpora6300078cf2nmxfugn7",
+      "runId": null,
+      "applicationId": null,
+      "operation": "job_evaluation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 430,
+      "completionTokens": 304,
+      "totalTokens": 734,
+      "createdAt": "2026-04-08T06:47:21.916Z"
+    },
+    {
+      "id": "cmnporcuu000b8cf21mzys0hh",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_generation",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 847,
+      "completionTokens": 148,
+      "totalTokens": 995,
+      "createdAt": "2026-04-08T06:47:25.398Z"
+    },
+    {
+      "id": "cmnpordjn000f8cf2959je21v",
+      "runId": null,
+      "applicationId": null,
+      "operation": "document_tailor_selfcheck",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "promptTokens": 398,
+      "completionTokens": 13,
+      "totalTokens": 411,
+      "createdAt": "2026-04-08T06:47:26.291Z"
+    }
+  ],
+  "generatedDocuments": [
+    {
+      "id": "cmnpkrwzg00048c15shitzjsq",
+      "kind": "resume",
+      "title": "Mock LinkedIn Company Staff Software Engineer (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775624150552-mock-linkedin-company-staff-software-engineer-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775624150552-mock-linkedin-company-staff-software-engineer-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "fallback",
+      "metadataJson": {
+        "jobTitle": "Staff Software Engineer",
+        "company": "Mock LinkedIn Company",
+        "score": 6.1,
+        "evaluationSummary": "Fallback estimate: fit score 6.1/10 from heuristic scoring across skills, experience, location, and seniority."
+      },
+      "createdAt": "2026-04-08T04:55:53.020Z",
+      "updatedAt": "2026-04-08T04:55:53.020Z"
+    },
+    {
+      "id": "cmnpkrxzv00068c158709djbd",
+      "kind": "cover_letter",
+      "title": "Mock LinkedIn Company Staff Software Engineer (cover_letter)",
+      "templateName": "cover-letter-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpkrv2o00028c153f07azb5",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775624153037-mock-linkedin-company-staff-software-engineer-cover_letter.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775624153037-mock-linkedin-company-staff-software-engineer-cover_letter.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "fallback",
+      "metadataJson": {
+        "jobTitle": "Staff Software Engineer",
+        "company": "Mock LinkedIn Company",
+        "score": 6.1,
+        "evaluationSummary": "Fallback estimate: fit score 6.1/10 from heuristic scoring across skills, experience, location, and seniority."
+      },
+      "createdAt": "2026-04-08T04:55:54.331Z",
+      "updatedAt": "2026-04-08T04:55:54.331Z"
+    },
+    {
+      "id": "cmnplfdcj000e8c1nca5n60s4",
+      "kind": "resume",
+      "title": "Live Test Co Senior Backend Engineer (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnplf01s00008c1nk1sx23uc",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775625238430-live-test-co-senior-backend-engineer-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775625238430-live-test-co-senior-backend-engineer-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "fallback",
+      "metadataJson": {
+        "jobTitle": "Senior Backend Engineer",
+        "company": "Live Test Co",
+        "score": 7.6,
+        "evaluationSummary": "The candidate is a strong fit for the Senior Backend Engineer position at Live Test Co, with relevant experience in backend development and a focus on TypeScript. Their remote work preference aligns perfectly with the job's location requirements."
+      },
+      "createdAt": "2026-04-08T05:14:07.316Z",
+      "updatedAt": "2026-04-08T05:14:07.316Z"
+    },
+    {
+      "id": "cmnpmanqd000j8cw90m0l8ojj",
+      "kind": "resume",
+      "title": "Example Mock Greenhouse Role (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpmaa7e00008cw9wj260trl",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775626697648-example-mock-greenhouse-role-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775626697648-example-mock-greenhouse-role-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "fallback",
+      "metadataJson": {
+        "jobTitle": "Mock Greenhouse Role",
+        "company": "Example",
+        "score": 7.4,
+        "evaluationSummary": "The candidate is a strong fit for the Mock Greenhouse Role due to their extensive experience in TypeScript and backend development. Their remote work preference aligns perfectly with the job's location requirements."
+      },
+      "createdAt": "2026-04-08T05:38:27.110Z",
+      "updatedAt": "2026-04-08T05:38:27.110Z"
+    },
+    {
+      "id": "cmnpmpfm6000j8ce3sjcnlpr2",
+      "kind": "resume",
+      "title": "Automa Smoke Smoke Test Role (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpmp1on00008ce315t3nc5i",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775627385515-automa-smoke-smoke-test-role-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775627385515-automa-smoke-smoke-test-role-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "fallback",
+      "metadataJson": {
+        "jobTitle": "Smoke Test Role",
+        "company": "Automa Smoke",
+        "score": 7.4,
+        "evaluationSummary": "The candidate has relevant experience in backend development and possesses strong skills in TypeScript and automation, which align well with the Smoke Test Role at Automa Smoke. Their remote work preference and experience make them a suitable fit for this position."
+      },
+      "createdAt": "2026-04-08T05:49:56.431Z",
+      "updatedAt": "2026-04-08T05:49:56.431Z"
+    },
+    {
+      "id": "cmnpn5hba000j8c97fv0t7m7o",
+      "kind": "resume",
+      "title": "Automa Smoke Smoke Test Role (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpn53hi00008c97030iaba6",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775628136048-automa-smoke-smoke-test-role-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775628136048-automa-smoke-smoke-test-role-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "fallback",
+      "metadataJson": {
+        "jobTitle": "Smoke Test Role",
+        "company": "Automa Smoke",
+        "score": 7.4,
+        "evaluationSummary": "The candidate has a strong background in backend development with relevant skills in TypeScript and automation, which aligns well with the Smoke Test Role at Automa Smoke. Their experience and remote work preference make them a suitable fit for the position."
+      },
+      "createdAt": "2026-04-08T06:02:25.126Z",
+      "updatedAt": "2026-04-08T06:02:25.126Z"
+    },
+    {
+      "id": "cmnpncj1k000j8cgfc4fys8ic",
+      "kind": "resume",
+      "title": "Automa Smoke Smoke Test Role (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpnc8cr00008cgffprq8bfj",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775628467452-automa-smoke-smoke-test-role-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775628467452-automa-smoke-smoke-test-role-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "passed",
+      "metadataJson": {
+        "jobTitle": "Smoke Test Role",
+        "company": "Automa Smoke",
+        "score": 7.4,
+        "evaluationSummary": "The candidate has relevant experience as a Senior Software Engineer with a strong focus on TypeScript and automation, which aligns well with the Smoke Test Role. Their skills in backend development and automation tools are particularly valuable for this position."
+      },
+      "createdAt": "2026-04-08T06:07:53.960Z",
+      "updatedAt": "2026-04-08T06:07:53.960Z"
+    },
+    {
+      "id": "cmnporftj000j8cf2vzb8l2cv",
+      "kind": "resume",
+      "title": "Automa Smoke Smoke Test Role (resume)",
+      "templateName": "resume-ats.html",
+      "profileId": "default-profile",
+      "jobId": "cmnpor1y100008cf2e2xn1jqg",
+      "runId": null,
+      "applicationId": null,
+      "baseResumeId": "resume-1775624150526-itr7rr",
+      "htmlPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775630841925-automa-smoke-smoke-test-role-resume.html",
+      "pdfPath": "/Users/darielgutierrez/Library/Application Support/automa-desktop/generated-docs/1775630841925-automa-smoke-smoke-test-role-resume.pdf",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "validationStatus": "passed",
+      "metadataJson": {
+        "jobTitle": "Smoke Test Role",
+        "company": "Automa Smoke",
+        "score": 7.4,
+        "evaluationSummary": "The candidate has relevant backend experience and strong skills in TypeScript, which aligns well with the requirements of the Smoke Test Role. Their experience with automation tools like Playwright is also a plus for this position."
+      },
+      "createdAt": "2026-04-08T06:47:29.239Z",
+      "updatedAt": "2026-04-08T06:47:29.239Z"
+    }
+  ]
+}

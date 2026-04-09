@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "targets": [
+    {
+      "company": "Anthropic",
+      "platform": "greenhouse",
+      "portalBaseUrl": "https://job-boards.greenhouse.io/anthropic",
+      "queries": ["software engineer", "platform engineer", "machine learning engineer"],
+      "locations": ["Remote", "San Francisco, CA"]
+    },
+    {
+      "company": "Discord",
+      "platform": "greenhouse",
+      "portalBaseUrl": "https://job-boards.greenhouse.io/discord",
+      "queries": ["software engineer", "infrastructure engineer", "security engineer"],
+      "locations": ["Remote", "San Francisco, CA"]
+    },
+    {
+      "company": "Plaid",
+      "platform": "lever",
+      "portalBaseUrl": "https://jobs.lever.co/plaid",
+      "queries": ["software engineer", "backend engineer", "infrastructure engineer"],
+      "locations": ["Remote", "United States"]
+    },
+    {
+      "company": "Notion",
+      "platform": "ashby",
+      "portalBaseUrl": "https://jobs.ashbyhq.com/notion",
+      "queries": ["full stack engineer", "product engineer", "frontend engineer"],
+      "locations": ["New York, NY", "Remote"]
+    },
+    {
+      "company": "Databricks",
+      "platform": "workday",
+      "portalBaseUrl": "https://databricks.wd1.myworkdayjobs.com/External",
+      "queries": ["data engineer", "distributed systems", "platform engineer"],
+      "locations": ["San Francisco, CA", "Remote"]
+    },
+    {
+      "company": "Microsoft",
+      "platform": "linkedin",
+      "portalBaseUrl": "https://www.linkedin.com/jobs/search/",
+      "queries": ["software engineer", "site reliability engineer", "ai engineer"],
+      "locations": ["Redmond, WA", "Remote"]
+    }
+  ]
+}

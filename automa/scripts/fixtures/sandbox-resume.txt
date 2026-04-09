@@ -1,0 +1,26 @@
+Taylor Candidate
+San Francisco, CA
+taylor.candidate.qa@example.com
++1 415-555-0101
+https://www.linkedin.com/in/taylor-candidate-qa
+https://github.com/taylor-candidate
+
+SUMMARY
+Product-minded software engineer with 7+ years building web applications and automation workflows.
+Experienced with TypeScript, Node.js, React, PostgreSQL, and cloud-native deployment patterns.
+
+EXPERIENCE
+Senior Software Engineer, Example Systems (2021-Present)
+- Built internal automation services for document processing and workflow orchestration.
+- Reduced operational review time by 35% by introducing rule-based validation and quality checks.
+- Partnered with product and recruiting teams to deliver reliable candidate-facing workflows.
+
+Software Engineer, Sample Labs (2018-2021)
+- Developed full-stack features in React and Node.js for B2B SaaS customers.
+- Implemented integrations with third-party APIs and improved reliability through retries and alerts.
+
+EDUCATION
+B.S. Computer Science, State University
+
+SKILLS
+TypeScript, JavaScript, Node.js, React, PostgreSQL, Prisma, Playwright, Python, AWS, Docker, CI/CD

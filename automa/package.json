@@ -1,0 +1,46 @@
+{
+  "name": "automa-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automa local-first desktop cockpit",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "doctor": "node scripts/doctor.mjs",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:push": "prisma db push",
+    "test:recovery": "npm run build && node scripts/regression-recovery.mjs",
+    "qa:portals": "npm run build && node scripts/qa-portals.mjs",
+    "qa:live-submit-proof": "npm run build && node scripts/qa-live-submit-proof.mjs",
+    "qa:live-matrix": "npm run build && node scripts/qa-live-matrix.mjs",
+    "qa:live-matrix:pre-release": "npm run build && QA_REQUIRE_ALL_SUBMITTED=true node scripts/qa-live-matrix.mjs",
+    "qa:seed-sandbox-profile": "npm run build && node scripts/qa-seed-sandbox-profile.mjs",
+    "qa:live-submit-sandbox": "bash scripts/qa-live-submit-sandbox.sh"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.17.1",
+    "mammoth": "^1.11.0",
+    "pdf-parse": "^1.1.1",
+    "playwright-core": "^1.54.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/pdf-parse": "^1.1.5",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^37.4.0",
+    "electron-vite": "^3.1.0",
+    "prisma": "^6.17.1",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5"
+  }
+}

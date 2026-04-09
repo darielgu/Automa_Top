@@ -1,0 +1,37 @@
+{
+  "id": "default-profile",
+  "personal": {
+    "fullName": "Alex Candidate",
+    "email": "alex.candidate@example.com",
+    "phone": "+1-555-0100",
+    "location": "San Francisco, CA",
+    "linkedinUrl": "https://www.linkedin.com/in/alexcandidate",
+    "githubUrl": "https://github.com/alexcandidate"
+  },
+  "professional": {
+    "currentTitle": "Senior Software Engineer",
+    "summary": "Backend-focused engineer with distributed systems and platform experience.",
+    "skills": ["TypeScript", "Node.js", "PostgreSQL", "Redis", "AWS", "Kubernetes"]
+  },
+  "education": [
+    {
+      "institution": "State University",
+      "degree": "B.S. Computer Science",
+      "year": "2018"
+    }
+  ],
+  "preferences": {
+    "targetRoles": ["Senior Backend Engineer", "Platform Engineer"],
+    "preferredLocations": ["San Francisco, CA", "Remote"],
+    "remotePreference": "hybrid",
+    "workAuthorization": "US Citizen"
+  },
+  "documents": {
+    "baseResumes": []
+  },
+  "workday": {
+    "allowAutoLoginWorkday": false,
+    "email": "",
+    "password": ""
+  }
+}

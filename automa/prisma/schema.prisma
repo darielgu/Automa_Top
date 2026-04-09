@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id                 String             @id @default(cuid())
+  profileJson        Json
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  applications       Application[]
+  stories            Story[]
+  generatedDocuments GeneratedDocument[]
+}
+
+model Job {
+  id              String           @id @default(cuid())
+  url             String           @unique
+  title           String
+  company         String
+  platform        String
+  location        String?
+  score           Float?
+  scoreReasons    Json?
+  evaluationJson  Json?
+  evaluationAt    DateTime?
+  evaluationModel String?
+  evaluationProv  String?
+  rawJson         Json?
+  createdAt       DateTime         @default(now())
+  applications       Application[]
+  runApplications    RunApplication[]
+  questions          Question[]
+  generatedDocuments GeneratedDocument[]
+
+  @@index([platform])
+  @@index([createdAt])
+}
+
+model Run {
+  id              String           @id @default(cuid())
+  startedAt       DateTime         @default(now())
+  finishedAt      DateTime?
+  status          String           @default("pending")
+  mode            String?
+  configJson      Json
+  statsJson       Json?
+  applications       Application[]
+  runApplications    RunApplication[]
+  events             RunEvent[]
+  llmUsage           LlmUsage[]
+  generatedDocuments GeneratedDocument[]
+}
+
+model Application {
+  id              String           @id @default(cuid())
+  jobId           String
+  profileId       String
+  runId           String?
+  status          String
+  mode            String
+  reasonCode      String?
+  notes           String?
+  appliedAt       DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  job             Job              @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  profile         Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  run             Run?             @relation(fields: [runId], references: [id], onDelete: SetNull)
+  questions       Question[]
+  answers         Answer[]
+  runApplications RunApplication[]
+  events          RunEvent[]
+  llmUsage        LlmUsage[]
+  generatedDocuments GeneratedDocument[]
+
+  @@index([status])
+  @@index([mode])
+  @@index([createdAt])
+}
+
+model AnswerCache {
+  id           String   @id @default(cuid())
+  questionKey  String
+  questionType String
+  answerText   String
+  createdAt    DateTime @default(now())
+  lastUsedAt   DateTime @updatedAt
+
+  @@unique([questionKey, questionType])
+}
+
+model RunApplication {
+  id            String       @id @default(cuid())
+  runId         String
+  jobId         String
+  applicationId String?
+  state         String
+  reasonCode    String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  run           Run          @relation(fields: [runId], references: [id], onDelete: Cascade)
+  job           Job          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@unique([runId, jobId])
+  @@index([state])
+}
+
+model Question {
+  id              String       @id @default(cuid())
+  applicationId   String
+  runId           String?
+  jobId           String?
+  rawLabel        String
+  normalizedLabel String
+  fieldType       String
+  optionsJson     Json?
+  createdAt       DateTime     @default(now())
+  application     Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  job             Job?         @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  answers         Answer[]
+
+  @@index([normalizedLabel])
+  @@index([fieldType])
+}
+
+model Answer {
+  id                  String      @id @default(cuid())
+  questionId          String
+  applicationId       String
+  answerType          String
+  source              String
+  answerText          String
+  numericValue        Float?
+  currencyCode        String?
+  selectedOptionsJson Json?
+  rawLlmOutput        String?
+  createdAt           DateTime    @default(now())
+  question            Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  application         Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([source])
+  @@index([answerType])
+}
+
+model Story {
+  id         String   @id @default(cuid())
+  profileId  String
+  title      String
+  situation  String?
+  task       String?
+  action     String?
+  result     String?
+  tagsJson   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model RunEvent {
+  id            String       @id @default(cuid())
+  runId         String?
+  applicationId String?
+  stage         String
+  eventType     String
+  message       String
+  detailsJson   Json?
+  createdAt     DateTime     @default(now())
+  run           Run?         @relation(fields: [runId], references: [id], onDelete: Cascade)
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([stage])
+  @@index([eventType])
+}
+
+model LlmUsage {
+  id              String       @id @default(cuid())
+  runId           String?
+  applicationId   String?
+  operation       String
+  provider        String
+  model           String
+  promptTokens    Int?
+  completionTokens Int?
+  totalTokens     Int?
+  createdAt       DateTime     @default(now())
+  run             Run?         @relation(fields: [runId], references: [id], onDelete: Cascade)
+  application     Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([provider])
+  @@index([operation])
+}
+
+model GeneratedDocument {
+  id               String       @id @default(cuid())
+  kind             String
+  title            String
+  templateName     String
+  profileId        String
+  jobId            String?
+  runId            String?
+  applicationId    String?
+  baseResumeId     String?
+  htmlPath         String
+  pdfPath          String
+  provider         String?
+  model            String?
+  validationStatus String
+  metadataJson     Json?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  profile          Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  job              Job?         @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  run              Run?         @relation(fields: [runId], references: [id], onDelete: SetNull)
+  application      Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([kind])
+  @@index([jobId])
+  @@index([createdAt])
+}

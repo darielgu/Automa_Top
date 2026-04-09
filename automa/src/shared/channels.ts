@@ -1,0 +1,43 @@
+export const CHANNELS = {
+  SETTINGS_GET: 'settings/get',
+  SETTINGS_UPDATE: 'settings/update',
+
+  PROFILE_GET: 'profile/get',
+  PROFILE_SAVE: 'profile/save',
+  PROFILE_UPDATE: 'profile/update',
+  PROFILE_ADD_RESUME: 'profile/addResume',
+
+  AUTOMATION_STATUS: 'automation/status',
+  AUTOMATION_INIT_SESSION: 'automation/initSession',
+  AUTOMATION_GET_PORTAL_SESSIONS: 'automation/getPortalSessions',
+  AUTOMATION_SIMULATE_LINKEDIN: 'automation/simulateLinkedIn',
+  AUTOMATION_RUN_LINKEDIN_BATCH: 'automation/runLinkedInBatch',
+  LLM_PING: 'llm/ping',
+  LLM_EVALUATE_JOB: 'llm/evaluateJob',
+
+  DISCOVER_GET_PORTAL_CONFIG: 'discover/getPortalConfig',
+  DISCOVER_SCAN_PORTALS: 'discover/scanPortals',
+  DISCOVER_SEARCH_JOBS: 'discover/searchJobs',
+  DOCUMENTS_GENERATE_TAILORED: 'documents/generateTailored',
+  DOCUMENTS_LIST_FOR_JOB: 'documents/listForJob',
+  DIAGNOSTICS_RUN: 'diagnostics/run',
+  DATA_CONTRACT_VALIDATE: 'dataContract/validate',
+  RELIABILITY_STATUS: 'reliability/status',
+  RELIABILITY_UPDATE_CONFIG: 'reliability/updateConfig',
+  RELIABILITY_TRIGGER_JOB: 'reliability/triggerJob',
+
+  PIPELINE_LIST_JOBS: 'pipeline/listJobs',
+  PIPELINE_LIST_APPLICATIONS: 'pipeline/listApplications',
+  PIPELINE_GET_ANALYTICS_SUMMARY: 'pipeline/getAnalyticsSummary',
+  PIPELINE_RUN_INTEGRITY_JOBS: 'pipeline/runIntegrityJobs',
+  PIPELINE_LIST_RUN_EVENTS: 'pipeline/listRunEvents',
+  PIPELINE_LIST_REVIEW_QUEUE: 'pipeline/listReviewQueue',
+  PIPELINE_APPLY_REVIEW_DECISION: 'pipeline/applyReviewDecision',
+  PIPELINE_LIST_RECOVERABLE_RUNS: 'pipeline/listRecoverableRuns',
+  PIPELINE_RESUME_RECOVERABLE_RUN: 'pipeline/resumeRecoverableRun',
+  PIPELINE_EXPORT_DATA: 'pipeline/exportData',
+  PIPELINE_IMPORT_DATA: 'pipeline/importData',
+  PIPELINE_CLEAR_OPERATIONAL_DATA: 'pipeline/clearOperationalData',
+  PIPELINE_CREATE_JOB: 'pipeline/createJob',
+  PIPELINE_CREATE_APPLICATION: 'pipeline/createApplication'
+} as const;

@@ -1,0 +1,44 @@
+{
+  "dbPath": "./prisma/dev.db",
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "baseUrl": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "apiKeyEnvVar": "OPENAI_API_KEY",
+    "timeoutMs": 45000,
+    "fallbackChain": []
+  },
+  "applyDefaults": {
+    "maxApplicationsPerDay": 25,
+    "defaultMinScore": 0,
+    "defaultMode": "review",
+    "defaultDryRun": true,
+    "defaultMaxApplicationsPerRun": 3,
+    "useSavedWorkdayCredentialsByDefault": false,
+    "allowAutonomousSubmissions": false
+  },
+  "analytics": {
+    "includeLlmUsageSummary": false
+  },
+  "reliability": {
+    "enabled": true,
+    "diagnosticsIntervalMinutes": 60,
+    "integrityIntervalMinutes": 180,
+    "integrityCheckLinks": false,
+    "integrityTimeoutMs": 5000,
+    "integrityMaxJobsToCheck": 60
+  },
+  "dataContract": {
+    "expectedVersion": 1,
+    "lastValidatedVersion": null,
+    "lastValidatedAt": null,
+    "lastValidationOk": false,
+    "lastValidationError": null
+  },
+  "onboarding": {
+    "firstRunCompleted": false,
+    "acceptedSafetyNotice": false,
+    "lastCompletedAt": null
+  }
+}

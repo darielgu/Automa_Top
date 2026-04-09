@@ -1,0 +1,19 @@
+{
+  "exact": {
+    "are you legally authorized to work in the us": "{{authorizedYesNo}}",
+    "will you now or in the future require sponsorship for employment visa status": "{{sponsorshipYesNo}}",
+    "what is your current city": "{{location}}",
+    "what is your phone number": "{{phone}}",
+    "what is your email address": "{{email}}",
+    "how many years of experience do you have": "{{yearsExperience}}"
+  },
+  "contains": {
+    "authorized to work": "{{authorizedYesNo}}",
+    "require sponsorship": "{{sponsorshipYesNo}}",
+    "years of experience": "{{yearsExperience}}",
+    "current location": "{{location}}",
+    "linkedin profile": "{{linkedinUrl}}",
+    "github profile": "{{githubUrl}}"
+  }
+}
+

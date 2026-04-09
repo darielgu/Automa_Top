@@ -1,0 +1,9 @@
+node_modules
+.env
+dist
+out
+.vite
+prisma/dev.db
+prisma/dev.db-journal
+.sandbox
+.qa

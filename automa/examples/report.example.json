@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-04-07T22:00:00.000Z",
+  "summary": {
+    "jobsScanned": 42,
+    "evaluationsCompleted": 18,
+    "applicationsSubmitted": 6,
+    "waitingReview": 4,
+    "skipped": 3,
+    "failed": 1
+  },
+  "topPlatforms": [
+    { "platform": "linkedin", "count": 14 },
+    { "platform": "greenhouse", "count": 9 },
+    { "platform": "lever", "count": 5 }
+  ],
+  "scoreDistribution": [
+    { "bucket": "0-2", "count": 0 },
+    { "bucket": "2-4", "count": 2 },
+    { "bucket": "4-6", "count": 6 },
+    { "bucket": "6-8", "count": 7 },
+    { "bucket": "8-10", "count": 3 }
+  ]
+}
