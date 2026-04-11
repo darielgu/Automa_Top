@@ -134,6 +134,7 @@ export interface ProfileDemographics {
 export interface ProfilePreferences {
   targetRoles: string[];
   preferredLocations: string[];
+  willingToRelocate: boolean;
   remotePreference: 'remote' | 'hybrid' | 'onsite' | 'any';
   workAuthorization: string;
   workAuthorizationByCountry?: WorkAuthorizationCountryRule[];
@@ -182,6 +183,7 @@ export interface CandidateDossier {
   demographics?: ProfileDemographics;
   targetRoles: string[];
   preferredLocations: string[];
+  willingToRelocate: boolean;
   remotePreference: ProfilePreferences['remotePreference'];
   workAuthorization: string;
   workAuthorizationByCountry?: WorkAuthorizationCountryRule[];
@@ -405,6 +407,25 @@ export interface LinkedInSimulationResult {
     label: string;
     clicked: boolean;
   }>;
+  submissionVerification?: {
+    status:
+      | 'confirmed_submitted'
+      | 'likely_submitted'
+      | 'blocked_validation'
+      | 'blocked_captcha'
+      | 'not_submitted'
+      | 'unknown';
+    confidence: number;
+    finalUrl: string;
+    monitorState?: 'submitted' | 'captcha_pending' | 'timeout';
+    evidence: string[];
+    networkEvents?: Array<{
+      method: string;
+      status: number;
+      url: string;
+      isLikelySubmit: boolean;
+    }>;
+  };
   consentActions?: string[];
   notes: string[];
 }
@@ -500,6 +521,7 @@ export interface FormQuestionInput {
   options?: string[];
   fieldClassifier?: string;
   existingLongAnswers?: string[];
+  preferRagLlm?: boolean;
 }
 
 export interface FormAnswerResult {

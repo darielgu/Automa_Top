@@ -34,7 +34,6 @@ import type {
 } from '../../shared/types';
 import { prisma } from '../db/client';
 import { createDefaultProfile } from './profileService';
-import { cacheApprovedAnswersForApplication } from './answers/answerCacheService';
 
 const DEFAULT_PROFILE_ID = 'default-profile';
 const EXPORTS_DIR = join(process.cwd(), 'exports');
@@ -809,9 +808,6 @@ export async function transitionRunApplicationState(input: {
         appliedAt: input.state === 'submitted' ? now : app.appliedAt
       }
     });
-    if (input.state === 'submitted') {
-      await cacheApprovedAnswersForApplication(app.id);
-    }
   }
 
   return mapRunApplication(updated);
@@ -1025,10 +1021,6 @@ export async function applyReviewDecision(
       }
     });
   });
-
-  if (newState === 'submitted') {
-    await cacheApprovedAnswersForApplication(application.id);
-  }
 
   return {
     applicationId: application.id,

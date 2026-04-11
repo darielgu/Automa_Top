@@ -138,3 +138,20 @@ Use targeted commands for touched areas.
 - Never commit secrets, credentials, or candidate PII.
 - Keep `.env` local.
 - Sanitize logs, resumes, and generated artifacts before sharing or committing.
+
+## gstack (Codex)
+
+When spawning Codex sessions for coding work, tell the session to use gstack skills.
+
+## Coding Tasks (gstack)
+
+Use these prompts to route common tasks through gstack:
+- Security audit: `Load gstack. Run /cso`
+- Code review: `Load gstack. Run /review`
+- QA test a URL: `Load gstack. Run /qa https://...`
+- Build a feature end-to-end: `Load gstack. Run /autoplan, implement the plan, then run /ship`
+- Plan before building: `Load gstack. Run /office-hours then /autoplan. Save the plan, don't implement.`
+
+## Skill routing
+
+For all web browsing tasks, use gstack `/browse` and never use `mcp__claude-in-chrome__*` tools.

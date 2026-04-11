@@ -62,6 +62,7 @@ function createEmptyProfile(): Profile {
     preferences: {
       targetRoles: [],
       preferredLocations: [],
+      willingToRelocate: true,
       remotePreference: 'any',
       workAuthorization: '',
       workAuthorizationByCountry: []
@@ -145,8 +146,24 @@ export function ProfilePanel(): ReactElement {
   }
 
   function updatePreferenceField(
-    field: keyof Omit<Profile['preferences'], 'targetRoles' | 'preferredLocations' | 'workAuthorizationByCountry'>,
+    field: keyof Omit<
+      Profile['preferences'],
+      'targetRoles' | 'preferredLocations' | 'workAuthorizationByCountry' | 'willingToRelocate'
+    >,
     value: string
+  ): void {
+    setProfile((current) => ({
+      ...current,
+      preferences: {
+        ...current.preferences,
+        [field]: value
+      }
+    }));
+  }
+
+  function updatePreferenceBooleanField(
+    field: 'willingToRelocate',
+    value: boolean
   ): void {
     setProfile((current) => ({
       ...current,
@@ -438,6 +455,16 @@ export function ProfilePanel(): ReactElement {
             onChange={(event) => updateProfessionalField('summary', event.target.value)}
             rows={4}
           />
+        </label>
+        <label className="wide">
+          Willing To Relocate
+          <select
+            value={profile.preferences.willingToRelocate ? 'yes' : 'no'}
+            onChange={(event) => updatePreferenceBooleanField('willingToRelocate', event.target.value === 'yes')}
+          >
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
         </label>
         <label className="wide">
           Work Authorization Notes

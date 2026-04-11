@@ -119,13 +119,38 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function resumeFormatRank(path: string): number {
+  const normalized = path.toLowerCase();
+  if (normalized.endsWith('.pdf')) return 4;
+  if (normalized.endsWith('.docx')) return 3;
+  if (normalized.endsWith('.doc')) return 2;
+  if (normalized.endsWith('.txt') || normalized.endsWith('.md')) return 1;
+  return 0;
+}
+
+function selectPreferredBaseResume(profile: Profile): Profile['documents']['baseResumes'][number] | undefined {
+  const resumes = profile.documents.baseResumes ?? [];
+  if (resumes.length === 0) {
+    return undefined;
+  }
+  return resumes
+    .slice()
+    .sort((a, b) => {
+      const rankDelta = resumeFormatRank(b.storedPath) - resumeFormatRank(a.storedPath);
+      if (rankDelta !== 0) {
+        return rankDelta;
+      }
+      return Date.parse(b.uploadedAt) - Date.parse(a.uploadedAt);
+    })[0];
+}
+
 async function resolveResumeForJob(input: {
   profile: Profile;
   jobId: string;
   documentMode?: 'base' | 'tailored';
 }): Promise<{ selectedResume?: SelectedResume; notes: string[] }> {
   const notes: string[] = [];
-  const baseResume = input.profile.documents.baseResumes[0];
+  const baseResume = selectPreferredBaseResume(input.profile);
   let selectedResume: SelectedResume | undefined = baseResume
     ? {
         id: baseResume.id,
@@ -264,6 +289,7 @@ async function logPortalAutomationResult(input: {
       questionAnswers: telemetryAnswers,
       detectedButtons: input.result.detectedButtons,
       submitAttempts: input.result.submitAttempts ?? [],
+      submissionVerification: input.result.submissionVerification ?? null,
       consentActions: input.result.consentActions ?? [],
       resumeUsed: input.result.resumeUsed
         ? {

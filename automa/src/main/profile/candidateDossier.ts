@@ -26,6 +26,7 @@ export function buildCandidateDossier(profile: Profile): CandidateDossier {
     languages: profile.professional.languages ?? [],
     targetRoles: profile.preferences.targetRoles,
     preferredLocations: profile.preferences.preferredLocations,
+    willingToRelocate: profile.preferences.willingToRelocate,
     remotePreference: profile.preferences.remotePreference,
     demographics: profile.demographics,
     workAuthorization: profile.preferences.workAuthorization,

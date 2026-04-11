@@ -64,6 +64,7 @@ export function createDefaultProfile(id = DEFAULT_PROFILE_ID): Profile {
     preferences: {
       targetRoles: [],
       preferredLocations: [],
+      willingToRelocate: true,
       remotePreference: 'any',
       workAuthorization: '',
       workAuthorizationByCountry: []

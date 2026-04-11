@@ -12,7 +12,6 @@ import { complete } from '../llm/llmProviderAdapter';
 import { createAnonymizer } from '../llm/anonymizer';
 import { retrieveForQuestion } from '../llm/ragEngine';
 import { isSensitiveQuestion } from '../policy/policyService';
-import { getCachedAnswer, normalizeQuestionKey } from './answerCacheService';
 import { getSettings } from '../settingsService';
 
 interface DefaultAnswersConfig {
@@ -29,6 +28,14 @@ interface ParsedLlmQuestionAnswer {
 }
 
 let defaultsCache: DefaultAnswersConfig | null = null;
+
+function normalizeQuestionKey(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 async function getDefaultsConfig(): Promise<DefaultAnswersConfig> {
   if (defaultsCache) {
@@ -96,6 +103,34 @@ function inferAuthorization(profile: Profile): { authorized: string; sponsorship
     authorized: authorizedNo ? 'No' : 'Yes',
     sponsorship: sponsorshipYes ? 'Yes' : sponsorshipNo ? 'No' : 'No'
   };
+}
+
+function relocationPreference(profile: Profile): 'Yes' | 'No' {
+  return profile.preferences.willingToRelocate ? 'Yes' : 'No';
+}
+
+function isRelocationWillingnessQuestion(label: string): boolean {
+  const normalized = label.toLowerCase();
+  if (
+    /current location|currently located|where are you located|where do you live|city[, ]state|mailing address/.test(
+      normalized
+    )
+  ) {
+    return false;
+  }
+  return /relocat|relocation|move for|move to|willing to move|open to move/.test(normalized);
+}
+
+function resolveRelocationAnswer(question: FormQuestionInput, profile: Profile): string | null {
+  const classifier = (question.fieldClassifier || '').toLowerCase();
+  if (classifier !== 'relocation' && !isRelocationWillingnessQuestion(question.label)) {
+    return null;
+  }
+  const yesNo = relocationPreference(profile);
+  if (question.type === 'free_text_short' || question.type === 'free_text_long') {
+    return yesNo === 'Yes' ? 'Yes, I am willing to relocate.' : 'No, I am not willing to relocate.';
+  }
+  return yesNo;
 }
 
 function resolveTemplate(template: string, profile: Profile): string {
@@ -255,14 +290,7 @@ function resolveSingleOption(
     }
   }
 
-  if (allowHardFallback) {
-    return {
-      value: options[0],
-      method: 'fallback_first',
-      confidence: 0.2
-    };
-  }
-
+  void allowHardFallback;
   return {
     value: '',
     method: 'unresolved',
@@ -297,18 +325,14 @@ function resolveMultiOption(
   }
 
   if (resolved.length === 0) {
-    if (!allowHardFallback) {
-      return { value: '', method: 'unresolved', confidence: 0 };
-    }
-    resolved.push(options[0]);
-    methods.add('fallback_first');
-    confidence = 0.2;
+    void allowHardFallback;
+    return { value: '', method: 'unresolved', confidence: 0 };
   }
 
   return {
     value: resolved.slice(0, 3).join(', '),
-    method: methods.size > 0 ? [...methods].join('|') : 'fallback_first',
-    confidence: confidence || 0.2
+    method: methods.size > 0 ? [...methods].join('|') : 'unresolved',
+    confidence: confidence || 0
   };
 }
 
@@ -391,6 +415,9 @@ function resolveProfileBooleanAnswer(question: FormQuestionInput, profile: Profi
   }
 
   const questionLabel = question.label.toLowerCase();
+  if (isRelocationWillingnessQuestion(questionLabel)) {
+    return relocationPreference(profile);
+  }
   if (/sponsorship/.test(questionLabel)) {
     return inferAuthorization(profile).sponsorship;
   }
@@ -533,6 +560,9 @@ function resolveClassifierAnswer(question: FormQuestionInput, profile: Profile):
   if (classifier === 'sponsorship') {
     return auth.sponsorship;
   }
+  if (classifier === 'relocation') {
+    return relocationPreference(profile);
+  }
 
   return null;
 }
@@ -578,6 +608,32 @@ function buildLongFormTemplateAnswer(question: FormQuestionInput, job: JobRecord
     return `I am a ${title} focused on building reliable user-facing systems. My experience with ${skills} matches the core needs of this role, and I care about delivering high-quality software that people can depend on.`;
   }
   return null;
+}
+
+function containsAiVoice(answer: string): boolean {
+  const normalized = answer.toLowerCase();
+  return (
+    /as an ai|as a language model|as a chatbot|chatgpt|openai/.test(normalized) ||
+    /i (cannot|can't|do not|don't) (access|browse|view|see)/.test(normalized) ||
+    /i am unable to|i do not have access|i don't have access/.test(normalized) ||
+    /as an assistant/.test(normalized)
+  );
+}
+
+function buildHumanStyleFallback(question: FormQuestionInput, job: JobRecord, profile: Profile): string {
+  const title = profile.professional.currentTitle || 'software engineer';
+  const summary = (profile.professional.summary || '').trim();
+  if (question.type === 'free_text_long') {
+    return (
+      buildLongFormTemplateAnswer(question, job, profile) ||
+      summary ||
+      `I am a ${title} focused on building reliable, user-centered software systems.`
+    );
+  }
+  const short = summary
+    ? summary.split(/[.!?]/)[0]?.trim() || summary
+    : `I am a ${title} focused on reliable software delivery.`;
+  return short;
 }
 
 function hasLowSpecificityLongAnswer(answer: string): boolean {
@@ -627,7 +683,7 @@ async function rewriteLongFormForSpecificity(
   )}\nCurrent answer: ${draftAnswer}\nRules:\n- Keep under 500 characters.\n- Use concrete details tied to the question.\n- Do not repeat stock phrases.\n- Return JSON only: {"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["rewrite"]}`;
   const raw = await complete(anonymizer.anonymizeText(prompt), {
     systemPrompt:
-      'Rewrite job application answers to be concise and specific. Return strict JSON only with keys: answer, confidence, reason, source_spans.'
+      'Rewrite job application answers to be concise, specific, and human-sounding. Never use AI-assistant phrasing. Return strict JSON only with keys: answer, confidence, reason, source_spans.'
   });
   const parsedRaw = anonymizer.restoreText(raw);
   const jsonCandidate = extractFirstJsonObject(parsedRaw);
@@ -649,6 +705,53 @@ async function rewriteLongFormForSpecificity(
         0.68
       ),
       reason: String(parsed.reason ?? 'Rewrote answer for specificity.').slice(0, 280),
+      sourceSpans: Array.isArray(parsed.source_spans)
+        ? parsed.source_spans.map((item) => String(item)).filter(Boolean).slice(0, 3)
+        : []
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function rewriteForHumanVoice(
+  question: FormQuestionInput,
+  job: JobRecord,
+  profile: Profile,
+  draftAnswer: string
+): Promise<ParsedLlmQuestionAnswer | null> {
+  const anonymizer = createAnonymizer(profile);
+  const dossier = buildCandidateDossier(profile);
+  const maxChars = question.type === 'free_text_long' ? 500 : 140;
+  const prompt = `Rewrite this job application answer so it sounds like a real candidate speaking naturally.\nQuestion: ${
+    question.label
+  }\nJob: ${job.title} @ ${job.company}\nCandidate dossier: ${JSON.stringify(
+    dossier
+  )}\nCurrent answer: ${draftAnswer}\nRules:\n- Keep under ${maxChars} characters.\n- First-person, human-sounding language.\n- No references to AI, models, assistants, limitations, or inability to access information.\n- Keep claims grounded in the dossier/job context.\n- Return JSON only: {"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["rewrite"]}`;
+  const raw = await complete(anonymizer.anonymizeText(prompt), {
+    systemPrompt:
+      'You are an editor for job application answers. Produce natural human-sounding candidate language only. Never mention AI/model limitations. Return strict JSON only with keys: answer, confidence, reason, source_spans.'
+  });
+  const parsedRaw = anonymizer.restoreText(raw);
+  const jsonCandidate = extractFirstJsonObject(parsedRaw);
+  if (!jsonCandidate) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(jsonCandidate) as {
+      answer?: unknown;
+      confidence?: unknown;
+      reason?: unknown;
+      source_spans?: unknown;
+    };
+    return {
+      raw: parsedRaw,
+      answer: String(parsed.answer ?? '').trim(),
+      confidence: clampConfidence(
+        typeof parsed.confidence === 'number' ? parsed.confidence : Number(parsed.confidence),
+        0.7
+      ),
+      reason: String(parsed.reason ?? 'Rewrote answer for human voice.').slice(0, 280),
       sourceSpans: Array.isArray(parsed.source_spans)
         ? parsed.source_spans.map((item) => String(item)).filter(Boolean).slice(0, 3)
         : []
@@ -690,9 +793,9 @@ function instructionForType(question: FormQuestionInput): string {
     case 'multi_select':
       return 'Return a comma-separated list using only the provided options.';
     case 'free_text_short':
-      return 'Return concise text under 140 characters.';
+      return 'Return concise first-person human-sounding text under 140 characters. Never mention AI or assistant limitations.';
     case 'free_text_long':
-      return 'Return concise text under 500 characters.';
+      return 'Return concise first-person human-sounding text under 500 characters. Never mention AI or assistant limitations.';
     default:
       return 'Return concise factual text.';
   }
@@ -719,11 +822,11 @@ async function tryRagLlmAnswer(
     question
   )}\nCandidate dossier:\n${JSON.stringify(dossier, null, 2)}\nJob: ${job.title} @ ${
     job.company
-  }\nContext:\n${context}\n\nReturn ONLY JSON with this schema:\n{"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["short supporting span"]}\nRules:\n- Be specific to this question.\n- Avoid repeating generic biography phrases across different prompts.\n- If uncertain, choose the most plausible concise answer from profile and context.`;
+  }\nContext:\n${context}\n\nReturn ONLY JSON with this schema:\n{"answer":"string","confidence":0.0-1.0,"reason":"short reason","source_spans":["short supporting span"]}\nRules:\n- Be specific to this question.\n- Sound like a real candidate in natural first-person language.\n- Never mention AI, model limitations, or inability to access information.\n- If the question is company-specific, tailor the answer to ${job.company} and the ${job.title} role when supported by context.\n- Avoid repeating generic biography phrases across different prompts.\n- If uncertain, choose the most plausible concise answer from profile and context.`;
 
   const raw = await complete(anonymizer.anonymizeText(prompt), {
     systemPrompt:
-      'You answer job application questions using provided candidate/job context. Return specific, non-boilerplate responses. Always return strict JSON only with keys: answer, confidence, reason, source_spans.'
+      'You answer job application questions using provided candidate/job context. Responses must sound like a real human candidate, be specific and non-boilerplate, and must never mention AI/model limitations. Always return strict JSON only with keys: answer, confidence, reason, source_spans.'
   });
 
   const parsedRaw = anonymizer.restoreText(raw);
@@ -936,15 +1039,16 @@ export async function answerFormQuestion(
   const lowSignalKey = isLowSignalQuestionKey(questionKey);
   const fieldClassifier = question.fieldClassifier?.trim() || undefined;
   const isLongForm = question.type === 'free_text_long';
+  const preferRagLlm = Boolean(question.preferRagLlm);
 
-  const classifierDerived = resolveClassifierAnswer(question, profile);
-  if (classifierDerived) {
-    let valid = validateAnswer(classifierDerived, question);
-    const optionTelemetry = resolveOptionTelemetry(question, classifierDerived, false);
+  const relocationDerived = resolveRelocationAnswer(question, profile);
+  if (relocationDerived) {
+    let valid = validateAnswer(relocationDerived, question);
+    const optionTelemetry = resolveOptionTelemetry(question, relocationDerived, true);
     if (optionTelemetry) {
       valid = optionTelemetry.answer || valid;
     }
-    const confidence = optionTelemetry ? Math.max(0.84, optionTelemetry.matchConfidence) : 0.9;
+    const confidence = optionTelemetry ? Math.max(0.9, optionTelemetry.matchConfidence) : 0.99;
     const action = decideAction(confidence, qaSettings);
     return {
       questionKey,
@@ -955,17 +1059,21 @@ export async function answerFormQuestion(
       selectionMethod: optionTelemetry?.selectionMethod,
       matchConfidence: optionTelemetry?.matchConfidence,
       confidence,
-      reason: 'Resolved from structured profile fields.',
+      reason: 'Resolved from profile relocation preference.',
       sourceSpans: [],
       action
     };
   }
 
-  if (isLongForm) {
-    const templated = buildLongFormTemplateAnswer(question, job, profile);
-    if (templated) {
-      const valid = validateAnswer(templated, question);
-      const confidence = isTooSimilarToExisting(valid, question.existingLongAnswers) ? 0.62 : 0.84;
+  if (!preferRagLlm) {
+    const classifierDerived = resolveClassifierAnswer(question, profile);
+    if (classifierDerived) {
+      let valid = validateAnswer(classifierDerived, question);
+      const optionTelemetry = resolveOptionTelemetry(question, classifierDerived, false);
+      if (optionTelemetry) {
+        valid = optionTelemetry.answer || valid;
+      }
+      const confidence = optionTelemetry ? Math.max(0.84, optionTelemetry.matchConfidence) : 0.9;
       const action = decideAction(confidence, qaSettings);
       return {
         questionKey,
@@ -973,85 +1081,80 @@ export async function answerFormQuestion(
         source: 'default',
         type: question.type,
         fieldClassifier,
+        selectionMethod: optionTelemetry?.selectionMethod,
+        matchConfidence: optionTelemetry?.matchConfidence,
         confidence,
-        reason: 'Resolved from long-form intent template.',
+        reason: 'Resolved from structured profile fields.',
         sourceSpans: [],
         action
       };
     }
-  }
 
-  const fromDefaults = await tryDefaultAnswer(questionKey, profile);
-  if (fromDefaults) {
-    let valid = validateAnswer(fromDefaults, question);
-    const optionTelemetry = resolveOptionTelemetry(question, fromDefaults, true);
-    if (optionTelemetry) {
-      valid = optionTelemetry.answer || valid;
+    if (isLongForm) {
+      const templated = buildLongFormTemplateAnswer(question, job, profile);
+      if (templated) {
+        const valid = validateAnswer(templated, question);
+        const confidence = isTooSimilarToExisting(valid, question.existingLongAnswers) ? 0.62 : 0.84;
+        const action = decideAction(confidence, qaSettings);
+        return {
+          questionKey,
+          answer: valid,
+          source: 'default',
+          type: question.type,
+          fieldClassifier,
+          confidence,
+          reason: 'Resolved from long-form intent template.',
+          sourceSpans: [],
+          action
+        };
+      }
     }
-    const confidence = 0.99;
-    return {
-      questionKey,
-      answer: valid,
-      source: 'default',
-      type: question.type,
-      fieldClassifier,
-      selectionMethod: optionTelemetry?.selectionMethod,
-      matchConfidence: optionTelemetry?.matchConfidence,
-      confidence,
-      reason: 'Matched configured default answer.',
-      sourceSpans: [],
-      action: decideAction(confidence, qaSettings)
-    };
-  }
 
-  const profileBoolean = resolveProfileBooleanAnswer(question, profile);
-  if (profileBoolean) {
-    let valid = validateAnswer(profileBoolean, question);
-    const optionTelemetry = resolveOptionTelemetry(question, profileBoolean, true);
-    if (optionTelemetry) {
-      valid = optionTelemetry.answer || valid;
+    const fromDefaults = await tryDefaultAnswer(questionKey, profile);
+    if (fromDefaults) {
+      let valid = validateAnswer(fromDefaults, question);
+      const optionTelemetry = resolveOptionTelemetry(question, fromDefaults, true);
+      if (optionTelemetry) {
+        valid = optionTelemetry.answer || valid;
+      }
+      const confidence = 0.99;
+      return {
+        questionKey,
+        answer: valid,
+        source: 'default',
+        type: question.type,
+        fieldClassifier,
+        selectionMethod: optionTelemetry?.selectionMethod,
+        matchConfidence: optionTelemetry?.matchConfidence,
+        confidence,
+        reason: 'Matched configured default answer.',
+        sourceSpans: [],
+        action: decideAction(confidence, qaSettings)
+      };
     }
-    const confidence = 0.97;
-    return {
-      questionKey,
-      answer: valid,
-      source: 'default',
-      type: question.type,
-      fieldClassifier,
-      selectionMethod: optionTelemetry?.selectionMethod,
-      matchConfidence: optionTelemetry?.matchConfidence,
-      confidence,
-      reason: 'Resolved from profile preferences/education.',
-      sourceSpans: [],
-      action: decideAction(confidence, qaSettings)
-    };
-  }
 
-  const cached = lowSignalKey || isLongForm
-    ? null
-    : await getCachedAnswer(questionKey, question.type, {
-        allowSubstringMatch: settings.qa.cacheSubstringForOptionFields
-      });
-  if (cached) {
-    let valid = validateAnswer(cached, question);
-    const optionTelemetry = resolveOptionTelemetry(question, cached, true);
-    if (optionTelemetry) {
-      valid = optionTelemetry.answer || valid;
+    const profileBoolean = resolveProfileBooleanAnswer(question, profile);
+    if (profileBoolean) {
+      let valid = validateAnswer(profileBoolean, question);
+      const optionTelemetry = resolveOptionTelemetry(question, profileBoolean, true);
+      if (optionTelemetry) {
+        valid = optionTelemetry.answer || valid;
+      }
+      const confidence = 0.97;
+      return {
+        questionKey,
+        answer: valid,
+        source: 'default',
+        type: question.type,
+        fieldClassifier,
+        selectionMethod: optionTelemetry?.selectionMethod,
+        matchConfidence: optionTelemetry?.matchConfidence,
+        confidence,
+        reason: 'Resolved from profile preferences/education.',
+        sourceSpans: [],
+        action: decideAction(confidence, qaSettings)
+      };
     }
-    const confidence = 0.96;
-    return {
-      questionKey,
-      answer: valid,
-      source: 'cache',
-      type: question.type,
-      fieldClassifier,
-      selectionMethod: optionTelemetry?.selectionMethod,
-      matchConfidence: optionTelemetry?.matchConfidence,
-      confidence,
-      reason: 'Matched cached answer.',
-      sourceSpans: [],
-      action: decideAction(confidence, qaSettings)
-    };
   }
 
   try {
@@ -1059,6 +1162,17 @@ export async function answerFormQuestion(
     let effectiveRaw = llmAnswer.raw;
     let effectiveReason = llmAnswer.reason;
     let effectiveSourceSpans = llmAnswer.sourceSpans;
+    const isFreeText = question.type === 'free_text_short' || question.type === 'free_text_long';
+
+    if (isFreeText && containsAiVoice(llmAnswer.answer)) {
+      const rewrittenVoice = await rewriteForHumanVoice(question, job, profile, llmAnswer.answer).catch(() => null);
+      if (rewrittenVoice?.answer) {
+        llmAnswer = rewrittenVoice;
+        effectiveRaw = `${effectiveRaw}\n---human-voice-rewrite---\n${rewrittenVoice.raw}`;
+        effectiveReason = `${effectiveReason} | ${rewrittenVoice.reason}`.slice(0, 280);
+        effectiveSourceSpans = [...effectiveSourceSpans, ...rewrittenVoice.sourceSpans].slice(0, 4);
+      }
+    }
 
     if (
       isLongForm &&
@@ -1112,6 +1226,16 @@ export async function answerFormQuestion(
       } catch {
         // Keep initial RAG + LLM answer when constrained resolution fails.
       }
+    }
+
+    if (isFreeText && containsAiVoice(valid)) {
+      valid = validateAnswer(buildHumanStyleFallback(question, job, profile), question);
+      confidence = Math.min(confidence, 0.74);
+      effectiveReason = `${effectiveReason} | Replaced AI-sounding wording with deterministic human-style fallback.`.slice(
+        0,
+        280
+      );
+      effectiveSourceSpans = [...effectiveSourceSpans, 'human_style_fallback'].slice(0, 4);
     }
 
     const action = decideAction(confidence, qaSettings);

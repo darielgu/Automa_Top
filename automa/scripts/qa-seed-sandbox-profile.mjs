@@ -70,6 +70,7 @@ async function main() {
         preferences: {
           targetRoles: ['Software Engineer', 'Platform Engineer'],
           preferredLocations: ['Remote', 'San Francisco, CA'],
+          willingToRelocate: true,
           remotePreference: 'remote',
           workAuthorization: 'Authorized to work in the United States without sponsorship.'
         },

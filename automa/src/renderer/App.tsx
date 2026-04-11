@@ -58,8 +58,11 @@ export default function App(): ReactElement {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <h2>Automa</h2>
-        <nav>
+        <header className="sidebar-brand">
+          <p>Local-First Job Ops</p>
+          <h2>Automa</h2>
+        </header>
+        <nav className="sidebar-nav">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -72,7 +75,9 @@ export default function App(): ReactElement {
           ))}
         </nav>
       </aside>
-      <main className="content">{panel}</main>
+      <main className="content">
+        <div className="content-frame">{panel}</div>
+      </main>
     </div>
   );
 }

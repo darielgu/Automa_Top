@@ -8,6 +8,7 @@ import type {
   LinkedInSimulationResult,
   Profile
 } from '../../../../shared/types';
+import type { AutomationApplyContext, PortalAutomationAdapter } from './shared/adapterContract';
 import { answerFormQuestion } from '../../answers/formAnswerEngine';
 import { logQuestionAnswer } from '../../pipelineService';
 import { isSensitiveQuestion } from '../../policy/policyService';
@@ -619,6 +620,9 @@ function inferQuestionType(
   }
 
   if (/authorized|sponsorship|eligible|citizen|visa/.test(normalized)) {
+    return 'boolean';
+  }
+  if (/relocat|relocation|willing to move|open to move|move for|move to/.test(normalized)) {
     return 'boolean';
   }
 
@@ -1549,3 +1553,18 @@ export async function applyToLinkedInPortalJob(
     notes
   };
 }
+
+export const linkedinAdapter: PortalAutomationAdapter = {
+  platform: 'linkedin',
+  apply: async (context: AutomationApplyContext) =>
+    applyToLinkedInPortalJob(
+      context.job,
+      context.profile,
+      context.runConfig,
+      context.resumePath,
+      context.headless,
+      context.cdpEndpoint,
+      context.persistence,
+      context.resumeDescriptor
+    )
+};
